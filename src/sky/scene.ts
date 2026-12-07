@@ -1,5 +1,5 @@
 /**
- * The signature moment: the real sky over the Agastya campus on night one.
+ * The signature moment: the real sky over the camp (Bengaluru) on night one.
  *
  * Lazy-loaded after first paint (this chunk carries three/webgpu). Everything sits
  * in one "celestial" group whose matrix is the J2000→horizon rotation from astro.ts,
@@ -42,8 +42,6 @@ const R = 50 // celestial sphere radius (scene units)
 const floatUniform = (v: number) => uniform(v)
 type FloatUniform = ReturnType<typeof floatUniform>
 const LABELLED = new Set(['Ori', 'Sco', 'Sgr', 'Cru', 'Cen', 'Leo', 'UMa', 'CMa', 'Boo', 'Vir', 'Gem', 'Tau', 'Car', 'Lyr', 'Cyg', 'Aql', 'Crv', 'Cas'])
-// Bengaluru lies ~83 km WNW of Kuppam; its light dome is a real feature of the western horizon.
-const BENGALURU_AZIMUTH = 287
 
 /** B–V colour index → linear RGB (Ballesteros 2012 temperature, Helland blackbody fit), softened toward white as the eye sees it. */
 function bvToRgb(bv: number): [number, number, number] {
@@ -84,12 +82,12 @@ function loadBinary(manager: THREE.LoadingManager, url: string): Promise<ArrayBu
   return loader.loadAsync(url) as Promise<ArrayBuffer>
 }
 
-/** Deterministic hills for the campus horizon (stylised: the real horizon profile is unknown, see NOTES.md). */
+/** Deterministic horizon silhouette (stylised: trees and rooftops at the city venue are not modelled, see NOTES.md). */
 function terrainHeightDeg(azDeg: number): number {
   const a = azDeg * DEG
   let h = 1.6
   h += 1.4 * Math.sin(a * 2 + 0.7) + 0.9 * Math.sin(a * 5 + 2.1) + 0.45 * Math.sin(a * 11 + 0.3) + 0.22 * Math.sin(a * 23 + 1.9)
-  // A rocky outcrop to the north-east and a ridge to the south-west, typical of Kuppam's granite hills.
+  // Two broader rises, to the north-east and south-west, so the skyline is not uniform.
   const bump = (centre: number, width: number) => {
     const d = ((azDeg - centre + 540) % 360) - 180 // signed angular distance
     return Math.exp(-(d * d) / width)
@@ -141,7 +139,6 @@ export async function createSky(opts: SkyOptions) {
     moonSky: uniform(0), // sky brightening from moonlight
     moonDir: uniform(new THREE.Vector3(0, -1, 0)),
     worldToEq: uniform(new THREE.Matrix3()),
-    bengaluru: uniform(new THREE.Vector3(...altAzToWorld(0, BENGALURU_AZIMUTH))),
     viewDir: uniform(new THREE.Vector3(0, 0, -1)),
     bodiesOpacity: uniform(1),
   }
@@ -177,10 +174,9 @@ export async function createSky(opts: SkyOptions) {
     const mottle = texture(mwTex, mwUv.mul(vec2(3.0, 2.0)).add(vec2(0.37, 0.11))).r.mul(0.9).add(0.55)
     const extinction = smoothstep(0.02, 0.35, sinAlt)
     const milky = lin('#c9d2ec').mul(pow(mw, 1.35)).mul(mottle).mul(extinction).mul(u.milkyWay).mul(0.095)
-    // Light dome of Bengaluru to the WNW (real, faint).
+    // City glow: the venue is inside Bengaluru, so a faint warm band of light sits on every horizon.
     const horizDir = normalize(vec3(dir.x, 0, dir.z))
-    const toCity = saturate(dot(horizDir, u.bengaluru))
-    const cityGlow = lin('#5a3418').mul(pow(toCity, 8)).mul(exp(sinAlt.mul(-10))).mul(0.18)
+    const cityGlow = lin('#5a3418').mul(exp(sinAlt.mul(-10))).mul(0.09)
     // Ignition seam: the preloader's flash settles into this warm horizon band.
     const toView = saturate(dot(horizDir, normalize(vec3(u.viewDir.x, 0, u.viewDir.z))))
     const ignite = lin('#ff8a1f').mul(u.ignite).mul(exp(sinAlt.mul(-16))).mul(toView.mul(0.7).add(0.3)).mul(0.16)

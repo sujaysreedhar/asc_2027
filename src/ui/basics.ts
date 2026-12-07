@@ -1,6 +1,7 @@
 /**
  * Behaviour that must work for everyone, including reduced motion and the poster-only tier:
- * mobile menu, FAQ keyboard close, batch-switch links, newsletter, IST clock, console note.
+ * mobile menu, FAQ keyboard close, batch-switch links, early-bird expiry, film player, newsletter,
+ * IST clock, console note.
  */
 import { camp } from '../content/camp.config.ts'
 import { localSiderealDeg, julianDate } from '../sky/astro.ts'
@@ -65,6 +66,48 @@ function batchSwitch() {
   )
 }
 
+/** A batch card's "Day-by-day itinerary" link selects that batch first, so the itinerary shows its dates. */
+function batchPick() {
+  document.querySelectorAll<HTMLAnchorElement>('[data-batch-pick]').forEach((a) =>
+    a.addEventListener('click', () => {
+      const input = document.getElementById(`pick-${a.dataset.batchPick}`) as HTMLInputElement | null
+      if (!input || input.checked) return
+      input.checked = true
+      input.dispatchEvent(new Event('change', { bubbles: true }))
+    }),
+  )
+}
+
+/** The page is static, so an early-bird price built before its deadline is marked as ended in the browser afterwards. */
+function earlyBird() {
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date()) // YYYY-MM-DD, India time
+  document.querySelectorAll<HTMLElement>('.price[data-until]').forEach((el) => {
+    if (today <= (el.dataset.until ?? '')) return
+    el.classList.add('price--ended')
+    const until = el.querySelector('.price__until')
+    if (until) until.textContent = `ended ${until.textContent?.replace(/^until /, '')}`
+  })
+}
+
+/** Click-to-play film: swaps the poster link for a youtube-nocookie player, so YouTube loads only on request. */
+function film() {
+  document.querySelectorAll<HTMLAnchorElement>('[data-yt]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return // new-tab clicks go to YouTube
+      e.preventDefault()
+      const iframe = document.createElement('iframe')
+      iframe.className = 'film__iframe'
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(a.dataset.yt ?? '')}?autoplay=1&playsinline=1&rel=0`
+      iframe.title = a.dataset.ytTitle ?? 'Video'
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
+      iframe.allowFullscreen = true
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin'
+      a.replaceWith(iframe)
+      iframe.focus()
+    }),
+  )
+}
+
 function newsletter() {
   const form = document.querySelector<HTMLFormElement>('[data-newsletter]')
   const endpoint = camp.links.newsletterEndpoint
@@ -95,7 +138,7 @@ function istClock() {
   const el = document.querySelector<HTMLElement>('[data-ist-clock]')
   if (!el) return
   const fmt = new Intl.DateTimeFormat('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' })
-  const tick = () => (el.textContent = `Kuppam now: ${fmt.format(new Date())} ${camp.sky.timezoneLabel}`)
+  const tick = () => (el.textContent = `${camp.venue.town} now: ${fmt.format(new Date())} ${camp.sky.timezoneLabel}`)
   tick()
   setInterval(tick, 30_000)
 }
@@ -116,7 +159,7 @@ function consoleNote() {
   const lst = localSiderealDeg(julianDate(Date.now()), camp.venue.longitude) / 15
   const h = Math.floor(lst), m = Math.floor((lst - h) * 60)
   console.log(
-    '%c   /\\\n  |==|   Astro Space Camp 2027\n  |  |   Local sidereal time over Kuppam right now: %s\n /|##|\\  Curious how the sky is computed? See src/sky/astro.ts.\n   ^^',
+    `%c   /\\\n  |==|   ${camp.name}\n  |  |   Local sidereal time over ${camp.venue.town} right now: %s\n /|##|\\  Curious how the sky is computed? See src/sky/astro.ts.\n   ^^`,
     'color:#ff8a1f;font-family:monospace;line-height:1.3',
     `${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m`,
   )
@@ -126,6 +169,9 @@ export function initBasics(opts: { onMenu?: (open: boolean) => void } = {}) {
   menu(opts.onMenu)
   faq()
   batchSwitch()
+  batchPick()
+  earlyBird()
+  film()
   newsletter()
   istClock()
   dock()

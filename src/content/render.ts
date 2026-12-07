@@ -5,6 +5,7 @@
  */
 import type { Camp, Photo } from './camp.config.ts'
 import type { BatchEphemeris } from './ephemeris.ts'
+import { photoSizes, PHOTO_WIDTHS } from './photos.gen.ts'
 
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')
@@ -36,6 +37,14 @@ const inr = (n: number) => '₹' + n.toLocaleString('en-IN')
 export function whatsappHref(camp: Camp, message: string): string {
   return `https://wa.me/${camp.contact.whatsapp}?text=${encodeURIComponent(message)}`
 }
+/** "Register" once a real form exists; "Register interest" while the button still opens WhatsApp. */
+const registerVerb = (camp: Camp) => (camp.links.register || camp.batches.every((b) => b.registerUrl) ? 'Register' : 'Register interest')
+const venueLine = (camp: Camp) => `${camp.venue.name}, ${camp.venue.town}`
+const tbc = (value: string | null) => (value ? esc(value) : '<span class="tbc-inline">To be confirmed</span>')
+const mapsHref = (camp: Camp) => {
+  const v = camp.venue
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${v.name}, ${v.street}, ${v.area}, ${v.town} ${v.postalCode}`)}`
+}
 export function registerHref(camp: Camp, batchId?: string): { href: string; external: boolean } {
   const batch = camp.batches.find((b) => b.id === batchId)
   const url = batch?.registerUrl ?? camp.links.register
@@ -52,12 +61,24 @@ const ext = (external: boolean) => (external ? ' target="_blank" rel="noopener"'
 const icon = {
   whatsapp: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>`,
   arrow: `<svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M5 12h13M13 6l6 6-6 6"/></svg>`,
+  play: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>`,
+}
+
+/** src/srcset/size for a photo processed by scripts/build-photos.mjs. Fails the build on an unknown name. */
+function photoSource(name: string): { src: string; srcset: string; width: number; height: number } {
+  const size = photoSizes[name]
+  if (!size) throw new Error(`render: photo "${name}" not found. Put it in photos-original/ and run npm run photos (names are file names without the extension).`)
+  const variants = PHOTO_WIDTHS.map((target) => {
+    const w = Math.min(target, size.width)
+    return { url: `/photos/${name}-${target}.webp`, w }
+  }).filter((v, i, all) => all.findIndex((x) => x.w === v.w) === i) // small originals: both files are the same size
+  return { src: variants[variants.length - 1].url, srcset: variants.map((v) => `${v.url} ${v.w}w`).join(', '), ...size }
 }
 
 function photo(p: Photo, slot: string, extraClass = '', sizes = '(min-width: 800px) 40vw, 100vw'): string {
   if (p.src) {
-    const dims = p.width && p.height ? ` width="${p.width}" height="${p.height}"` : ''
-    return `<figure class="photo ${extraClass}"><img src="${esc(p.src)}" alt="${esc(p.alt)}"${dims} loading="lazy" decoding="async" sizes="${sizes}"><figcaption>${esc(p.caption)}</figcaption></figure>`
+    const s = photoSource(p.src)
+    return `<figure class="photo ${extraClass}"><img src="${s.src}" srcset="${s.srcset}" sizes="${sizes}" alt="${esc(p.alt)}" width="${s.width}" height="${s.height}" loading="lazy" decoding="async"><figcaption>${esc(p.caption)}</figcaption></figure>`
   }
   // Labelled slot: honest placeholder until real camp photos are supplied (see NOTES.md).
   return `<figure class="photo photo--slot ${extraClass}" data-slot="${esc(slot)}">
@@ -98,13 +119,14 @@ function header(camp: Camp): string {
       <li><a class="link" href="#subjects">Subjects</a></li>
       <li><a class="link" href="#lbl">Method</a></li>
       <li><a class="link" href="#mission-log">Itinerary</a></li>
-      <li><a class="link" href="#ground-station">Venue &amp; safety</a></li>
+      <li><a class="link" href="#ground-station">Venue</a></li>
       <li><a class="link" href="#batches">Batches &amp; fees</a></li>
       <li><a class="link" href="#faq">FAQ</a></li>
+      <li><a class="link" href="${esc(camp.dayCamp.path)}">${esc(camp.dayCamp.label)} <span class="site-nav__note">Gr ${camp.dayCamp.grades.from}–${camp.dayCamp.grades.to}</span></a></li>
     </ul>
   </nav>
   <div class="site-header__actions">
-    <a class="btn btn--ignite btn--sm" href="${esc(reg.href)}"${ext(reg.external)} data-magnetic data-register>Register<span class="hide-sm"> interest</span></a>
+    <a class="btn btn--ignite btn--sm" href="${esc(reg.href)}"${ext(reg.external)} data-magnetic data-register>Register<span class="hide-sm">${registerVerb(camp) === 'Register' ? ' now' : ' interest'}</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle hidden>
       <span class="menu-toggle__bars" aria-hidden="true"></span><span class="menu-toggle__label">Menu</span>
     </button>
@@ -168,23 +190,24 @@ function hero(camp: Camp, eph: BatchEphemeris[]): string {
     <ul class="hero__facts" data-hero-meta>
       <li><strong>Grades ${g.from}–${g.to}</strong></li>
       <li>${camp.format.days} days · ${camp.format.nights} nights, residential</li>
-      <li>${esc(camp.venue.town)}, ${esc(camp.venue.state)}</li>
+      <li>${esc(venueLine(camp))}</li>
+      ${camp.batches.some((b) => b.limitedSeats) ? '<li>Limited seats</li>' : ''}
     </ul>
     <fieldset class="batch-toggle" data-hero-meta>
       <legend class="batch-toggle__legend">Pick a batch to see its sky</legend>
       <div class="batch-toggle__track">${batchToggle}</div>
     </fieldset>
     <div class="hero__ctas" data-hero-meta>
-      <a class="btn btn--ignite" href="${esc(reg.href)}"${ext(reg.external)} data-magnetic data-register>Register interest ${icon.arrow}</a>
+      <a class="btn btn--ignite" href="${esc(reg.href)}"${ext(reg.external)} data-magnetic data-register>${registerVerb(camp)} ${icon.arrow}</a>
       <a class="btn btn--ghost" href="${esc(whatsappHref(camp, `Hi! I have a question about ${camp.name}.`))}"${ext(true)}>${icon.whatsapp} Ask on WhatsApp</a>
     </div>
   </div>
   <p class="hero__readout" data-hero-readout aria-hidden="true">
     <span class="hero__readout-live" data-sky-clock>${readouts}</span>
-    <span class="hero__coords">${Math.abs(camp.venue.latitude).toFixed(2)}° N ${camp.venue.longitude.toFixed(2)}° E · Kuppam</span>
+    <span class="hero__coords">${Math.abs(camp.venue.latitude).toFixed(2)}° N ${camp.venue.longitude.toFixed(2)}° E · ${esc(camp.venue.town)}</span>
   </p>
   <p class="sr-only" id="sky-summary">Background: the real night sky over the camp. ${summaries}</p>
-  <p class="hero__credit"><span data-sky-mode>Star positions computed for the campus</span></p>
+  <p class="hero__credit"><span data-sky-mode>Star positions computed for ${esc(camp.venue.town)}</span></p>
 </section>`
 }
 
@@ -318,7 +341,7 @@ function missionLog(camp: Camp, eph: BatchEphemeris[]): string {
   <div class="log__head">
     <p class="kicker" data-reveal>Mission log</p>
     <h2 class="h2" id="log-title" data-split>Nine days, eight nights under a real sky.</h2>
-    <p class="lede" data-reveal>Nine days, two tracks running side by side (${camp.tracks.map((t) => `<b>${esc(t.label)}</b>`).join(' and ')}), splitting only on the four build days. Each night’s darkness and moonrise below is computed for the campus.
+    <p class="lede" data-reveal>Nine days, two tracks running side by side (${camp.tracks.map((t) => `<b>${esc(t.label)}</b>`).join(' and ')}), splitting only on the four build days. Each night’s darkness and moonrise below is computed for ${esc(camp.venue.town)}.
       <span class="log__showing">Showing ${camp.batches.map((b) => `<span data-batch="${b.id}">${esc(b.label)}</span>`).join('')}. <a class="link" href="#top" data-batch-switch>Switch batch</a>.</span></p>
     <ul class="highlights" aria-label="Camp highlights">${highlights}</ul>
     <dl class="tracks" aria-label="The two tracks">${camp.tracks
@@ -337,39 +360,66 @@ function groundStation(camp: Camp): string {
   return `<section class="ground" id="ground-station" aria-labelledby="ground-title">
   <div class="ground__head">
     <p class="kicker" data-reveal>Ground station</p>
-    <h2 class="h2" id="ground-title" data-split>Where your child will live for nine days.</h2>
-    <p class="lede" data-reveal>The ${esc(v.name)} in ${esc(v.town)}, ${esc(v.state)}: a ${esc(v.campusArea)} far from city lights, with its own astronomy centre.</p>
+    <h2 class="h2" id="ground-title" data-split>Mission control is in ${esc(v.town)}.</h2>
+    <p class="lede" data-reveal>The camp is held at ${esc(v.name)} in ${esc(v.area)}, ${esc(v.town)}. It is residential: ${v.accommodation ? `students stay at ${esc(v.accommodation)}` : 'where students stay is being confirmed and will be announced here'}.</p>
   </div>
   <div class="ground__grid">
     <div class="ground__map" data-reveal>
       <svg viewBox="0 0 520 360" role="img" aria-labelledby="map-title map-desc">
-        <title id="map-title">How to reach the campus</title>
-        <desc id="map-desc">Schematic, not to scale: fly into Bengaluru (BLR) or take the train to Kuppam (KPN). Pickup and drop from Bengaluru is available on request.</desc>
+        <title id="map-title">Where the camp is</title>
+        <desc id="map-desc">Schematic, not to scale: ${esc(v.airport.name)} (${esc(v.airport.code)}) is north of the city. ${esc(v.name)} is in ${esc(v.area)}, in south-east ${esc(v.town)}.</desc>
         <defs><pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" class="map__grid"/></pattern></defs>
         <rect width="520" height="360" fill="url(#grid)"/>
-        <path class="map__route" d="M92 112 C 190 96, 250 200, 330 214 S 420 250, 430 262"/>
-        <path class="map__rail" d="M300 320 L 412 266"/>
-        <g class="map__node"><circle cx="92" cy="112" r="7"/><text x="92" y="86" text-anchor="middle">Bengaluru</text><text class="map__sub" x="92" y="140" text-anchor="middle">${esc(v.airport.code)} airport</text></g>
-        <g class="map__node map__node--rail"><circle cx="300" cy="320" r="6"/><text x="300" y="346" text-anchor="middle">${esc(v.rail.code)} · Kuppam station</text></g>
-        <g class="map__node map__node--camp"><circle cx="430" cy="262" r="11"/><circle class="map__pulse" cx="430" cy="262" r="11"/><text x="430" y="234" text-anchor="middle">Agastya campus</text></g>
-        <text class="map__note" x="210" y="150" text-anchor="middle">pickup &amp; drop on request</text>
+        <ellipse class="map__city" cx="250" cy="215" rx="150" ry="96"/>
+        <text class="map__note" x="210" y="214" text-anchor="middle">${esc(v.town)}</text>
+        <path class="map__route" d="M190 66 C 200 130, 236 170, 290 214 S 380 262, 392 270"/>
+        <g class="map__node"><circle cx="190" cy="66" r="7"/><text x="214" y="58">${esc(v.airport.code)} airport</text><text class="map__sub" x="214" y="76">Kempegowda International</text></g>
+        <g class="map__node map__node--camp"><circle cx="392" cy="270" r="11"/><circle class="map__pulse" cx="392" cy="270" r="11"/><text x="392" y="306" text-anchor="middle">${esc(v.name)}</text><text class="map__sub" x="392" y="324" text-anchor="middle">${esc(v.area)}</text></g>
         <g class="map__compass" transform="translate(470 54)"><path d="M0 -18 L5 0 L0 18 L-5 0Z"/><text y="-24" text-anchor="middle">N</text></g>
       </svg>
-      <p class="ground__mapnote">Schematic map, not to scale.</p>
+      <p class="ground__mapnote">Schematic map, not to scale. <a class="link" href="${esc(mapsHref(camp))}"${ext(true)}>Open in Google Maps</a></p>
     </div>
     <dl class="facts">
-      <div class="fact" data-reveal><dt>Venue</dt><dd>${esc(v.name)}, ${esc(v.town)}, ${esc(v.district)} district, ${esc(v.state)}. ${esc(v.campusArea[0].toUpperCase() + v.campusArea.slice(1))} with dark skies.</dd></div>
-      <div class="fact" data-reveal><dt>Getting there</dt><dd>${esc(v.pickup)}. Nearest airport: ${esc(v.airport.name)} (${esc(v.airport.code)}). Nearest railway station: ${esc(v.rail.name)} (${esc(v.rail.code)}).</dd></div>
-      <div class="fact" data-reveal><dt>Stay &amp; food</dt><dd>Residential: boarding on campus for all ${camp.format.nights} nights. All meals are vegetarian and included.</dd></div>
-      <div class="fact" data-reveal><dt>Safety</dt><dd>24/7 security on campus. Safety is taught first in every activity (the Learn stage). Supervision ratio, medical support and phone policy: <a class="link" href="#faq">see FAQ</a>.</dd></div>
+      <div class="fact" data-reveal><dt>Venue</dt><dd>${esc(v.name)}, ${esc(v.street)}, ${esc(v.area)}, ${esc(v.town)}, ${esc(v.state)} ${esc(v.postalCode)}.</dd></div>
+      <div class="fact" data-reveal><dt>Getting there</dt><dd>Nearest airport: ${esc(v.airport.name)} (${esc(v.airport.code)}). Pickup and drop: ${tbc(v.pickup)}.</dd></div>
+      <div class="fact" data-reveal><dt>Stay &amp; food</dt><dd>Residential camp, all ${camp.format.nights} nights. Accommodation: ${tbc(v.accommodation)}. All meals are vegetarian and included.</dd></div>
+      <div class="fact" data-reveal><dt>Safety</dt><dd>Safety is taught first in every activity (the Learn stage). Supervision ratio, medical support and phone policy: <a class="link" href="#faq">see FAQ</a>.</dd></div>
       <div class="fact" data-reveal><dt>What’s included</dt><dd><ul class="ticks">${camp.inclusions.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></dd></div>
     </dl>
   </div>
 </section>`
 }
 
+/**
+ * Click-to-play YouTube film. Before play it is a link with a self-hosted still, so nothing loads from
+ * YouTube until someone presses play (privacy, and no third-party weight on the page). With JS, the
+ * link swaps itself for a youtube-nocookie player in place; without JS, it opens the video on YouTube.
+ */
+function film(camp: Camp): string {
+  const v = camp.video
+  if (!v) return ''
+  const poster = photoSource(v.poster)
+  const watch = `https://www.youtube.com/shorts/${encodeURIComponent(v.youtubeId)}`
+  return `<div class="film" data-reveal>
+    <div class="film__frame">
+      <a class="film__play" href="${esc(watch)}"${ext(true)} data-yt="${esc(v.youtubeId)}" data-yt-title="${esc(v.title)}">
+        <img src="${poster.src}" srcset="${poster.srcset}" sizes="(min-width: 768px) 340px, 80vw" alt="" width="${poster.width}" height="${poster.height}" loading="lazy" decoding="async">
+        <span class="film__button">${icon.play}<span class="sr-only">Play the film: ${esc(v.title)} (YouTube)</span></span>
+      </a>
+    </div>
+    <div class="film__copy">
+      <p class="film__kicker">Film</p>
+      <p class="film__title">${esc(v.title)}.</p>
+      <p class="film__caption">${esc(v.caption)}</p>
+      <a class="link" href="${esc(watch)}"${ext(true)}>Watch on YouTube</a>
+    </div>
+  </div>`
+}
+
 function crew(camp: Camp): string {
-  const wall = camp.photos.wall.map((p, i) => `<li style="--i:${i}">${photo(p, `Crew ${i + 1}`, 'crew__photo', '(min-width: 800px) 25vw, 50vw')}</li>`).join('')
+  const wall = camp.photos.wall
+    .map((p, i) => `<li style="--i:${i}">${photo(p, `Crew ${i + 1}`, 'crew__photo', '(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw')}</li>`)
+    .join('')
   const quotes = camp.testimonials.length
     ? `<ul class="quotes">${camp.testimonials
         .map((t) => `<li><blockquote><p>“${esc(t.quote)}”</p></blockquote><p class="quote__who">${esc(t.name)} <span>${esc(t.detail)}</span></p></li>`)
@@ -383,68 +433,100 @@ function crew(camp: Camp): string {
   <div class="crew__head">
     <p class="kicker" data-reveal>Crew</p>
     <h2 class="h2" id="crew-title" data-split>A decade of crews before yours.</h2>
+    <p class="lede" data-reveal>Rockets, gliders, telescopes and a lot of newspaper spacesuits. Photos from previous Astro Space Camps.</p>
   </div>
+  ${film(camp)}
   <ul class="crew__wall" data-crew-wall aria-label="Photos from previous camps">${wall}</ul>
   ${quotes}
 </section>`
 }
 
+type Track = Camp['tracks'][number]
+type Batch = Camp['batches'][number]
+/** Tracks with the same key cost the same. */
+const priceKey = (t: Track) => `${t.earlyBird.amount}|${t.regular.amount}`
+
 function batches(camp: Camp): string {
   const fee = camp.fees
-  /** One price table per track: the two tracks are priced separately. */
-  const priceBlock = () => {
-    const groups = camp.tracks
-      .map((t) => {
-        const rows = [t.earlyBird, t.regular]
-          .map((p) => {
-            const amount = p.amount != null ? `<span class="price__amount">${inr(p.amount)}</span>` : `<span class="price__amount price__amount--tbd">TBD</span>`
-            const until = p.until ? `<span class="price__until">until ${longDate(p.until)}</span>` : ''
-            return `<div class="price"><span class="price__label">${esc(p.label)}</span>${amount}${until}</div>`
-          })
-          .join('')
-        return `<div class="prices__track"><p class="prices__track-label">${esc(t.label)}</p><div class="prices">${rows}</div></div>`
+  const v = camp.venue
+  const samePrice = camp.tracks.every((t) => priceKey(t) === priceKey(camp.tracks[0]))
+  /** Early-bird and regular price for one track. The early-bird deadline belongs to the batch. */
+  const priceRows = (t: Track, b: Batch) =>
+    [t.earlyBird, t.regular]
+      .map((p, i) => {
+        const early = i === 0
+        const amount = p.amount != null ? `<span class="price__amount">${inr(p.amount)}</span>` : `<span class="price__amount price__amount--tbd">TBD</span>`
+        const until = early && b.earlyBirdUntil ? `<span class="price__until">until ${longDate(b.earlyBirdUntil)}</span>` : ''
+        // data-until lets ui/basics.ts mark the early-bird row as ended once the date has passed.
+        return `<div class="price"${early && b.earlyBirdUntil ? ` data-until="${b.earlyBirdUntil}"` : ''}><span class="price__label">${esc(p.label)}</span>${amount}${until}</div>`
       })
       .join('')
+  /** One price table per track, or a single table when every track costs the same. */
+  const priceBlock = (b: Batch) => {
+    const groups = samePrice
+      ? [{ label: `Fee · ${camp.tracks.map((t) => t.label).join(' or ')} track`, rows: priceRows(camp.tracks[0], b) }]
+      : camp.tracks.map((t) => ({ label: t.label, rows: priceRows(t, b) }))
     const noneSet = camp.tracks.every((t) => t.earlyBird.amount == null && t.regular.amount == null)
     const pending = noneSet ? `<p class="price__pending">${esc(fee.pendingMessage)}. Register interest and we’ll message you first.</p>` : ''
-    return `<div class="prices__tracks">${groups}</div>${pending}`
+    return `<div class="prices__tracks">${groups
+      .map((g) => `<div class="prices__track"><p class="prices__track-label">${esc(g.label)}</p><div class="prices">${g.rows}</div></div>`)
+      .join('')}</div>${pending}`
   }
   const cards = camp.batches
     .map((b, i) => {
       const reg = registerHref(camp, b.id)
       const pay = camp.links.pay ? `<a class="btn btn--ghost" href="${esc(camp.links.pay)}"${ext(true)}>Pay now</a>` : ''
+      const schedule = b.scheduleUrl
+        ? `<a class="link" href="${esc(b.scheduleUrl)}"${ext(true)}>Camp schedule</a>`
+        : `<a class="link" href="#mission-log" data-batch-pick="${b.id}">Day-by-day itinerary</a>`
+      const facts: Array<[string, string]> = [
+        ['Duration', `${camp.format.days} days / ${camp.format.nights} nights`],
+        ['Eligibility', `Grades ${camp.grades.from}–${camp.grades.to}`],
+        ['Camp type', camp.format.residential ? 'Residential' : 'Day camp'],
+        ['Location', esc(venueLine(camp))],
+        ['Accommodation', tbc(v.accommodation)],
+        ['Schedule', schedule],
+        ['Contact', `<a class="link" href="tel:${esc(camp.contact.phone)}">${esc(camp.contact.whatsappDisplay)}</a>`],
+      ]
       return `<article class="patch" data-patch="${b.id}" style="--i:${i}">
         <svg class="patch__emblem" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
           <defs><path id="ring-${b.id}" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
           <circle class="patch__ring" cx="60" cy="60" r="57"/><circle class="patch__ring patch__ring--inner" cx="60" cy="60" r="34"/>
-          <text class="patch__ringtext"><textPath href="#ring-${b.id}" textLength="272">${esc(b.label.toUpperCase())} · ASC ${camp.year} · ${esc(camp.venue.town.toUpperCase())} ·</textPath></text>
+          <text class="patch__ringtext"><textPath href="#ring-${b.id}" textLength="272">${esc(b.label.toUpperCase())} · ASC ${camp.year} · ${esc(v.town.toUpperCase())} ·</textPath></text>
           <text class="patch__num" x="60" y="70" text-anchor="middle">${String(i + 1).padStart(2, '0')}</text>
         </svg>
         <header class="patch__head">
           <h3 class="patch__title">${esc(b.label)}</h3>
           ${tentativeBadge(b.tentative)}
+          ${b.limitedSeats ? '<span class="badge badge--seats">Limited seats</span>' : ''}
         </header>
         <p class="patch__dates"><time datetime="${b.start}">${longDate(b.start)}</time> – <time datetime="${b.end}">${longDate(b.end)}</time></p>
-        <p class="patch__meta">Grades ${camp.grades.from}–${camp.grades.to} · ${camp.format.days} days / ${camp.format.nights} nights · ${esc(camp.venue.town)}</p>
-        ${priceBlock()}
+        <dl class="patch__facts">${facts.map(([k, val]) => `<div><dt>${k}</dt><dd>${val}</dd></div>`).join('')}</dl>
+        ${priceBlock(b)}
         <div class="patch__ctas">
-          <a class="btn btn--ignite" href="${esc(reg.href)}"${ext(reg.external)} data-magnetic data-register>Register for ${esc(b.label)} ${icon.arrow}</a>
+          <a class="btn btn--ignite" href="${esc(reg.href)}"${ext(reg.external)} data-magnetic data-register>${registerVerb(camp) === 'Register' ? 'Register' : 'Register interest'} for ${esc(b.label)} ${icon.arrow}</a>
           ${pay}
         </div>
       </article>`
     })
     .join('')
+  const dc = camp.dayCamp
   return `<section class="batches" id="batches" aria-labelledby="batches-title">
   <div class="batches__head">
     <p class="kicker" data-reveal>Batches &amp; fees</p>
     <h2 class="h2" id="batches-title" data-split>Choose your mission.</h2>
-    <p class="lede" data-reveal>${camp.batches.some((b) => b.tentative) ? 'Both batches are tentative until the organisers confirm them. ' : 'Both batches are confirmed. '}Same programme, different sky.</p>
+    <p class="lede" data-reveal>${camp.batches.some((b) => b.tentative) ? 'Both batches are tentative until the organisers confirm them. ' : 'Both batches are confirmed. '}Same programme, different sky.${camp.batches.some((b) => b.limitedSeats) ? ' Seats are limited.' : ''}</p>
   </div>
   <div class="patches">${cards}</div>
   <div class="inclusions" data-reveal>
     <h3 class="h3">Every batch includes</h3>
     <ul class="ticks ticks--grid">${camp.inclusions.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
   </div>
+  <a class="daycamp-teaser" href="${esc(dc.path)}" data-reveal>
+    <span class="daycamp-teaser__kicker">Grades ${dc.grades.from}–${dc.grades.to}</span>
+    <span class="daycamp-teaser__title">A ${esc(dc.label)} for younger explorers is coming.</span>
+    <span class="daycamp-teaser__line">${esc(dc.status)}. ${icon.arrow}</span>
+  </a>
 </section>`
 }
 
@@ -461,7 +543,7 @@ function faq(camp: Camp): string {
   <div class="faq__head">
     <p class="kicker" data-reveal>Questions parents ask</p>
     <h2 class="h2" id="faq-title" data-split>Before you say yes.</h2>
-    <p class="lede" data-reveal>Can’t find it? <a class="link" href="${esc(whatsappHref(camp, `Hi! I have a question about ${camp.name}.`))}"${ext(true)}>Message us on WhatsApp</a> at ${esc(camp.contact.whatsappDisplay)}.</p>
+    <p class="lede" data-reveal>Can’t find it? <a class="link" href="${esc(whatsappHref(camp, `Hi! I have a question about ${camp.name}.`))}"${ext(true)}>Message us on WhatsApp</a> or call <a class="link" href="tel:${esc(camp.contact.phone)}">${esc(camp.contact.whatsappDisplay)}</a>.</p>
   </div>
   <div class="faq__list">${items}</div>
 </section>`
@@ -473,9 +555,9 @@ function footer(camp: Camp): string {
   return `<footer class="reentry" id="contact" aria-labelledby="footer-title">
   <div class="reentry__glow" aria-hidden="true"></div>
   <div class="reentry__inner">
-    <h2 class="reentry__title" id="footer-title" data-split>See you under the Kuppam sky.</h2>
+    <h2 class="reentry__title" id="footer-title" data-split>See you under the ${esc(camp.venue.town)} sky.</h2>
     <div class="reentry__ctas">
-      <a class="btn btn--ignite btn--lg" href="${esc(registerHref(camp).href)}"${ext(true)} data-magnetic data-register>Register interest ${icon.arrow}</a>
+      <a class="btn btn--ignite btn--lg" href="${esc(registerHref(camp).href)}"${ext(true)} data-magnetic data-register>${registerVerb(camp)} ${icon.arrow}</a>
       <a class="btn btn--ghost btn--lg" href="${esc(whatsappHref(camp, `Hi! I have a question about ${camp.name}.`))}"${ext(true)}>${icon.whatsapp} ${esc(camp.contact.whatsappDisplay)}</a>
     </div>
     <div class="reentry__grid">
@@ -488,11 +570,11 @@ function footer(camp: Camp): string {
         </div>
         <p class="newsletter__status" id="nl-status" role="status">${nl ? '' : 'Email sign-up opens soon. Until then, WhatsApp us for updates.'}</p>
       </form>
-      <div class="reentry__social"><p class="reentry__label">Follow</p><ul>${socials}</ul></div>
+      <div class="reentry__social"><p class="reentry__label">Follow</p><ul>${socials}</ul><p class="reentry__label reentry__label--gap">Younger students</p><ul><li><a class="link" href="${esc(camp.dayCamp.path)}">${esc(camp.dayCamp.label)}, Grades ${camp.dayCamp.grades.from}–${camp.dayCamp.grades.to}</a></li></ul></div>
     </div>
     <div class="reentry__base">
       ${camp.brand.ascLogo ? logoImg(camp, 'reentry__logo', camp.shortName, ' loading="lazy" decoding="async"') : ''}
-      <p>© ${camp.year} ${esc(camp.organizers.map((o) => o.name).join(' × '))} · <span class="reentry__clock" data-ist-clock>Kuppam, ${camp.sky.timezoneLabel}</span></p>
+      <p>© ${camp.year} ${esc(camp.organizers.map((o) => o.name).join(' × '))} · <span class="reentry__clock" data-ist-clock>${esc(camp.venue.town)}, ${camp.sky.timezoneLabel}</span></p>
     </div>
   </div>
 </footer>`
@@ -501,7 +583,7 @@ function footer(camp: Camp): string {
 function dock(camp: Camp): string {
   const reg = registerHref(camp)
   return `<div class="dock" data-dock>
-  <a class="btn btn--ignite" href="${esc(reg.href)}"${ext(reg.external)} data-register>Register interest</a>
+  <a class="btn btn--ignite" href="${esc(reg.href)}"${ext(reg.external)} data-register>${registerVerb(camp)}</a>
   <a class="btn btn--icon" href="${esc(whatsappHref(camp, `Hi! I have a question about ${camp.name}.`))}"${ext(true)} aria-label="Ask on WhatsApp">${icon.whatsapp}</a>
 </div>`
 }
@@ -512,17 +594,22 @@ export function renderHead(camp: Camp, eph: BatchEphemeris[]): string {
   const s = camp.site
   const og = s.url + s.ogImage
   const events = camp.batches.map((b, i) => {
-    // One Offer per track that has a regular price; no price set means no offers key at all.
-    const trackOffers = camp.tracks
-      .filter((t) => t.regular.amount != null)
-      .map((t) => ({
-        '@type': 'Offer',
-        name: `${t.label} track`,
-        price: t.regular.amount,
-        priceCurrency: camp.fees.currency,
-        url: registerHref(camp, b.id).href,
-        availability: 'https://schema.org/InStock',
-      }))
+    // An early-bird Offer (valid until the batch's deadline) and a regular Offer per track; tracks with
+    // identical prices are merged. No price set means no offers key at all.
+    const availability = b.limitedSeats ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock'
+    const priceGroups = new Map<string, Track[]>()
+    for (const t of camp.tracks) priceGroups.set(priceKey(t), [...(priceGroups.get(priceKey(t)) ?? []), t])
+    const trackOffers = [...priceGroups.values()].flatMap((ts) => {
+      const t = ts[0]
+      const who = `${ts.map((x) => x.label).join(' or ')} track`
+      const base = { '@type': 'Offer', priceCurrency: camp.fees.currency, url: registerHref(camp, b.id).href, availability }
+      return [
+        ...(t.earlyBird.amount != null
+          ? [{ ...base, name: `${who}, ${t.earlyBird.label.toLowerCase()}`, price: t.earlyBird.amount, ...(b.earlyBirdUntil ? { validThrough: `${b.earlyBirdUntil}T23:59:59${camp.sky.utcOffset}` } : {}) }]
+          : []),
+        ...(t.regular.amount != null ? [{ ...base, name: `${who}, ${t.regular.label.toLowerCase()}`, price: t.regular.amount }] : []),
+      ]
+    })
     const offers = trackOffers.length ? { offers: trackOffers } : {}
     return {
       '@context': 'https://schema.org',
@@ -537,7 +624,14 @@ export function renderHead(camp: Camp, eph: BatchEphemeris[]): string {
       location: {
         '@type': 'Place',
         name: camp.venue.name,
-        address: { '@type': 'PostalAddress', addressLocality: camp.venue.town, addressRegion: camp.venue.state, addressCountry: camp.venue.country },
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: `${camp.venue.street}, ${camp.venue.area}`,
+          addressLocality: camp.venue.town,
+          addressRegion: camp.venue.state,
+          postalCode: camp.venue.postalCode,
+          addressCountry: camp.venue.country,
+        },
         geo: { '@type': 'GeoCoordinates', latitude: camp.venue.latitude, longitude: camp.venue.longitude },
       },
       image: [og],
@@ -569,7 +663,7 @@ export function renderHead(camp: Camp, eph: BatchEphemeris[]): string {
     <meta property="og:image" content="${esc(og)}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="The real night sky over the Agastya campus, Kuppam, on night one of ${esc(camp.name)}">
+    <meta property="og:image:alt" content="The real night sky over ${esc(camp.venue.town)} on night one of ${esc(camp.name)}">
     <meta property="og:locale" content="${esc(s.locale)}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#05070d">
@@ -596,4 +690,79 @@ export function renderBody(camp: Camp, eph: BatchEphemeris[]): string {
     footer(camp),
     dock(camp),
   ].join('\n')
+}
+
+// ───────────────────────────────── Day Camp page (/day-camp/) ─────────────────────────────────
+
+const dayCampUrl = (camp: Camp) => camp.site.url + camp.dayCamp.path
+const dayCampTitle = (camp: Camp) => `${camp.shortName} ${camp.dayCamp.label} for Grades ${camp.dayCamp.grades.from}–${camp.dayCamp.grades.to}`
+
+export function renderDayCampHead(camp: Camp): string {
+  const s = camp.site
+  const dc = camp.dayCamp
+  const title = `${dayCampTitle(camp)}: ${dc.status.toLowerCase()}`
+  const description = `${camp.shortName} is coming to Grades ${dc.grades.from} to ${dc.grades.to} as a ${dc.label.toLowerCase()}. ${dc.status}. For Grades ${camp.grades.from}–${camp.grades.to}, see the residential ${camp.name}.`
+  // The share card (og.jpg) carries the residential camp's headline, so this page shares the plain sky poster instead.
+  const og = `${s.url}/posters/sky-${camp.batches[0].id}-1600.jpg`
+  return `<title>${esc(title)}</title>
+    <meta name="description" content="${esc(description)}">
+    <link rel="canonical" href="${esc(dayCampUrl(camp))}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="${esc(camp.shortName)}">
+    <meta property="og:title" content="${esc(title)}">
+    <meta property="og:description" content="${esc(description)}">
+    <meta property="og:url" content="${esc(dayCampUrl(camp))}">
+    <meta property="og:image" content="${esc(og)}">
+    <meta property="og:image:width" content="1600">
+    <meta property="og:image:height" content="1000">
+    <meta property="og:image:alt" content="The night sky, rendered star by star">
+    <meta property="og:locale" content="${esc(s.locale)}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#05070d">`
+}
+
+export function renderDayCampBody(camp: Camp): string {
+  const dc = camp.dayCamp
+  const b = camp.batches[0]
+  const notify = whatsappHref(camp, `Hi! Please let me know when details of the ${camp.shortName} ${dc.label} for Grades ${dc.grades.from}–${dc.grades.to} are announced.`)
+  return `<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header is-solid">
+  <a class="brand" href="/">${brandMark(camp)}<span class="sr-only">, home</span></a>
+  <div class="site-header__actions">
+    <a class="btn btn--ghost btn--sm" href="/"><span><span class="hide-sm">Residential camp, </span>Grades ${camp.grades.from}–${camp.grades.to}</span></a>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section class="hero hero--daycamp" aria-labelledby="dc-title">
+    <div class="hero__sky" aria-hidden="true">
+      <picture class="hero__poster">
+        <source media="(max-aspect-ratio: 4/5)" type="image/avif" srcset="/posters/sky-${b.id}-portrait.avif">
+        <source media="(max-aspect-ratio: 4/5)" type="image/jpeg" srcset="/posters/sky-${b.id}-portrait.jpg">
+        <source type="image/avif" srcset="/posters/sky-${b.id}-800.avif 800w, /posters/sky-${b.id}-1600.avif 1600w" sizes="100vw">
+        <img src="/posters/sky-${b.id}-1600.jpg" srcset="/posters/sky-${b.id}-800.jpg 800w, /posters/sky-${b.id}-1600.jpg 1600w" sizes="100vw" alt="" width="1600" height="1000" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="hero__content">
+      <p class="eyebrow">${esc(camp.shortName)} <span class="eyebrow__sep">·</span> ${esc(dc.label)}</p>
+      <h1 class="hero__title" id="dc-title">A ${esc(dc.label.toLowerCase())} for Grades&nbsp;${dc.grades.from}–${dc.grades.to}.</h1>
+      <p><span class="badge badge--soon">${esc(dc.status)}</span></p>
+      <p class="hero__sub">Dates, venue, fees and the programme for the ${esc(dc.label)} will be announced on this page. Message us and we will tell you as soon as they are out.</p>
+      <ul class="hero__facts">
+        <li><strong>Grades ${dc.grades.from}–${dc.grades.to}</strong></li>
+        <li>${esc(dc.label)}</li>
+        <li>${esc(dc.status)}</li>
+      </ul>
+      <div class="hero__ctas">
+        <a class="btn btn--ignite" href="${esc(notify)}"${ext(true)}>${icon.whatsapp} Tell me when it opens</a>
+        <a class="btn btn--ghost" href="/">Grades ${camp.grades.from}–${camp.grades.to}: the residential camp ${icon.arrow}</a>
+      </div>
+      <p class="daycamp__contact">Questions? Call or WhatsApp <a class="link" href="tel:${esc(camp.contact.phone)}">${esc(camp.contact.whatsappDisplay)}</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="daycamp__footer">
+  ${camp.brand.ascLogo ? logoImg(camp, 'reentry__logo', camp.shortName, ' loading="lazy" decoding="async"') : ''}
+  <p>© ${camp.year} ${esc(camp.organizers.map((o) => o.name).join(' × '))}</p>
+</footer>`
 }

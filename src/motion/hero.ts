@@ -56,7 +56,7 @@ export function bindSky(sky: Sky, lite: boolean) {
       container.classList.remove('is-fixed')
       if (readout) readout.innerHTML = staticReadout
       const mode = document.querySelector('[data-sky-mode]')
-      if (mode) mode.textContent = 'Star positions computed for the campus'
+      if (mode) mode.textContent = `Star positions computed for ${camp.venue.town}`
       ScrollTrigger.refresh()
     })
   })

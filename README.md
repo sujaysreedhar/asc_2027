@@ -1,10 +1,11 @@
 # Astro Space Camp 2027 website
 
-The official site for Astro Space Camp 2027 (Genex Space × SSERD). The hero renders **the real night sky above the Agastya campus, Kuppam, at 21:00 IST on night one** of the selected batch. Star positions come from the HYG catalogue, and Moon and planet positions are computed for the actual dates in the config.
+The official site for Astro Space Camp 2027 (Genex Space × SSERD). The hero renders **the real night sky above the venue (Genex Space, Bengaluru) at 21:00 IST on night one** of the selected batch. Star positions come from the HYG catalogue, and Moon and planet positions are computed for the actual dates in the config.
 
 - Static site: Vite + TypeScript, three.js (`three/webgpu` + TSL, automatic WebGL 2 fallback), GSAP, Lenis
 - Works without JavaScript, with reduced motion, and without WebGL (it shows a still image of the same sky)
 - Everything editable lives in **one file**: `src/content/camp.config.ts`
+- Two pages: the camp site (`/`) and the Day Camp page for Grades 3–6 (`/day-camp/`)
 
 See also: [`research.md`](research.md) (research and design brief), [`motion-script.md`](motion-script.md) (choreography), [`NOTES.md`](NOTES.md) (**read before launch**: placeholders, assumptions, test results).
 
@@ -38,10 +39,14 @@ Open **`src/content/camp.config.ts`**. Every value is commented. Common edits:
 |---|---|---|
 | Batch dates | `batches[].start`, `batches[].end` (`'YYYY-MM-DD'`) | The hero sky, itinerary dates, moonrise times, batch cards and search-engine data all update. **Re-render posters** (below). |
 | "Tentative" badge | `batches[].tentative: false` | Removes the badge everywhere and from the schema.org data |
-| Fees | Per track: `tracks[].earlyBird.amount`, `tracks[].regular.amount` (numbers, e.g. `48000`), `tracks[].earlyBird.until` | Each track is priced separately. While every amount is `null`, the site shows "TBD / Fees announcing soon" and publishes no price to search engines. Shown as ₹48,000. |
+| Fees | Per track: `tracks[].earlyBird.amount`, `tracks[].regular.amount` (numbers, e.g. `48000`) | When both tracks cost the same, each batch card shows one table. While every amount is `null`, the site shows "TBD / Fees announcing soon" and publishes no price to search engines. Shown as ₹48,000. |
+| Early-bird deadline | Per batch: `batches[].earlyBirdUntil` (`'YYYY-MM-DD'`) | After the date, visitors' browsers strike the early-bird price through; rebuild to drop it from the HTML |
+| "Limited seats" badge | `batches[].limitedSeats` | |
+| Schedule link | `batches[].scheduleUrl` | While `null`, the card links to the itinerary on this page. Only link a document anyone can open |
+| Venue, accommodation, pickup | `venue` (`accommodation`, `pickup`: `null` shows "To be confirmed") | Changing `latitude`/`longitude` moves the sky: **re-render posters** (below) |
 | Register link | `links.register` (or per batch: `batches[].registerUrl`) | While `null`, Register opens WhatsApp with a pre-filled message |
 | Pay link | `links.pay` | Adds a "Pay now" button to each batch card |
-| WhatsApp | `contact.whatsapp` (digits only, with 91) and `contact.whatsappDisplay` | |
+| WhatsApp / phone | `contact.whatsapp` (digits only, with 91), `contact.whatsappDisplay`, `contact.phone` (for tap-to-call) | |
 | Stats | `stats` | e.g. `{ value: 2500, suffix: '+', label: 'students', note: '…' }` |
 | FAQ | `faq` | Set `confirmed: true` to remove the "To be confirmed" tag |
 | Day themes & tracks | `itinerary`, `tracks` | Nine entries in order. `theme` is the shared headline; fill `advanced`/`basic` only on days the two tracks split, or leave both `null` for a shared day |
@@ -50,7 +55,9 @@ Open **`src/content/camp.config.ts`**. Every value is commented. Common edits:
 | Testimonials | `testimonials` | Real quotes only; while empty, an invitation to share stories is shown |
 | Newsletter | `links.newsletterEndpoint` | Any endpoint that accepts a POST with an `email` field |
 | Logos | `brand.ascLogo` (+ `brand.ascLogoSize`), `organizers[].logo` | The ASC logo is `public/brand/asc-logo.svg`. Put organiser logos in `public/brand/` (see the README there) |
-| Photos | `photos.learn/build/launch`, `photos.wall[]` | Put files in `public/photos/`; give each an `alt`, `width` and `height` |
+| Photos | `photos.learn/build/launch`, `photos.wall[]` | Put the full-size file in `photos-original/`, run `npm run photos`, then list it by file name without the extension (e.g. `'rocket-assembly'`) with an `alt` and `caption`. The build fails on a name it can't find |
+| Film | `video` (`youtubeId`, `title`, `caption`, `poster`) | Click-to-play: nothing loads from YouTube until someone presses play. `null` hides it |
+| Day Camp page | `dayCamp` | `status` is the "Details to be announced soon" line |
 | Live 3D sky on phones | `sky.liveOnMobile` | `false` serves the still image of the same sky to phones (see NOTES.md §5) |
 
 After editing, run `npm run build` (or just save if `npm run dev` is running; the dev server restarts itself).
@@ -87,6 +94,7 @@ Before going live, update `site.url` in the config if the domain isn't `https://
 | `npm run build` | Typecheck + production build to `dist/` |
 | `npm run preview` | Serve `dist/` on :4173 |
 | `npm run release` | Build → render posters/OG image → build again |
+| `npm run photos` | `photos-original/` → `public/photos/*-800.webp, *-1600.webp` (EXIF stripped) and `src/content/photos.gen.ts` |
 | `npm run sky:verify` | Checks the sky maths against astronomy-engine; fails if any star is off by > 3′ (currently ≤ 24.5″) |
 | `npm run sky:data` | Rebuilds `public/sky/*` from the star catalogues (downloads HYG v3.7 if missing). Only needed if the catalogues change. |
 | `npm run fonts` | Re-subsets the fonts (needs `pip install fonttools brotli`) |
@@ -103,14 +111,17 @@ Before going live, update `site.url` in the config if the domain isn't `https://
 ```
 src/
   content/camp.config.ts   ← all editable content
-  content/render.ts        ← turns the config into static HTML at build time (JS-off readable)
+  content/render.ts        ← turns the config into static HTML at build time (JS-off readable), both pages
+  content/photos.gen.ts    ← photo sizes, generated by npm run photos
   content/ephemeris.ts     ← Moon/planets/moonrise per batch, computed at build time
   sky/astro.ts             ← sidereal time, precession, horizon transform (verified)
   sky/scene.ts             ← the WebGL sky (TSL shaders), lazy-loaded after first paint
   sky/boot.ts              ← device tiering + fallback to the poster
   motion/*                 ← Lenis + ScrollTrigger choreography, countdown, hero
   ui/basics.ts             ← menu, FAQ, dock, newsletter, clock (works in every mode)
-scripts/                   ← sky data, font subsetting, posters, screenshots, maths check
+day-camp/index.html        ← shell for /day-camp/ (filled by render.ts)
+photos-original/           ← full-size camp photos (archive, not served)
+scripts/                   ← sky data, photos, font subsetting, posters, screenshots, maths check
 docs/screenshots/          ← delivery screenshots (desktop, mobile, fallbacks)
 ```
 

@@ -1,11 +1,12 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
 import { camp } from './src/content/camp.config.ts'
 import { computeEphemeris } from './src/content/ephemeris.ts'
-import { renderHead, renderBody } from './src/content/render.ts'
+import { renderHead, renderBody, renderDayCampHead, renderDayCampBody } from './src/content/render.ts'
 
 /**
  * Static generation from src/content/camp.config.ts:
- *  - fills index.html with the full page (readable with JS off),
+ *  - fills index.html with the full page (readable with JS off), and day-camp/index.html with the Day Camp page,
  *  - exposes `virtual:sky-ephemeris` (Moon/planet positions + nightly darkness)
  *    computed at build time, so browsers never download astronomy-engine.
  * Editing the config restarts the dev server automatically (Vite watches config deps).
@@ -20,9 +21,11 @@ function campContent(): Plugin {
     load: (id) => (id === RESOLVED ? `export const ephemeris = ${JSON.stringify(ephemeris)}` : null),
     transformIndexHtml: {
       order: 'pre',
-      handler(html) {
+      handler(html, ctx) {
+        if (html.includes('<!--asc:daycamp-head-->') && html.includes('<!--asc:daycamp-body-->'))
+          return html.replace('<!--asc:daycamp-head-->', renderDayCampHead(camp)).replace('<!--asc:daycamp-body-->', renderDayCampBody(camp))
         if (!html.includes('<!--asc:head-->') || !html.includes('<!--asc:body-->'))
-          throw new Error('index.html is missing the <!--asc:head--> / <!--asc:body--> markers')
+          throw new Error(`${ctx.path} is missing the <!--asc:head--> / <!--asc:body--> markers`)
         return html.replace('<!--asc:head-->', renderHead(camp, ephemeris)).replace('<!--asc:body-->', renderBody(camp, ephemeris))
       },
     },
@@ -33,6 +36,10 @@ export default defineConfig({
   plugins: [campContent()],
   build: {
     target: 'es2022',
+    // Two pages: the camp site and the Day Camp page (served at /day-camp/).
+    rolldownOptions: {
+      input: { main: fileURLToPath(new URL('index.html', import.meta.url)), dayCamp: fileURLToPath(new URL('day-camp/index.html', import.meta.url)) },
+    },
     assetsInlineLimit: 0,
     cssMinify: true,
     // The only large chunk is the lazily loaded sky (three/webgpu, ~230 KB gzip), fetched after first

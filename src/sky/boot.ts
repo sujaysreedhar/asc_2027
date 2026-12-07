@@ -61,7 +61,7 @@ export async function bootSky(tier: SkyTier, progress: Progress | null, labelExc
     progress?.set('sky-assets', 1)
     progress?.set('sky-gpu', 1)
     const mode = document.querySelector('[data-sky-mode]')
-    if (mode) mode.textContent = `Live sky computed for the campus (${sky.isWebGPU ? 'WebGPU' : 'WebGL 2'})`
+    if (mode) mode.textContent = `Live sky computed for ${camp.venue.town} (${sky.isWebGPU ? 'WebGPU' : 'WebGL 2'})`
     return sky
   } catch (err) {
     // Fail loudly in the console, gracefully on screen: the poster of the same sky stays.

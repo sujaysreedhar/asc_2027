@@ -6,21 +6,25 @@ Read this before launch. Items are ordered by how much they matter to a parent r
 
 | # | Item | Status | Where to fix |
 |---|------|--------|--------------|
-| 1 | **Fees** | Amounts still not decided, but the shape is in: each track is priced separately, with an early-bird and a regular amount. Every price shows **TBD** and "Fees announcing soon", and no number reaches the page or the schema.org data until the amounts are set. Needs five values: `earlyBird.amount`, `earlyBird.until` and `regular.amount` on each of the two tracks. Do not price off the kit costs in section 3b, which are cost of delivery. | `tracks[]` in `src/content/camp.config.ts` |
+| 0 | **Venue moved to Genex Space, Bengaluru** (7 Dec 2026) | The client's batch details say *Location: Genex Space, Accommodation: TBC*, and they confirmed the camp moves from the Agastya campus, Kuppam, to Genex Space in Bengaluru. Every Kuppam/Agastya mention is gone from the site, and the hero sky, posters and share image are now computed for Bengaluru. **Check before launch:** (a) the street address (7C, 1st C Main, 14th A Cross Road, Sector 6, HSR Layout, 560102) comes from genex.space, so confirm the camp is held there and not at another Genex site; (b) the coordinates 12.91° N, 77.64° E are an estimate for HSR Layout Sector 6; (c) **accommodation and pickup/drop** show "To be confirmed" until set; (d) the "Is the camp safe?" FAQ no longer mentions Agastya's 24/7 campus security and is marked "To be confirmed"; the inclusions list still says "24/7 security" (from the brief), so confirm it holds at the new venue. | `venue` in the config |
+| 0b | **The hero promises a dark sky the city will not show** | The headline still reads "This is the sky your child will see on night one", and the render shows thousands of stars and the Milky Way. From HSR Layout, light pollution hides the Milky Way and most of those stars. Star positions are correct for Bengaluru; their visibility is not. The horizon now has a faint all-round city glow instead of a dome toward Bengaluru, nothing more. Decide whether to keep the line, soften it, or say where the night-sky sessions happen once the stay is known. | `hero()` in `src/content/render.ts`, `src/sky/scene.ts` |
+| 1 | ~~**Fees**~~ | **Set 7 Dec 2026.** Early bird ₹48,000, regular ₹50,000, the same for both tracks, so each batch card shows one table ("Advanced or Basic track"). The early-bird deadline is per batch: 28 Feb 2027 (Batch 1) and 30 Apr 2027 (Batch 2), in `batches[].earlyBirdUntil`. The site is static, so after a deadline a visitor's browser strikes the early-bird price through and says "ended" (`earlyBird()` in `src/ui/basics.ts`); rebuild to remove it from the HTML and the schema.org offers (which carry `validThrough`). Both batches show a **Limited seats** badge and use `LimitedAvailability`. **Refund policy** is still unknown; its FAQ routes to WhatsApp. | `tracks[]`, `batches[]` |
 | 2 | ~~**Dates**~~ | **Confirmed 6 Nov 2026** by the client, from their batch sheet: Batch 1 **23 Apr – 1 May 2027**, Batch 2 **25 Jun – 3 Jul 2027** (both Fri → Sat, 9 days / 8 nights). `tentative` is now `false` on both, so no badge is rendered, the batches lede and the "Are the dates final?" FAQ both read as confirmed, and the JSON-LD carries plain dates. | `batches[].start/end`, `batches[].tentative` |
-| 3 | **WhatsApp +91 81476 19141** | Taken from the brief and **not verified**. Every Register button opens WhatsApp with a pre-filled message until a registration URL exists. | `contact.whatsapp`, `links.register` |
-| 4 | **Organiser logos** (Genex Space, SSERD) | **Missing.** The network policy blocked the organisers' sites, so the footer shows text wordmarks. The **ASC logo is in place** (supplied 5 Nov 2026, `public/brand/asc-logo.svg`): header, countdown, footer and share image. Only Illustrator export clutter was removed (DOCTYPE, an empty layer, a stray 12-unit "™" text element); every shape and colour is unchanged. The favicon is the logo's own crescent and stars on the site's dark background. | Drop files in `public/brand/` and set `organizers[].logo` in the config |
-| 5 | **Camp photos** | **Missing**, for the same reason. 11 labelled "Photo slot" frames say "camp photo to be added". No stock or AI images were used. | `public/photos/` and `photos` in the config |
-| 6 | **Testimonials** | None found in any reachable source; the only one surfaced belonged to an unrelated London camp. The Crew section shows an invitation to share a story instead of quotes. | `testimonials` in the config |
+| 3 | ~~**WhatsApp +91 81476 19141**~~ | **Replaced 7 Dec 2026** by the client's contact number **+91 91870 99707**, which the old astrospacecamp.com already used for WhatsApp. It is used for every WhatsApp link and as a tap-to-call number on the batch cards and the FAQ. | `contact` |
+| 4 | **Organiser logos** (Genex Space, SSERD) | **Downloaded, not switched on.** Both SVGs were copied from the old astrospacecamp.com on 7 Dec 2026 into `public/brand/genex-space.svg` and `sserd.svg`. The Genex logo is dark blue (#03476B) and would barely show on the dark footer, so ask for a light version first (see `public/brand/README.txt`). Until then the footer shows text wordmarks. The **ASC logo is in place** (supplied 5 Nov 2026, `public/brand/asc-logo.svg`): header, countdown, footer and share image. Only Illustrator export clutter was removed (DOCTYPE, an empty layer, a stray 12-unit "™" text element); every shape and colour is unchanged. The favicon is the logo's own crescent and stars on the site's dark background. | Drop files in `public/brand/` and set `organizers[].logo` in the config |
+| 5 | ~~**Camp photos**~~ | **Added 7 Dec 2026** from the old astrospacecamp.com (before it is taken down). All 34 camp photos are archived full-size in `photos-original/` (not served); `npm run photos` makes 800/1600 px WebP copies in `public/photos/` with EXIF stripped. 15 are on the page (3 Learn/Build/Launch stages + a 12-photo wall); the rest wait in the archive. Left out on purpose: the old site's four space backgrounds (stock/AI, not camp photos) and two lower-resolution duplicates. The old site's YouTube Short is in the Crew section as a click-to-play film. Alt text was written from looking at each photo; captions are deliberately generic (no years or places), since the old site did not say which edition each photo is from. | `photos`, `video` in the config |
+| 6 | **Testimonials** | None found in any reachable source; the only one surfaced belonged to an unrelated London camp. The Crew section shows an invitation to share a story instead of quotes. **Lead (7 Dec 2026):** the old astrospacecamp.com shows several short five-star quotes from named students. They were not copied: ask the client whether they (and the families) are happy to reuse them. | `testimonials` in the config |
 | 7 | **FAQ answers marked "To be confirmed"** | Supervision ratio, phone policy, medical support, refunds and the packing list are not in the brief, so they say "to be confirmed" and route to WhatsApp. **No ratio or policy was invented.** | `faq[].confirmed` |
-| 8 | **Register / Pay links, newsletter endpoint** | Placeholders (`null`). The newsletter form is shown disabled with an explanation. | `links` in the config |
-| 9 | ~~**Day themes**~~ | **Resolved 6 Nov 2026.** All nine days now carry a real theme plus the Advanced/Basic split, from the client's batch sheet. | `itinerary`, `tracks` |
+| 8 | **Register link: check it is the live form** | Set 7 Dec 2026 to the client's Zoho form, so buttons now read "Register" and open the form. **The form's URL slug is `Testing`** (`…/form/Testing/formperma/…`); last year's was `AstroSpaceCamp2026`. Confirm this is the real 2027 form before launch. Pay link and newsletter endpoint are still `null` (the newsletter form is shown disabled). | `links` in the config |
+| 8b | **Camp schedule link not published** | The client sent a Google Sheet as the "camp schedule". It needs a Google sign-in (it returns 401 to the public), and it carries the per-kit cost columns in §3b. So the batch cards link to the on-page itinerary instead (and select that batch's dates). To link a document, publish a version without cost columns that anyone can open and set `batches[].scheduleUrl`. | `batches[].scheduleUrl` |
+| 8c | **Day Camp page** | Added 7 Dec 2026 at `/day-camp/` for Grades 3–6: "Details to be announced soon", with a WhatsApp "tell me when it opens" button. Linked from the nav, a card under the batches, the footer and a FAQ. It shares the sky poster, not `og.jpg`, because the share card carries the residential camp's headline. | `dayCamp` in the config, `renderDayCamp*` in `src/content/render.ts` |
+| 9 | ~~**Day themes**~~ | **Resolved 6 Nov 2026.** All nine days now carry a real theme plus the Advanced/Basic split, from the client's batch sheet. **Updated 7 Dec 2026** from the client's newer sheet (same for both batches): day 7 is now Satellites (ground station / CubeSat) and day 8 Rocketry (recovery / C-class rockets), swapped from before; day 2 Advanced is "Astronomical instruments & astrophotography". | `itinerary`, `tracks` |
 | 10 | ~~**Aircraft activities**~~ | **Resolved 6 Nov 2026.** The batch sheet names them: RC plane (Advanced) and chuck glider (Basic), both on day 5. Chips are now shown on the Aircraft card. | `disciplines[0].activities` |
 | 11 | ~~**Highlights labelled "from previous editions"**~~ | **Resolved 6 Nov 2026.** The highlights are now this edition's actual nine-day programme, so the list is labelled simply "Camp highlights" and the previous-editions claim is gone. | `highlights`, `missionLog` in `src/content/render.ts` |
 
 ## 2. Conflicts between the brief and research
 
-- **Campus size.** The brief and the camp's own previous copy say **200 acres**; Wikipedia says **~172 acres** ([Wikipedia](https://en.wikipedia.org/wiki/Agastya_International_Foundation)). The site uses 200 (brief = source of truth). The value is `venue.campusArea` if you want to change it.
+- ~~**Campus size.**~~ No longer relevant: the camp moved from the Agastya campus to Genex Space (§1, item 0).
 - **2026 edition details** (history only, not used on the site). One listing says Bengaluru, 8–16 May 2026, 9 days; the camp site says Kuppam, 22–28 June 2026. Recorded in `research/notes/history.md`.
 - **Genex Space as "ISRO educational content partner".** This is brief-given. I found no ISRO page naming Genex. SSERD *is* on ISRO's Space Tutor list ([ISRO](https://www.isro.gov.in/spacetutor.html)).
 - **"India's longest-running residential space camp".** This claim comes from the brief. SSERD's brochure says "India's first Astro Space Camp" (2017); no source confirms "longest-running".
@@ -29,10 +33,20 @@ None of these stopped the build. The brief's facts were used and the conflicts a
 
 ## 3. Found in research but deliberately not published
 - An email address, `astrospacecamp@sserd.org`, appears in one search extract. It is not in the brief, so it was left out; `contact.email` is ready if you want it.
-- Past fees: ₹20,000 in 2022, ₹30–37k in 2025, ₹48–50k in 2026. Not shown, because 2027 fees are TBD.
+- Past fees: ₹20,000 in 2022, ₹30–37k in 2025, ₹48–50k in 2026. Not shown (2027 fees are now on the page).
 - Social links: only the Facebook page (`facebook.com/astrospacecamp.sserd`) was confirmed by search, so only that is listed.
 
-## 3b. Batch 1 kit costing: INTERNAL, do not publish
+## 3b. Kit costing: INTERNAL, do not publish
+
+**Newer sheet (7 Dec 2026, dated for Batch 1, 23 Apr – 1 May 2027).** Changes from the table below:
+day 2 Advanced is "astronomical instruments / astrophotography" at ₹500 per kit and per student (was
+astrophotography at ₹600); days 7 and 8 swapped (ground station / CubeSat on day 7, recovery /
+C-class rockets on day 8), with the same costs. The sheet's totals are **₹3,865.75** (Advanced) and
+**₹3,016.68** (Basic), but they leave out the Astronaut row (₹2,125) and the day-8 rockets row
+(₹1,000 / ₹600); with every row the per-student cost is ₹6,990.75 and ₹5,741.68. The recovery-rocket
+cost is highlighted in the sheet, so it may still be an estimate.
+
+The older sheet follows.
 
 From the client's batch sheet (6 Nov 2026). These are **cost of delivery per student**, not the camp fee.
 They are recorded here only; **nothing in `src/` reads them and no figure reaches the page or the
@@ -61,15 +75,15 @@ intended group sizes before these numbers are used for pricing.
 
 ## 4. Assumptions I made
 - **Altitude labels in Subjects** are general reference figures, not from the research notes: airliner cruise ≈ 11 km (~35,000–40,000 ft); the Kármán line at 100 km (the FAI's boundary of space); low Earth orbit ≈ 400 km (the ISS's altitude); orbital speed in LEO ≈ 7.7 km/s, shown as "7–8 km every second". Edit them in `disciplines` if the team prefers other figures.
-- **"Night one" means 21:00 IST** on each batch's first date (`sky.nightOneTime`): 23 Apr 2027 and 25 Jun 2027. Astronomical darkness begins about 19:44 in late April and about 20:03 in late June (computed).
-- **The terrain silhouette is stylised.** The real campus horizon profile is unknown; the hills are procedural and labelled as such in code.
+- **"Night one" means 21:00 IST** on each batch's first date (`sky.nightOneTime`): 23 Apr 2027 and 25 Jun 2027. Darkness and moonrise times are now computed for Bengaluru.
+- **The horizon silhouette is stylised.** It is procedural (it was drawn for Kuppam's hills and kept as a generic skyline); trees and rooftops at the city venue are not modelled.
 - **Featured sky direction:** Batch 1 looks at 172° (Southern Cross and Centaurus); Batch 2 at 130° (the rising full Moon and Scorpius). Change with `batches[].skyViewAzimuth`.
 - **Moon drawn at 2× true size** so it reads on a phone; positions are true.
-- **Bengaluru light dome** drawn faintly toward 287° (WNW), the computed bearing from Kuppam.
+- **City glow** drawn as a faint warm band on every horizon, since the venue is inside Bengaluru (it used to be a dome toward Bengaluru, 287° from Kuppam).
 - **Schema.org has no "tentative" event status.** The JSON-LD uses `EventScheduled`. While `batches[].tentative` was true it also appended "(tentative dates)" to the name and prefixed "Tentative dates, to be confirmed" to the description; both are gone now that the dates are confirmed. Setting the flag back to true restores them.
 - **`typicalAgeRange` 12–18** is inferred from Grades 7–12.
 - **JSON-LD start/end times** use 09:00 on the first day and 17:00 on the last day (IST) because schema.org needs a time. The real arrival and departure times are unknown (`renderHead` in `src/content/render.ts`).
-- **"About 2 hours by road from Bengaluru"** (Wikipedia) was *not* put on the site, because no number was in the brief. The map is labelled "schematic, not to scale".
+- **The venue map** is a schematic (airport to the north, HSR Layout in the south-east), labelled "not to scale", with an "Open in Google Maps" link built from the street address.
 
 ## 5. What was tested, and how
 
@@ -109,7 +123,7 @@ Part of the cost is **real** on low-end phones, though: evaluating the three.js 
 - Frame rate at 60 fps on a mid-range phone, and the 6× throttle scroll test with a real GPU.
 
 ## 6. Brief items not built, or built differently
-- **Crew photo wall: WebGL hover distortion is not built.** There are no real photos to distort, and building it against placeholders would be untestable decoration. Slots get a CSS hover instead. It's worth adding once real photos land; the DOM-synced plane technique is in the motion notes.
+- **Crew photo wall: WebGL hover distortion is not built.** Real photos arrived on 7 Dec 2026 (they get a CSS hover for now). It's worth adding once real photos land; the DOM-synced plane technique is in the motion notes.
 - **No post-processing pass.** Star glow and film grain are done inside the materials (the brief allowed "at most subtle bloom + grain"). This is cheaper on mobile and avoids a full-screen pass.
 - **No sound.** Optional per the brief; nothing to make opt-in.
 - **Date readout "scramble" on batch switch** was replaced with a plain switch, to keep one signature moment.

@@ -24,9 +24,17 @@ export type Batch = {
   skyViewAzimuth: number
   /** Optional per-batch registration link. Falls back to links.register, then WhatsApp. */
   registerUrl: string | null
+  /** Last day of the early-bird fee for this batch, 'YYYY-MM-DD' (each batch has its own deadline).
+   *  After this date, a visitor's browser marks the early-bird price as ended. null hides the date. */
+  earlyBirdUntil: string | null
+  /** true shows a "Limited seats" badge on this batch. */
+  limitedSeats: boolean
+  /** A public schedule document for this batch (PDF, page, sheet). null: the card links to the
+   *  day-by-day itinerary on this page. Only link a document anyone can open without signing in. */
+  scheduleUrl: string | null
 }
 
-export type Price = { amount: number | null; label: string; until?: string | null }
+export type Price = { amount: number | null; label: string }
 
 /** The two parallel tracks students pick between. Same nine days, different depth of build. */
 export type Track = {
@@ -54,7 +62,8 @@ export type FaqItem = {
 }
 
 export type Photo = {
-  /** Path under /public, e.g. '/photos/build-01.jpg'. null shows a labelled placeholder slot. */
+  /** The photo's name in photos-original/, without the extension, e.g. 'rocket-assembly'
+   *  (run `npm run photos` after adding a file there). null shows a labelled placeholder slot. */
   src: string | null
   alt: string
   caption: string
@@ -85,55 +94,66 @@ export const camp = {
   grades: { from: 7, to: 12 },
 
   batches: [
-    { id: 'batch-1', label: 'Batch 1', start: '2027-04-23', end: '2027-05-01', tentative: false, skyViewAzimuth: 172, registerUrl: null },
-    { id: 'batch-2', label: 'Batch 2', start: '2027-06-25', end: '2027-07-03', tentative: false, skyViewAzimuth: 130, registerUrl: null },
+    {
+      id: 'batch-1', label: 'Batch 1', start: '2027-04-23', end: '2027-05-01', tentative: false, skyViewAzimuth: 172,
+      registerUrl: null, earlyBirdUntil: '2027-02-28', limitedSeats: true, scheduleUrl: null,
+    },
+    {
+      id: 'batch-2', label: 'Batch 2', start: '2027-06-25', end: '2027-07-03', tentative: false, skyViewAzimuth: 130,
+      registerUrl: null, earlyBirdUntil: '2027-04-30', limitedSeats: true, scheduleUrl: null,
+    },
   ] satisfies Batch[],
 
   /**
-   * Both tracks run side by side for all nine days: same campus, same sky, same astronaut
+   * Both tracks run side by side for all nine days: same venue, same sky, same astronaut
    * training and meteorite hunt. They differ on four build days (2, 5, 7 and 8).
    */
   tracks: [
     {
       id: 'advanced',
       label: 'Advanced',
-      line: 'Astrophotography, a radio-controlled aircraft, recovery rockets and a working ground station.',
-      earlyBird: { amount: null, label: 'Early bird', until: null } as Price,
-      regular: { amount: null, label: 'Regular' } as Price,
+      line: 'Astronomical instruments and astrophotography, a radio-controlled aircraft, a working ground station and recovery rockets.',
+      earlyBird: { amount: 48000, label: 'Early bird' } as Price,
+      regular: { amount: 50000, label: 'Regular' } as Price,
     },
     {
       id: 'basic',
       label: 'Basic',
-      line: 'Sky gazing with real instruments, a chuck glider, C-class rockets and a CubeSat build.',
-      earlyBird: { amount: null, label: 'Early bird', until: null } as Price,
-      regular: { amount: null, label: 'Regular' } as Price,
+      line: 'Sky gazing with real instruments, a chuck glider, a CubeSat build and C-class rockets.',
+      earlyBird: { amount: 48000, label: 'Early bird' } as Price,
+      regular: { amount: 50000, label: 'Regular' } as Price,
     },
   ] satisfies Track[],
 
   /**
-   * Fees are NOT decided. The amounts live on each track above, in `tracks[].earlyBird` and
-   * `tracks[].regular`, so a new track cannot be added without a price. While every amount is
-   * null the site shows `pendingMessage` and publishes no price in the search-engine data.
+   * The amounts live on each track above, in `tracks[].earlyBird` and `tracks[].regular`, so a
+   * new track cannot be added without a price. When every track costs the same, the batch cards
+   * show one price table for both. The early-bird deadline is per batch: `batches[].earlyBirdUntil`.
+   * While every amount is null the site shows `pendingMessage` and publishes no price.
    */
   fees: {
     currency: 'INR',
     pendingMessage: 'Fees announcing soon',
   },
 
+  /** Where the camp is held. Moved from the Agastya campus, Kuppam, to Genex Space on 7 Dec 2026. */
   venue: {
-    name: 'Agastya International Foundation campus',
-    town: 'Kuppam',
-    district: 'Chittoor',
-    state: 'Andhra Pradesh',
+    name: 'Genex Space',
+    area: 'HSR Layout',
+    town: 'Bengaluru',
+    state: 'Karnataka',
     country: 'IN',
-    // NOTE: brief says 200-acre; Wikipedia says ~172 acres. See NOTES.md before launch.
-    campusArea: '200-acre campus',
-    darkSkies: true,
-    latitude: 12.75,
-    longitude: 78.34,
-    pickup: 'Pickup and drop from Bengaluru on request',
+    /** Street address (from genex.space). Shown in the venue section and given to search engines. */
+    street: '7C, 1st C Main, 14th A Cross Road, Sector 6',
+    postalCode: '560102',
+    /** Approximate position of HSR Layout Sector 6. The hero sky is computed for this point. */
+    latitude: 12.91,
+    longitude: 77.64,
+    /** Where students stay. null shows "To be confirmed" on the batch cards and the venue section. */
+    accommodation: null as string | null,
+    /** Pickup and drop arrangements. null shows "To be confirmed". */
+    pickup: null as string | null,
     airport: { name: 'Kempegowda International Airport, Bengaluru', code: 'BLR' },
-    rail: { name: 'Kuppam railway station', code: 'KPN' },
   },
 
   /** The "night one" sky is rendered at this local time on each batch's first night. */
@@ -185,10 +205,10 @@ export const camp = {
       key: 'astronomy',
       title: 'Astronomy',
       altitude: 'Light-years',
-      altitudeNote: 'the night sky over Kuppam',
+      altitudeNote: 'the night sky over Bengaluru',
       line: 'Read the sky.',
-      body: 'Constellations, planets and the Moon from a dark campus, plus a hunt for meteorites on the ground.',
-      activities: ['Astrophotography', 'Night sky gazing & astronomical instruments', 'Meteorite hunting'],
+      body: 'Constellations, planets and the Moon through real astronomical instruments, plus a hunt for meteorites on the ground.',
+      activities: ['Astronomical instruments & astrophotography', 'Night sky gazing', 'Meteorite hunting'],
     },
   ],
   /** Shown under the four subjects. */
@@ -224,13 +244,13 @@ export const camp = {
 
   highlights: [
     'Experience centre & field trip',
-    'Astrophotography & night sky gazing',
+    'Astronomical instruments, astrophotography & sky gazing',
     'Astronaut training',
     'RC plane & chuck glider builds',
     'Meteorite hunting',
-    'Recovery & C-class rockets',
-    'CubeSat build',
     'Ground station & live satellite tracking',
+    'CubeSat build',
+    'Recovery & C-class rockets',
     'Guest speakers from the space sector',
   ],
 
@@ -251,21 +271,26 @@ export const camp = {
    */
   itinerary: [
     { theme: 'Experience centre & field trip', advanced: null, basic: null },
-    { theme: 'Under the night sky', advanced: 'Astrophotography', basic: 'Sky gazing & astronomical instruments' },
+    { theme: 'Under the night sky', advanced: 'Astronomical instruments & astrophotography', basic: 'Sky gazing & astronomical instruments' },
     { theme: 'Rest day', advanced: null, basic: null },
     { theme: 'Astronaut training', advanced: null, basic: null },
     { theme: 'Principles of flight', advanced: 'RC plane build & flight test', basic: 'Chuck glider build & flight test' },
     { theme: 'Meteorite hunting', advanced: null, basic: null },
-    { theme: 'Rocketry', advanced: 'Recovery rockets', basic: 'C-class rockets' },
     { theme: 'Satellites', advanced: 'Ground station build & live tracking', basic: 'CubeSat build' },
+    { theme: 'Rocketry', advanced: 'Recovery rockets', basic: 'C-class rockets' },
     { theme: 'Closing day', advanced: null, basic: null },
   ] satisfies ItineraryDay[],
 
   faq: [
     {
       q: 'Is the camp safe? Who looks after the students?',
-      a: 'Students live and learn on the Agastya International Foundation campus in Kuppam, which has 24/7 security. Every activity starts with the Learn stage, where students are taught the safety rules before anything is built or launched.',
-      confirmed: true,
+      a: 'Every activity starts with the Learn stage, where students are taught the safety rules before anything is built or launched. Accommodation and overnight supervision details will be shared once the stay is confirmed.',
+      confirmed: false,
+    },
+    {
+      q: 'Where will students stay?',
+      a: 'The camp is residential, and the accommodation is being confirmed. We will announce it on this page and share the details with every registered family.',
+      confirmed: false,
     },
     {
       q: 'What is the student-to-staff ratio?',
@@ -289,7 +314,7 @@ export const camp = {
     },
     {
       q: 'What is the refund and cancellation policy?',
-      a: 'The refund policy will be published together with the fees.',
+      a: 'Ask us on WhatsApp for the current refund and cancellation policy before you pay.',
       confirmed: false,
     },
     {
@@ -298,27 +323,34 @@ export const camp = {
       confirmed: false,
     },
     {
-      q: 'How do we get to Kuppam?',
-      a: 'Pickup and drop from Bengaluru is available on request. The nearest airport is Bengaluru (BLR) and the nearest railway station is Kuppam (KPN).',
-      confirmed: true,
+      q: 'Where is the camp, and how do we get there?',
+      a: 'The camp is held at Genex Space in HSR Layout, Bengaluru. The nearest airport is Kempegowda International Airport (BLR). Pickup and drop arrangements will be confirmed with the accommodation.',
+      confirmed: false,
     },
     {
       q: 'Are the dates final?',
       a: 'Yes. Both batches are confirmed: nine days and eight nights each. You will find the dates on every batch card on this page, and joining details follow once you register.',
       confirmed: true,
     },
+    {
+      q: 'Is there a camp for younger students?',
+      a: 'Yes. A Day Camp for Grades 3 to 6 is coming. Details will be announced soon on the Day Camp page.',
+      confirmed: true,
+    },
   ] satisfies FaqItem[],
 
   contact: {
-    /** International format without spaces or '+' for WhatsApp links. VERIFY BEFORE LAUNCH. */
-    whatsapp: '918147619141',
-    whatsappDisplay: '+91 81476 19141',
+    /** International format without spaces or '+' for WhatsApp links. The same number takes calls. */
+    whatsapp: '919187099707',
+    whatsappDisplay: '+91 91870 99707',
+    /** For tap-to-call links: '+' and digits only. */
+    phone: '+919187099707',
     email: null as string | null,
   },
 
   links: {
     /** Registration form. While null, "Register" opens WhatsApp with a pre-filled message. */
-    register: null as string | null,
+    register: 'https://forms.zohopublic.in/virtualoffice1infoss11/form/Testing/formperma/b58UoayajZrls2DiCHdD6GwbDaOYbttgTuzsclc6c6k' as string | null,
     /** Payment link, shown on batch cards once set. */
     pay: null as string | null,
     /** Newsletter form endpoint (POST, field "email"). While null the form explains sign-up opens soon. */
@@ -328,21 +360,48 @@ export const camp = {
     ] as Array<{ label: string; url: string }>,
   },
 
-  /** Real camp photos only (previous editions). null → labelled placeholder. */
+  /**
+   * Real camp photos only (previous editions). `src` is the file's name in photos-original/
+   * without the extension; run `npm run photos` after adding files there. The wall takes any
+   * number of photos (multiples of 12 fill the 2-, 3- and 4-column layouts evenly).
+   * Photos in photos-original/ that are not listed here are kept for later but not shown.
+   */
   photos: {
-    learn: { src: null, alt: '', caption: 'Learn stage: classroom session' } as Photo,
-    build: { src: null, alt: '', caption: 'Build stage: rocket assembly' } as Photo,
-    launch: { src: null, alt: '', caption: 'Launch stage: on the pad' } as Photo,
+    learn: { src: 'instructor-session', alt: 'Students in sun hats gather round an instructor outside a stone building', caption: 'Learn: a session with an instructor before the build' } as Photo,
+    build: { src: 'rocket-assembly', alt: 'Two students fit the fins on a model rocket', caption: 'Build: assembling a model rocket' } as Photo,
+    launch: { src: 'rocket-launch-fire', alt: 'A model rocket lifts off on a plume of flame while students watch from a safe distance', caption: 'Launch: lift-off on the field' } as Photo,
     wall: [
-      { src: null, alt: '', caption: 'Rocket launch' },
-      { src: null, alt: '', caption: 'Ground station' },
-      { src: null, alt: '', caption: 'Night sky session' },
-      { src: null, alt: '', caption: 'Payload team' },
-      { src: null, alt: '', caption: 'Meteorite hunt' },
-      { src: null, alt: '', caption: 'Graduation' },
-      { src: null, alt: '', caption: 'Campus' },
-      { src: null, alt: '', caption: 'Guest speaker' },
+      { src: 'rocket-launch', alt: 'A large group of students in a field hold up the rockets they built', caption: 'Rockets ready for launch' },
+      { src: 'telescope-session', alt: 'An instructor helps students set up a telescope outdoors', caption: 'Setting up a telescope' },
+      { src: 'glider-testing', alt: 'An instructor and students test a handmade glider in an open field', caption: 'Testing handmade gliders' },
+      { src: 'rc-plane-team', alt: 'Students in yellow camp T-shirts hold up the RC plane they built', caption: 'A team with its RC plane' },
+      { src: 'night-observation', alt: 'Students take turns at telescopes on a dark field at night', caption: 'Telescopes out after dark' },
+      { src: 'sun-observation', alt: 'Two people project the Sun’s image from a telescope onto a sheet of paper', caption: 'Observing the Sun safely, by projection' },
+      { src: 'spacesuit-costumes', alt: 'Students in spacesuits made from newspaper pose with their mentors', caption: 'The newspaper spacesuit challenge' },
+      { src: 'electronics-workshop', alt: 'Three students lean in to wire up a circuit together', caption: 'Wiring a circuit' },
+      { src: 'hal-visit', alt: 'A camp batch sits and stands for a group photo outside the HAL building', caption: 'Field trip to HAL' },
+      { src: 'glider-models', alt: 'Three smiling students hold up the gliders they built', caption: 'Gliders built by hand' },
+      { src: 'team-building', alt: 'Students in red T-shirts assemble a frame from plastic pipes on the floor', caption: 'A team build challenge' },
+      { src: 'yellow-batch-full', alt: 'A full camp batch in yellow T-shirts poses on a chequered plaza', caption: 'A full batch from a previous camp' },
     ] as Photo[],
+  },
+
+  /** A short film shown in the Crew section. The video loads from YouTube only when someone presses play. */
+  video: {
+    youtubeId: 'lfzzcOfyOrc',
+    title: 'Every rocket tells a story',
+    caption: 'Students watch their rockets fly at a previous Astro Space Camp. A short film by Genex Space.',
+    /** Still shown before play, by name in photos-original/ (taken from the video's own thumbnail). */
+    poster: 'video-poster-lfzzcOfyOrc',
+  } as { youtubeId: string; title: string; caption: string; poster: string } | null,
+
+  /** The Day Camp for younger students has its own page at /day-camp/. */
+  dayCamp: {
+    path: '/day-camp/',
+    label: 'Day Camp',
+    grades: { from: 3, to: 6 },
+    /** Shown on the Day Camp page until details are ready. */
+    status: 'Details to be announced soon',
   },
 
   /** Add real quotes from previous campers/parents here. Empty → an invitation to share is shown. */
@@ -350,9 +409,9 @@ export const camp = {
 
   site: {
     url: 'https://www.astrospacecamp.com',
-    title: 'Astro Space Camp 2027: rockets, satellites, aircraft & astronomy | Grades 7–12, Kuppam',
+    title: 'Astro Space Camp 2027: rockets, satellites, aircraft & astronomy | Grades 7–12, Bengaluru',
     description:
-      'India’s longest-running residential space camp for school students: 9 days of rockets, satellites, aircraft and astronomy at the Agastya campus, Kuppam. Build and launch rockets, design satellite payloads, learn how aircraft fly, track satellites and study the night sky. Grades 7–12.',
+      'India’s longest-running residential space camp for school students: 9 days of rockets, satellites, aircraft and astronomy at Genex Space, Bengaluru. Build and launch rockets, design satellite payloads, learn how aircraft fly, track satellites and study the night sky. Grades 7–12.',
     ogImage: '/og.jpg',
     locale: 'en_IN',
   },

@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Official website for Astro Space Camp 2027 \u2014 Genex Space \u00d7 SSERD",
+  "description": "Official website for Astro Space Camp 2027 — Genex Space × SSERD",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
@@ -13,7 +13,8 @@
     "sky:verify": "node scripts/verify-sky-math.mjs",
     "fonts": "python3 scripts/subset-fonts.py",
     "posters": "node scripts/render-posters.mjs",
-    "release": "npm run build && node scripts/render-posters.mjs && vite build"
+    "release": "npm run build && node scripts/render-posters.mjs && vite build",
+    "photos": "node scripts/build-photos.mjs"
   },
   "dependencies": {
     "gsap": "3.15.0",
