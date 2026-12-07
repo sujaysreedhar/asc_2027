@@ -61,6 +61,25 @@ export type FaqItem = {
   confirmed: boolean
 }
 
+export type Video = {
+  youtubeId: string
+  /** The video's title as published (shortened where YouTube's carries a channel suffix). */
+  title: string
+  caption: string
+  /** Channel that published it, e.g. 'Genex Space'. */
+  by: string
+  /** Still shown before play, by name in photos-original/ (taken from the video's own thumbnail). */
+  poster: string
+  /** 'vertical' for YouTube Shorts (9:16), 'landscape' for ordinary videos (16:9). */
+  aspect: 'landscape' | 'vertical'
+  /** 'crew': side by side above the photo wall, in list order. 'ascent': under the track record. */
+  section: 'crew' | 'ascent'
+  /** First published, YYYY-MM-DD. */
+  uploadDate: string
+  /** ISO 8601 duration, e.g. 'PT4M3S'. */
+  duration: string
+}
+
 export type Photo = {
   /** The photo's name in photos-original/, without the extension, e.g. 'rocket-assembly'
    *  (run `npm run photos` after adding a file there). null shows a labelled placeholder slot. */
@@ -79,8 +98,9 @@ export const camp = {
   edition: 11, // 11th year
 
   organizers: [
-    { name: 'Genex Space', role: 'ISRO educational content partner', url: 'https://genex.space', logo: null as string | null },
-    { name: 'SSERD', fullName: 'Society for Space Education Research and Development', role: 'ISRO Space Tutor', url: 'https://sserd.org', logo: null as string | null },
+    // Logos are in public/brand/ (see README.txt there). logoSize is the file's own size; the footer shows them 56px tall.
+    { name: 'Genex Space', role: 'ISRO educational content partner', url: 'https://genex.space', logo: '/brand/genex-space.webp' as string | null, logoSize: { width: 277, height: 168 } },
+    { name: 'SSERD', fullName: 'Society for Space Education Research and Development', role: 'ISRO Space Tutor', url: 'https://sserd.org', logo: '/brand/sserd.svg' as string | null, logoSize: { width: 992, height: 663 } },
   ],
 
   /** Keep the existing ASC logo: drop the file in /public/brand and set the path here. */
@@ -371,29 +391,72 @@ export const camp = {
     build: { src: 'rocket-assembly', alt: 'Two students fit the fins on a model rocket', caption: 'Build: assembling a model rocket' } as Photo,
     launch: { src: 'rocket-launch-fire', alt: 'A model rocket lifts off on a plume of flame while students watch from a safe distance', caption: 'Launch: lift-off on the field' } as Photo,
     wall: [
-      { src: 'rocket-launch', alt: 'A large group of students in a field hold up the rockets they built', caption: 'Rockets ready for launch' },
-      { src: 'telescope-session', alt: 'An instructor helps students set up a telescope outdoors', caption: 'Setting up a telescope' },
       { src: 'glider-testing', alt: 'An instructor and students test a handmade glider in an open field', caption: 'Testing handmade gliders' },
-      { src: 'rc-plane-team', alt: 'Students in yellow camp T-shirts hold up the RC plane they built', caption: 'A team with its RC plane' },
-      { src: 'night-observation', alt: 'Students take turns at telescopes on a dark field at night', caption: 'Telescopes out after dark' },
-      { src: 'sun-observation', alt: 'Two people project the Sun’s image from a telescope onto a sheet of paper', caption: 'Observing the Sun safely, by projection' },
-      { src: 'spacesuit-costumes', alt: 'Students in spacesuits made from newspaper pose with their mentors', caption: 'The newspaper spacesuit challenge' },
+      { src: 'rocket-launch', alt: 'A large group of students in a field hold up the rockets they built', caption: 'Rockets ready for launch' },
       { src: 'electronics-workshop', alt: 'Three students lean in to wire up a circuit together', caption: 'Wiring a circuit' },
+      { src: 'stargazing-group', alt: 'Students on a dark field point up at the night sky, with telescopes set up beside them', caption: 'Finding the stars' },
+      { src: 'purple-team', alt: 'A full batch in purple camp T-shirts poses in a stone hall beside Genex Space banners', caption: 'A batch in purple' },
+      { src: 'laptop-session', alt: 'Students huddle round a laptop to work through a problem together', caption: 'Working it out together' },
+      { src: 'rc-plane-team', alt: 'Students in yellow camp T-shirts hold up the RC plane they built', caption: 'A team with its RC plane' },
+      { src: 'rocket-team-field', alt: 'Students and mentors on a dry field grin and hold up their model rockets', caption: 'Rockets in hand' },
+      { src: 'night-observation', alt: 'Students take turns at telescopes on a dark field at night', caption: 'Telescopes out after dark' },
+      { src: 'data-analysis', alt: 'A student adjusts a small component with a screwdriver over an open notebook while a friend looks on', caption: 'Fine-tuning a component' },
       { src: 'hal-visit', alt: 'A camp batch sits and stands for a group photo outside the HAL building', caption: 'Field trip to HAL' },
+      { src: 'spacesuit-costumes', alt: 'Students in spacesuits made from newspaper pose with their mentors', caption: 'The newspaper spacesuit challenge' },
+      { src: 'drone-batch', alt: 'A camp batch poses under a tree with the drone and model plane they built laid out in front', caption: 'A batch with its drone and plane' },
+      { src: 'diy-workshop', alt: 'Two students in purple camp T-shirts work on a build together on amphitheatre steps', caption: 'Building on the steps' },
       { src: 'glider-models', alt: 'Three smiling students hold up the gliders they built', caption: 'Gliders built by hand' },
+      { src: 'white-team', alt: 'A batch in white camp T-shirts poses beside Astro Space Camp banners', caption: 'A batch in white' },
+      { src: 'outdoor-learning', alt: 'Students crowd round a mentor on a rooftop terrace for an outdoor demonstration', caption: 'Learning in the open' },
+      { src: 'rockets-group-amphitheater', alt: 'A big group on amphitheatre steps cheers and raises the paper rockets they made', caption: 'Raising the rockets' },
       { src: 'team-building', alt: 'Students in red T-shirts assemble a frame from plastic pipes on the floor', caption: 'A team build challenge' },
+      { src: 'fun-group', alt: 'Students in purple T-shirts pull faces and make peace signs for the camera', caption: 'Off duty' },
+      { src: 'campers-seated', alt: 'Students in red camp T-shirts sit together on the steps of a brick amphitheatre', caption: 'A break in the amphitheatre' },
+      { src: 'group-photo', alt: 'A batch in red camp T-shirts stands together for a group photo in a stone hall', caption: 'A batch in red' },
+      { src: 'rockets-batch', alt: 'A batch of students holds up paper rockets outside a curved-roof building under pink bougainvillea', caption: 'Paper rockets, ready to fly' },
       { src: 'yellow-batch-full', alt: 'A full camp batch in yellow T-shirts poses on a chequered plaza', caption: 'A full batch from a previous camp' },
     ] as Photo[],
   },
 
-  /** A short film shown in the Crew section. The video loads from YouTube only when someone presses play. */
-  video: {
-    youtubeId: 'lfzzcOfyOrc',
-    title: 'Every rocket tells a story',
-    caption: 'Students watch their rockets fly at a previous Astro Space Camp. A short film by Genex Space.',
-    /** Still shown before play, by name in photos-original/ (taken from the video's own thumbnail). */
-    poster: 'video-poster-lfzzcOfyOrc',
-  } as { youtubeId: string; title: string; caption: string; poster: string } | null,
+  /**
+   * Films, shown as click-to-play stills: nothing loads from YouTube until someone presses play.
+   * Titles, dates and lengths are as published on YouTube (they also feed the VideoObject data).
+   */
+  videos: [
+    {
+      youtubeId: 'pC_GM8peE50',
+      title: 'Astro Space Camp 2025: Flashback',
+      caption: 'Highlights of the 2025 residential camp.',
+      by: 'Genex Space',
+      poster: 'video-poster-pC_GM8peE50',
+      aspect: 'landscape',
+      section: 'crew',
+      uploadDate: '2025-11-09',
+      duration: 'PT4M3S',
+    },
+    {
+      youtubeId: 'lfzzcOfyOrc',
+      title: 'Every rocket tells a story',
+      caption: 'Students watch their rockets fly at a previous Astro Space Camp.',
+      by: 'Genex Space',
+      poster: 'video-poster-lfzzcOfyOrc',
+      aspect: 'vertical',
+      section: 'crew',
+      uploadDate: '2026-12-06',
+      duration: 'PT32S',
+    },
+    {
+      youtubeId: 'tPX4IfdERUw',
+      title: 'SSERD Decadal Journey',
+      caption: 'A decade of SSERD, the camp’s co-organiser.',
+      by: 'SSERD',
+      poster: 'video-poster-tPX4IfdERUw',
+      aspect: 'landscape',
+      section: 'ascent',
+      uploadDate: '2026-11-18',
+      duration: 'PT3M27S',
+    },
+  ] as Video[],
 
   /** The Day Camp for younger students has its own page at /day-camp/. */
   dayCamp: {
@@ -402,6 +465,8 @@ export const camp = {
     grades: { from: 3, to: 6 },
     /** Shown on the Day Camp page until details are ready. */
     status: 'Details to be announced soon',
+    /** Shown below the Day Camp hero. The children in it look younger than Grade 7, so it is not on the main wall. */
+    photo: { src: 'telescope-session', alt: 'Young students take turns at a telescope while an instructor adjusts it under the trees', caption: 'A telescope session at a previous camp' } as Photo | null,
   },
 
   /** Add real quotes from previous campers/parents here. Empty → an invitation to share is shown. */

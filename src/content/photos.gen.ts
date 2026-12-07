@@ -134,6 +134,14 @@ export const photoSizes: Record<string, { width: number; height: number }> = {
     "width": 720,
     "height": 1280
   },
+  "video-poster-pC_GM8peE50": {
+    "width": 1280,
+    "height": 556
+  },
+  "video-poster-tPX4IfdERUw": {
+    "width": 1280,
+    "height": 720
+  },
   "white-team": {
     "width": 1600,
     "height": 1066

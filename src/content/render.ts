@@ -75,10 +75,16 @@ function photoSource(name: string): { src: string; srcset: string; width: number
   return { src: variants[variants.length - 1].url, srcset: variants.map((v) => `${v.url} ${v.w}w`).join(', '), ...size }
 }
 
-function photo(p: Photo, slot: string, extraClass = '', sizes = '(min-width: 800px) 40vw, 100vw'): string {
+/**
+ * `zoom` names a group of photos the viewer in ui/basics.ts steps through. The image is then a link to
+ * the largest file, so without JS a click still opens the photo full size.
+ */
+function photo(p: Photo, slot: string, extraClass = '', sizes = '(min-width: 800px) 40vw, 100vw', zoom = ''): string {
   if (p.src) {
     const s = photoSource(p.src)
-    return `<figure class="photo ${extraClass}"><img src="${s.src}" srcset="${s.srcset}" sizes="${sizes}" alt="${esc(p.alt)}" width="${s.width}" height="${s.height}" loading="lazy" decoding="async"><figcaption>${esc(p.caption)}</figcaption></figure>`
+    const img = `<img src="${s.src}" srcset="${s.srcset}" sizes="${sizes}" alt="${esc(p.alt)}" width="${s.width}" height="${s.height}" loading="lazy" decoding="async">`
+    const media = zoom ? `<a class="photo__zoom" href="${s.src}" data-zoom="${esc(zoom)}">${img}<span class="sr-only"> (open full size)</span></a>` : img
+    return `<figure class="photo ${extraClass}">${media}<figcaption>${esc(p.caption)}</figcaption></figure>`
   }
   // Labelled slot: honest placeholder until real camp photos are supplied (see NOTES.md).
   return `<figure class="photo photo--slot ${extraClass}" data-slot="${esc(slot)}">
@@ -102,7 +108,7 @@ function orgMarks(camp: Camp): string {
   return camp.organizers
     .map((o) =>
       o.logo
-        ? `<a class="org" href="${esc(o.url)}"${ext(true)}><img src="${esc(o.logo)}" alt="${esc(o.name)}" height="40" loading="lazy"><span class="org__role">${esc(o.role)}</span></a>`
+        ? `<a class="org" href="${esc(o.url)}"${ext(true)}><img class="org__logo" src="${esc(o.logo)}" alt="${esc('fullName' in o ? o.fullName : o.name)}" width="${o.logoSize.width}" height="${o.logoSize.height}" loading="lazy" decoding="async"><span class="org__role">${esc(o.role)}</span></a>`
         : `<a class="org org--text" href="${esc(o.url)}"${ext(true)}><span class="org__name">${esc(o.name)}</span><span class="org__role">${esc(o.role)}</span></a>`,
     )
     .join('<span class="org__x" aria-hidden="true">×</span>')
@@ -228,6 +234,7 @@ function ascent(camp: Camp): string {
     <h2 class="h2" id="ascent-title" data-split>India’s longest-running residential space camp for school students.</h2>
     <p class="lede" data-reveal>Rockets, satellites, aircraft and astronomy, taught hands-on. Organised by ${esc(camp.organizers[0].name)} × ${esc(camp.organizers[1].name)}: an ${esc(camp.organizers[0].role)} and an ${esc(camp.organizers[1].role)}.</p>
     <ul class="stats" aria-label="Track record">${items}</ul>
+    ${films(camp, 'ascent')}
   </div>
 </section>`
 }
@@ -390,39 +397,70 @@ function groundStation(camp: Camp): string {
 </section>`
 }
 
+type Video = Camp['videos'][number]
+
+/** 'PT4M3S' → '4:03'. Fails the build on a duration that isn't ISO 8601. */
+function clock(iso: string): string {
+  const m = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(iso)
+  if (!m) throw new Error(`render: video duration "${iso}" is not ISO 8601 (e.g. PT4M3S)`)
+  const [h, min, sec] = [m[1], m[2], m[3]].map((x) => Number(x ?? 0))
+  return `${h ? `${h}:${String(min).padStart(2, '0')}` : min}:${String(sec).padStart(2, '0')}`
+}
+
+const aspectRatio = (v: Video) => (v.aspect === 'vertical' ? 9 / 16 : 16 / 9)
+const watchUrl = (v: Video) =>
+  v.aspect === 'vertical'
+    ? `https://www.youtube.com/shorts/${encodeURIComponent(v.youtubeId)}`
+    : `https://www.youtube.com/watch?v=${encodeURIComponent(v.youtubeId)}`
+
 /**
- * Click-to-play YouTube film. Before play it is a link with a self-hosted still, so nothing loads from
+ * A film as a click-to-play still: a link to YouTube with a self-hosted poster, so nothing loads from
  * YouTube until someone presses play (privacy, and no third-party weight on the page). With JS, the
  * link swaps itself for a youtube-nocookie player in place; without JS, it opens the video on YouTube.
  */
-function film(camp: Camp): string {
-  const v = camp.video
-  if (!v) return ''
+function film(v: Video, sizes: string): string {
   const poster = photoSource(v.poster)
-  const watch = `https://www.youtube.com/shorts/${encodeURIComponent(v.youtubeId)}`
-  return `<div class="film" data-reveal>
+  const watch = watchUrl(v)
+  const length = clock(v.duration)
+  return `<figure class="film film--${v.aspect}" style="--ar:${aspectRatio(v).toFixed(4)}" data-reveal>
     <div class="film__frame">
       <a class="film__play" href="${esc(watch)}"${ext(true)} data-yt="${esc(v.youtubeId)}" data-yt-title="${esc(v.title)}">
-        <img src="${poster.src}" srcset="${poster.srcset}" sizes="(min-width: 768px) 340px, 80vw" alt="" width="${poster.width}" height="${poster.height}" loading="lazy" decoding="async">
-        <span class="film__button">${icon.play}<span class="sr-only">Play the film: ${esc(v.title)} (YouTube)</span></span>
+        <img src="${poster.src}" srcset="${poster.srcset}" sizes="${sizes}" alt="" width="${poster.width}" height="${poster.height}" loading="lazy" decoding="async">
+        <span class="film__button">${icon.play}<span class="sr-only">Play the film: ${esc(v.title)} (YouTube, ${length})</span></span>
+        <span class="film__length" aria-hidden="true">${length}</span>
       </a>
     </div>
-    <div class="film__copy">
-      <p class="film__kicker">Film</p>
-      <p class="film__title">${esc(v.title)}.</p>
+    <figcaption class="film__copy">
+      <p class="film__kicker">Film <span aria-hidden="true">·</span> ${esc(v.by)}</p>
+      <p class="film__title">${esc(v.title)}</p>
       <p class="film__caption">${esc(v.caption)}</p>
       <a class="link" href="${esc(watch)}"${ext(true)}>Watch on YouTube</a>
-    </div>
-  </div>`
+    </figcaption>
+  </figure>`
+}
+
+/**
+ * The films for one section. In the Crew row (from 64em) each film's width is proportional to its
+ * aspect ratio, so a Short and a landscape video stand the same height side by side.
+ */
+function films(camp: Camp, section: Video['section']): string {
+  const list = camp.videos.filter((v) => v.section === section)
+  if (!list.length) return ''
+  const total = list.reduce((sum, v) => sum + aspectRatio(v), 0)
+  const sizes = (v: Video) =>
+    section === 'ascent'
+      ? '(min-width: 1024px) 760px, 100vw'
+      : `(min-width: 1320px) ${Math.round((1280 * aspectRatio(v)) / total)}px, (min-width: 1024px) ${Math.round((100 * aspectRatio(v)) / total)}vw, ${v.aspect === 'vertical' ? '300px' : '100vw'}`
+  return `<div class="films films--${section}">${list.map((v) => film(v, sizes(v))).join('')}</div>`
 }
 
 function crew(camp: Camp): string {
   const wall = camp.photos.wall
-    .map((p, i) => `<li style="--i:${i}">${photo(p, `Crew ${i + 1}`, 'crew__photo', '(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw')}</li>`)
+    .map((p, i) => `<li style="--i:${i}">${photo(p, `Crew ${i + 1}`, 'crew__photo', '(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw', 'crew')}</li>`)
     .join('')
   const quotes = camp.testimonials.length
     ? `<ul class="quotes">${camp.testimonials
-        .map((t) => `<li><blockquote><p>“${esc(t.quote)}”</p></blockquote><p class="quote__who">${esc(t.name)} <span>${esc(t.detail)}</span></p></li>`)
+        .map((t, i) => `<li data-reveal style="--i:${i}"><blockquote><p>“${esc(t.quote)}”</p></blockquote><p class="quote__who">${esc(t.name)} <span>${esc(t.detail)}</span></p></li>`)
         .join('')}</ul>`
     : `<div class="crew__invite" data-reveal>
         <p class="crew__invite-title">Were you at a previous Astro Space Camp?</p>
@@ -435,7 +473,7 @@ function crew(camp: Camp): string {
     <h2 class="h2" id="crew-title" data-split>A decade of crews before yours.</h2>
     <p class="lede" data-reveal>Rockets, gliders, telescopes and a lot of newspaper spacesuits. Photos from previous Astro Space Camps.</p>
   </div>
-  ${film(camp)}
+  ${films(camp, 'crew')}
   <ul class="crew__wall" data-crew-wall aria-label="Photos from previous camps">${wall}</ul>
   ${quotes}
 </section>`
@@ -590,6 +628,9 @@ function dock(camp: Camp): string {
 
 // ───────────────────────────────── Head ─────────────────────────────────
 
+/** Node id for an organiser in the structured data, e.g. https://www.astrospacecamp.com/#org-genex-space */
+const orgId = (camp: Camp, o: { name: string }) => `${camp.site.url}/#org-${o.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
+
 export function renderHead(camp: Camp, eph: BatchEphemeris[]): string {
   const s = camp.site
   const og = s.url + s.ogImage
@@ -612,7 +653,6 @@ export function renderHead(camp: Camp, eph: BatchEphemeris[]): string {
     })
     const offers = trackOffers.length ? { offers: trackOffers } : {}
     return {
-      '@context': 'https://schema.org',
       '@type': 'Event',
       name: `${camp.name}: ${b.label}${b.tentative ? ' (tentative dates)' : ''}`,
       description: `${b.tentative ? 'Tentative dates, to be confirmed by the organisers. ' : ''}Residential ${camp.format.days}-day space camp for students in Grades ${camp.grades.from}–${camp.grades.to}: ${camp.disciplines.map((d) => d.title.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' and $1')}. ${eph[i].summary}`,
@@ -635,11 +675,40 @@ export function renderHead(camp: Camp, eph: BatchEphemeris[]): string {
         geo: { '@type': 'GeoCoordinates', latitude: camp.venue.latitude, longitude: camp.venue.longitude },
       },
       image: [og],
-      organizer: camp.organizers.map((o) => ({ '@type': 'Organization', name: o.name, url: o.url })),
+      organizer: camp.organizers.map((o) => ({ '@id': orgId(camp, o) })),
       typicalAgeRange: '12-18',
       ...offers,
     }
   })
+  const orgs = camp.organizers.map((o) => ({
+    '@type': 'Organization',
+    '@id': orgId(camp, o),
+    name: o.name,
+    ...('fullName' in o ? { alternateName: o.fullName } : {}),
+    url: o.url,
+    description: o.role,
+    ...(o.logo ? { logo: { '@type': 'ImageObject', url: s.url + o.logo, width: o.logoSize.width, height: o.logoSize.height } } : {}),
+  }))
+  // Only answers the organisers have signed off go into the FAQ data.
+  const confirmed = camp.faq.filter((f) => f.confirmed)
+  const faqPage = confirmed.length
+    ? [{ '@type': 'FAQPage', mainEntity: confirmed.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]
+    : []
+  const videos = camp.videos.map((v) => {
+    const org = camp.organizers.find((o) => o.name === v.by)
+    return {
+      '@type': 'VideoObject',
+      name: v.title,
+      description: v.caption,
+      thumbnailUrl: [s.url + photoSource(v.poster).src],
+      uploadDate: v.uploadDate,
+      duration: v.duration,
+      url: watchUrl(v),
+      embedUrl: `https://www.youtube.com/embed/${encodeURIComponent(v.youtubeId)}`,
+      author: org ? { '@id': orgId(camp, org) } : { '@type': 'Organization', name: v.by },
+    }
+  })
+  const graph = { '@context': 'https://schema.org', '@graph': [...orgs, ...events, ...faqPage, ...videos] }
   // Batch visibility without JS: the hero radios drive every [data-batch] element via :has().
   const batchCss = camp.batches
     .map(
@@ -667,7 +736,7 @@ export function renderHead(camp: Camp, eph: BatchEphemeris[]): string {
     <meta property="og:locale" content="${esc(s.locale)}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#05070d">
-    <script type="application/ld+json">${JSON.stringify(events.length === 1 ? events[0] : events).replace(/</g, '\\u003c')}</script>
+    <script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>
     <style>@supports not selector(:has(a)){${firstHide}{display:none}}${batchCss}${posterCss}</style>`
 }
 
@@ -721,20 +790,10 @@ export function renderDayCampHead(camp: Camp): string {
     <meta name="theme-color" content="#05070d">`
 }
 
-export function renderDayCampBody(camp: Camp): string {
-  const dc = camp.dayCamp
+/** The first batch's sky poster as a still hero background, for the simple pages (Day Camp, 404). */
+function skyPoster(camp: Camp): string {
   const b = camp.batches[0]
-  const notify = whatsappHref(camp, `Hi! Please let me know when details of the ${camp.shortName} ${dc.label} for Grades ${dc.grades.from}–${dc.grades.to} are announced.`)
-  return `<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header is-solid">
-  <a class="brand" href="/">${brandMark(camp)}<span class="sr-only">, home</span></a>
-  <div class="site-header__actions">
-    <a class="btn btn--ghost btn--sm" href="/"><span><span class="hide-sm">Residential camp, </span>Grades ${camp.grades.from}–${camp.grades.to}</span></a>
-  </div>
-</header>
-<main id="main" tabindex="-1">
-  <section class="hero hero--daycamp" aria-labelledby="dc-title">
-    <div class="hero__sky" aria-hidden="true">
+  return `<div class="hero__sky" aria-hidden="true">
       <picture class="hero__poster">
         <source media="(max-aspect-ratio: 4/5)" type="image/avif" srcset="/posters/sky-${b.id}-portrait.avif">
         <source media="(max-aspect-ratio: 4/5)" type="image/jpeg" srcset="/posters/sky-${b.id}-portrait.jpg">
@@ -742,7 +801,34 @@ export function renderDayCampBody(camp: Camp): string {
         <img src="/posters/sky-${b.id}-1600.jpg" srcset="/posters/sky-${b.id}-800.jpg 800w, /posters/sky-${b.id}-1600.jpg 1600w" sizes="100vw" alt="" width="1600" height="1000" fetchpriority="high" decoding="async">
       </picture>
     </div>
-    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="hero__scrim" aria-hidden="true"></div>`
+}
+
+/** Header for the simple pages: the logo links home, and one button goes to the residential camp. */
+function pageHeader(camp: Camp): string {
+  return `<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header is-solid">
+  <a class="brand" href="/">${brandMark(camp)}<span class="sr-only">, home</span></a>
+  <div class="site-header__actions">
+    <a class="btn btn--ghost btn--sm" href="/"><span><span class="hide-sm">Residential camp, </span>Grades ${camp.grades.from}–${camp.grades.to}</span></a>
+  </div>
+</header>`
+}
+
+function pageFooter(camp: Camp): string {
+  return `<footer class="daycamp__footer">
+  ${camp.brand.ascLogo ? logoImg(camp, 'reentry__logo', camp.shortName, ' loading="lazy" decoding="async"') : ''}
+  <p>© ${camp.year} ${esc(camp.organizers.map((o) => o.name).join(' × '))}</p>
+</footer>`
+}
+
+export function renderDayCampBody(camp: Camp): string {
+  const dc = camp.dayCamp
+  const notify = whatsappHref(camp, `Hi! Please let me know when details of the ${camp.shortName} ${dc.label} for Grades ${dc.grades.from}–${dc.grades.to} are announced.`)
+  return `${pageHeader(camp)}
+<main id="main" tabindex="-1">
+  <section class="hero hero--daycamp" aria-labelledby="dc-title">
+    ${skyPoster(camp)}
     <div class="hero__content">
       <p class="eyebrow">${esc(camp.shortName)} <span class="eyebrow__sep">·</span> ${esc(dc.label)}</p>
       <h1 class="hero__title" id="dc-title">A ${esc(dc.label.toLowerCase())} for Grades&nbsp;${dc.grades.from}–${dc.grades.to}.</h1>
@@ -760,9 +846,44 @@ export function renderDayCampBody(camp: Camp): string {
       <p class="daycamp__contact">Questions? Call or WhatsApp <a class="link" href="tel:${esc(camp.contact.phone)}">${esc(camp.contact.whatsappDisplay)}</a>.</p>
     </div>
   </section>
+  ${dc.photo ? `<section class="daycamp__photo" aria-label="From a previous camp">${photo(dc.photo, 'Day Camp', 'crew__photo', '(min-width: 800px) 720px, 100vw', 'daycamp')}</section>` : ''}
 </main>
-<footer class="daycamp__footer">
-  ${camp.brand.ascLogo ? logoImg(camp, 'reentry__logo', camp.shortName, ' loading="lazy" decoding="async"') : ''}
-  <p>© ${camp.year} ${esc(camp.organizers.map((o) => o.name).join(' × '))}</p>
-</footer>`
+${pageFooter(camp)}`
+}
+
+// ─────────────────────────────── 404 (404.html) ───────────────────────────────
+// Served by the host for any unknown path, so every link and asset on it is absolute. Not indexed.
+
+export function renderNotFoundHead(camp: Camp): string {
+  return `<title>Page not found | ${esc(camp.shortName)}</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#05070d">`
+}
+
+export function renderNotFoundBody(camp: Camp): string {
+  const reg = registerHref(camp)
+  const help = whatsappHref(camp, `Hi! I was looking for a page on the ${camp.shortName} website and couldn't find it.`)
+  return `${pageHeader(camp)}
+<main id="main" tabindex="-1">
+  <section class="hero hero--daycamp hero--404" aria-labelledby="nf-title">
+    ${skyPoster(camp)}
+    <div class="hero__content">
+      <p class="eyebrow">Error 404 <span class="eyebrow__sep">·</span> Page not found</p>
+      <h1 class="hero__title" id="nf-title">This page drifted out of orbit.</h1>
+      <p class="hero__sub">The page you were looking for isn’t here. It may have moved when the site was rebuilt for ${camp.year}. Everything about ${esc(camp.name)} is on the home page.</p>
+      <div class="hero__ctas">
+        <a class="btn btn--ignite" href="/">Back to the home page ${icon.arrow}</a>
+        <a class="btn btn--ghost" href="${esc(reg.href)}"${ext(reg.external)}>${registerVerb(camp)}</a>
+      </div>
+      <ul class="nf__links">
+        <li><a class="link" href="/#batches">Batches &amp; fees</a></li>
+        <li><a class="link" href="/#mission-log">Itinerary</a></li>
+        <li><a class="link" href="/#faq">FAQ</a></li>
+        <li><a class="link" href="${esc(camp.dayCamp.path)}">${esc(camp.dayCamp.label)}: Grades ${camp.dayCamp.grades.from}–${camp.dayCamp.grades.to}</a></li>
+        <li><a class="link" href="${esc(help)}"${ext(true)}>Ask us on WhatsApp</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+${pageFooter(camp)}`
 }

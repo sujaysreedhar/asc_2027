@@ -37,7 +37,7 @@ async function full() {
 
     const lenis = createLenis()
     wireAnchors(lenis)
-    initBasics({ onMenu: (open) => (open ? lenis.stop() : lenis.start()) })
+    initBasics({ onScrollLock: (locked) => (locked ? lenis.stop() : lenis.start()) })
 
     const tier = skyTier()
     const progress = firstVisit ? new Progress() : null

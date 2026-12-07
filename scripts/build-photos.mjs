@@ -27,7 +27,7 @@ if (!files.length) throw new Error(`build-photos: no images in ${src}`)
 const sizes = {}
 for (const file of files) {
   const name = path.parse(file).name
-  if (!/^[a-z0-9-]+$/i.test(name)) throw new Error(`build-photos: "${file}" — use letters, digits and dashes only in photo file names`)
+  if (!/^[a-z0-9_-]+$/i.test(name)) throw new Error(`build-photos: "${file}" — use letters, digits, dashes and underscores only in photo file names`)
   if (sizes[name]) throw new Error(`build-photos: two files are both named "${name}" (different extensions). Rename one.`)
   const input = sharp(path.join(src, file)).rotate() // apply EXIF orientation, then drop the metadata
   const meta = await input.metadata()
