@@ -75,21 +75,27 @@ function photoSource(name: string): { src: string; srcset: string; width: number
   return { src: variants[variants.length - 1].url, srcset: variants.map((v) => `${v.url} ${v.w}w`).join(', '), ...size }
 }
 
+function photoImage(s: ReturnType<typeof photoSource>, alt: string, sizes: string, position?: Photo['position']): string {
+  const crop = position ? ` style="object-position:${position[0]}% ${position[1]}%"` : ''
+  return `<img src="${s.src}" srcset="${s.srcset}" sizes="${sizes}" alt="${esc(alt)}" width="${s.width}" height="${s.height}" loading="lazy" decoding="async"${crop}>`
+}
+
 /**
  * `zoom` names a group of photos the viewer in ui/basics.ts steps through. The image is then a link to
  * the largest file, so without JS a click still opens the photo full size.
  */
 function photo(p: Photo, slot: string, extraClass = '', sizes = '(min-width: 800px) 40vw, 100vw', zoom = ''): string {
+  const caption = p.caption ? `<figcaption>${esc(p.caption)}${p.src ? '' : ' <span class="photo__pending">(camp photo to be added)</span>'}</figcaption>` : ''
   if (p.src) {
     const s = photoSource(p.src)
-    const img = `<img src="${s.src}" srcset="${s.srcset}" sizes="${sizes}" alt="${esc(p.alt)}" width="${s.width}" height="${s.height}" loading="lazy" decoding="async">`
+    const img = photoImage(s, p.alt, sizes, p.position)
     const media = zoom ? `<a class="photo__zoom" href="${s.src}" data-zoom="${esc(zoom)}">${img}<span class="sr-only"> (open full size)</span></a>` : img
-    return `<figure class="photo ${extraClass}">${media}<figcaption>${esc(p.caption)}</figcaption></figure>`
+    return `<figure class="photo ${extraClass}">${media}${caption}</figure>`
   }
   // Labelled slot: honest placeholder until real camp photos are supplied (see NOTES.md).
   return `<figure class="photo photo--slot ${extraClass}" data-slot="${esc(slot)}">
     <div class="photo__frame" aria-hidden="true"><span class="photo__cross"></span><span class="photo__tag">Photo slot · ${esc(slot)}</span></div>
-    <figcaption>${esc(p.caption)} <span class="photo__pending">(camp photo to be added)</span></figcaption>
+    ${caption}
   </figure>`
 }
 
@@ -126,6 +132,7 @@ function header(camp: Camp): string {
       <li><a class="link" href="#lbl">Method</a></li>
       <li><a class="link" href="#mission-log">Itinerary</a></li>
       <li><a class="link" href="#ground-station">Venue</a></li>
+      ${camp.photos.wall.length ? '<li><a class="link" href="#gallery">Gallery</a></li>' : ''}
       <li><a class="link" href="#batches">Batches &amp; fees</a></li>
       <li><a class="link" href="#faq">FAQ</a></li>
       <li><a class="link" href="${esc(camp.dayCamp.path)}">${esc(camp.dayCamp.label)} <span class="site-nav__note">Gr ${camp.dayCamp.grades.from}–${camp.dayCamp.grades.to}</span></a></li>
@@ -251,12 +258,17 @@ function subjects(camp: Camp): string {
   const cards = camp.disciplines
     .map(
       (d, i) => `<li class="subject subject--${d.key}" style="--i:${i}">
-        <p class="subject__alt"><span class="subject__alt-value">${esc(d.altitude)}</span> <span class="subject__alt-note">${esc(d.altitudeNote)}</span></p>
-        <svg class="subject__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">${subjectIcon[d.key] ?? ''}</svg>
-        <h3 class="subject__title">${esc(d.title)}</h3>
-        <p class="subject__line">${esc(d.line)}</p>
-        <p class="subject__body">${esc(d.body)}</p>
-        ${d.activities.length ? `<ul class="subject__acts" aria-label="${esc(d.title)} activities">${d.activities.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
+        <div class="subject__media">${photoImage(photoSource(d.photo.src), d.photo.alt, '(min-width: 72em) min(23vw, 321px), (min-width: 40em) 45vw, 91vw')}</div>
+        <div class="subject__content">
+          <p class="subject__alt"><span class="subject__alt-value">${esc(d.altitude)}</span> <span class="subject__alt-note">${esc(d.altitudeNote)}</span></p>
+          <div class="subject__heading">
+            <h3 class="subject__title">${esc(d.title)}</h3>
+            <svg class="subject__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">${subjectIcon[d.key] ?? ''}</svg>
+          </div>
+          <p class="subject__line">${esc(d.line)}</p>
+          <p class="subject__body">${esc(d.body)}</p>
+          ${d.activities.length ? `<ul class="subject__acts" aria-label="${esc(d.title)} activities">${d.activities.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
+        </div>
       </li>`,
     )
     .join('')
@@ -454,10 +466,31 @@ function films(camp: Camp, section: Video['section']): string {
   return `<div class="films films--${section}">${list.map((v) => film(v, sizes(v))).join('')}</div>`
 }
 
+function gallery(photos: Photo[]): string {
+  if (!photos.length) return ''
+  const highlights = photos.slice(0, 3)
+  const grid = photos.slice(highlights.length)
+  const tiles = (items: Photo[], featured: boolean) => items.map((p, i) => {
+    const sizes = featured
+      ? (i === 0 ? '(min-width: 48em) min(61vw, 870px), 100vw' : '(min-width: 48em) min(31vw, 435px), 50vw')
+      : '(min-width: 64em) min(23vw, 320px), (min-width: 48em) 30vw, 50vw'
+    const size = p.src ? photoSizes[p.src] : p
+    const portrait = !featured && size?.width && size.height && size.height > size.width
+    return `<li${portrait ? ' class="gallery__portrait"' : ''}>${photo(p, p.alt, 'gallery__photo', sizes, 'crew')}</li>`
+  }).join('')
+  return `<section class="gallery" id="gallery" aria-labelledby="gallery-title">
+    <div class="gallery__heading"><h3 id="gallery-title">Photo highlights</h3><span>${photos.length} photos</span></div>
+    <ul class="gallery__highlights" aria-labelledby="gallery-title">${tiles(highlights, true)}</ul>
+    ${grid.length ? `<h4 class="gallery__subhead" id="gallery-grid-title">More from camp</h4>
+    <ul class="gallery__grid" id="camp-photo-grid" aria-labelledby="gallery-grid-title">${tiles(grid, false)}</ul>
+    <div class="gallery__more" hidden>
+      <span role="status" data-gallery-count></span>
+      <button type="button" class="btn btn--ghost" aria-controls="camp-photo-grid" data-gallery-more>Show more photos <span aria-hidden="true">+</span></button>
+    </div>` : ''}
+  </section>`
+}
+
 function crew(camp: Camp): string {
-  const wall = camp.photos.wall
-    .map((p, i) => `<li style="--i:${i}">${photo(p, `Crew ${i + 1}`, 'crew__photo', '(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw', 'crew')}</li>`)
-    .join('')
   const quotes = camp.testimonials.length
     ? `<ul class="quotes">${camp.testimonials
         .map((t, i) => `<li data-reveal style="--i:${i}"><blockquote><p>“${esc(t.quote)}”</p></blockquote><p class="quote__who">${esc(t.name)} <span>${esc(t.detail)}</span></p></li>`)
@@ -474,7 +507,7 @@ function crew(camp: Camp): string {
     <p class="lede" data-reveal>Rockets, gliders, telescopes and a lot of newspaper spacesuits. Photos from previous Astro Space Camps.</p>
   </div>
   ${films(camp, 'crew')}
-  <ul class="crew__wall" data-crew-wall aria-label="Photos from previous camps">${wall}</ul>
+  ${gallery(camp.photos.wall)}
   ${quotes}
 </section>`
 }

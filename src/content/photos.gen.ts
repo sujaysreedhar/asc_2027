@@ -6,6 +6,278 @@ export const photoSizes: Record<string, { width: number; height: number }> = {
     "width": 836,
     "height": 627
   },
+  "asc-2026-dsc-0650": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-dsc-1309": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-dsc-1400": {
+    "width": 1600,
+    "height": 2400
+  },
+  "asc-2026-dsc-1407": {
+    "width": 1600,
+    "height": 2400
+  },
+  "asc-2026-dsc-1425": {
+    "width": 1600,
+    "height": 2400
+  },
+  "asc-2026-dsc-1459": {
+    "width": 1600,
+    "height": 2400
+  },
+  "asc-2026-dsc-1460": {
+    "width": 1600,
+    "height": 2400
+  },
+  "asc-2026-dsc-1476": {
+    "width": 1600,
+    "height": 2400
+  },
+  "asc-2026-dsc-1489": {
+    "width": 1600,
+    "height": 2400
+  },
+  "asc-2026-dsc-1530": {
+    "width": 1600,
+    "height": 2400
+  },
+  "asc-2026-dsc-1544": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-dsc-1566": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-dsc-1597": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-dsc-1598": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-dsc-2013": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-dsc-2017": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-dsc-2044": {
+    "width": 1600,
+    "height": 2400
+  },
+  "asc-2026-dsc-2056": {
+    "width": 1600,
+    "height": 2400
+  },
+  "asc-2026-dsc-2058": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-dsc-2308": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-dsc-2452": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-dsc-2453": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-dsc-2457": {
+    "width": 1600,
+    "height": 2400
+  },
+  "asc-2026-dsc-2459": {
+    "width": 1600,
+    "height": 2400
+  },
+  "asc-2026-dsc-2460": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-dsc-2491": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-dsc-2565": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-dsc-2619": {
+    "width": 1600,
+    "height": 2400
+  },
+  "asc-2026-dsc-2782": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-dsc-2787": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-img-3755": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-img-3896": {
+    "width": 1600,
+    "height": 2400
+  },
+  "asc-2026-img-3898": {
+    "width": 1600,
+    "height": 2400
+  },
+  "asc-2026-img-3954": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-img-3997": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-img-4030": {
+    "width": 1600,
+    "height": 2400
+  },
+  "asc-2026-img-4033": {
+    "width": 1600,
+    "height": 2400
+  },
+  "asc-2026-img-4385": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-img-4450": {
+    "width": 1600,
+    "height": 2400
+  },
+  "asc-2026-img-4460": {
+    "width": 1600,
+    "height": 2400
+  },
+  "asc-2026-img-4471": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-img-4496": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-img-4835": {
+    "width": 1600,
+    "height": 2400
+  },
+  "asc-2026-img-4856": {
+    "width": 1600,
+    "height": 2400
+  },
+  "asc-2026-img-4878": {
+    "width": 1600,
+    "height": 2400
+  },
+  "asc-2026-img-4881": {
+    "width": 1600,
+    "height": 2400
+  },
+  "asc-2026-img-4886": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-img-4893": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-img-4905": {
+    "width": 1600,
+    "height": 2400
+  },
+  "asc-2026-img-5162": {
+    "width": 1600,
+    "height": 2400
+  },
+  "asc-2026-img-5166": {
+    "width": 1600,
+    "height": 2400
+  },
+  "asc-2026-img-5168": {
+    "width": 1600,
+    "height": 2400
+  },
+  "asc-2026-img-5171": {
+    "width": 1600,
+    "height": 2400
+  },
+  "asc-2026-img-5178": {
+    "width": 1600,
+    "height": 2400
+  },
+  "asc-2026-img-5195": {
+    "width": 1600,
+    "height": 2400
+  },
+  "asc-2026-img-5206": {
+    "width": 1600,
+    "height": 2400
+  },
+  "asc-2026-img-5245": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-img-5258": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-img-5262": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-img-5340": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-img-5341": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-img-5343": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-img-5460": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-img-5467": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-img-5469": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-img-5472": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-img-5505": {
+    "width": 1600,
+    "height": 1067
+  },
+  "asc-2026-img-5514": {
+    "width": 1600,
+    "height": 1067
+  },
   "campers-seated": {
     "width": 1600,
     "height": 1067

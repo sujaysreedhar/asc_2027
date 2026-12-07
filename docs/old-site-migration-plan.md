@@ -18,6 +18,20 @@ Full audit reports (raw, long) are in `docs/old-site-audit/`:
 - `live-site-media.md`: old site photos, videos, Wayback media
 - `local-site.md`: new site inventory (written before the other session's changes landed)
 
+## Progress (7 Dec 2026)
+
+Done, without needing Phase 0 answers:
+
+- **M1, M3:** the wall grew to 24 old-site photos, then became the gallery (highlights plus a grid with "Show more"), which also takes the 2026 camp photos. `telescope-session` moved to the Day Camp page; `sun-observation` is out until a sharper original turns up.
+- **M2:** full-size photo viewer (`src/ui/viewer.ts`) with keyboard, swipe, Esc and focus return. Without JS each photo links to its full-size file.
+- **M5:** `videos[]`: the 2025 Flashback and the Short side by side in Crew, and SSERD Decadal Journey in `#ascent`, with YouTube's own titles, dates and lengths.
+- **C6 (logos only):** both organiser logos are in the footer. The blurbs still wait for Phase 0.
+- **C1 (styling only):** `.quotes` / `.quote__who` CSS is in, checked with sample text. The quotes themselves wait for consent.
+- **S2:** Organization, Event, FAQPage (confirmed answers only) and VideoObject structured data, in one `@graph`.
+- **P3:** a real `404.html` (noindex, links home, to Register and the Day Camp page). Cloudflare Pages, Netlify and Vercel serve it for unknown paths.
+
+Still blocked on Phase 0: C1 quotes, C2–C5, C7–C10, M4, M6, M7, P1, P2, P4, S1 (needs the host), S3.
+
 ---
 
 ## 1. What the old site has

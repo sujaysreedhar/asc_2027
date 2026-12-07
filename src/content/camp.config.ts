@@ -85,7 +85,9 @@ export type Photo = {
    *  (run `npm run photos` after adding a file there). null shows a labelled placeholder slot. */
   src: string | null
   alt: string
-  caption: string
+  /** Horizontal and vertical object-position percentages for a cropped thumbnail. */
+  position?: [number, number]
+  caption?: string
   width?: number
   height?: number
 }
@@ -197,6 +199,7 @@ export const camp = {
     {
       key: 'aircraft',
       title: 'Aircraft',
+      photo: { src: 'asc-2026-dsc-2453', alt: 'Campers assemble a yellow and blue model aeroplane on the floor.' },
       altitude: '≈ 11 km',
       altitudeNote: 'where airliners cruise',
       line: 'How aircraft fly.',
@@ -206,6 +209,7 @@ export const camp = {
     {
       key: 'rockets',
       title: 'Rockets',
+      photo: { src: 'asc-2026-img-5341', alt: 'A camper in a blue flight suit holds a white model rocket at eye level beside two teammates.' },
       altitude: '100 km',
       altitudeNote: 'the Kármán line, where space begins',
       line: 'Build it. Launch it.',
@@ -215,6 +219,7 @@ export const camp = {
     {
       key: 'satellites',
       title: 'Satellites',
+      photo: { src: 'asc-2026-img-4893', alt: 'Campers thread wires through the open frames of their CubeSat models.' },
       altitude: '≈ 400 km',
       altitudeNote: 'low Earth orbit',
       line: 'Design the payload. Track the pass.',
@@ -224,6 +229,7 @@ export const camp = {
     {
       key: 'astronomy',
       title: 'Astronomy',
+      photo: { src: 'night-observation', alt: 'Campers take turns looking through telescopes set up on a field at night.' },
       altitude: 'Light-years',
       altitudeNote: 'the night sky over Bengaluru',
       line: 'Read the sky.',
@@ -382,8 +388,8 @@ export const camp = {
 
   /**
    * Real camp photos only (previous editions). `src` is the file's name in photos-original/
-   * without the extension; run `npm run photos` after adding files there. The wall takes any
-   * number of photos (multiples of 12 fill the 2-, 3- and 4-column layouts evenly).
+   * without the extension; run `npm run photos` after adding files there. The first three wall
+   * entries are the curated highlights. The remaining photos appear in grid and viewer order.
    * Photos in photos-original/ that are not listed here are kept for later but not shown.
    */
   photos: {
@@ -391,30 +397,65 @@ export const camp = {
     build: { src: 'rocket-assembly', alt: 'Two students fit the fins on a model rocket', caption: 'Build: assembling a model rocket' } as Photo,
     launch: { src: 'rocket-launch-fire', alt: 'A model rocket lifts off on a plume of flame while students watch from a safe distance', caption: 'Launch: lift-off on the field' } as Photo,
     wall: [
-      { src: 'glider-testing', alt: 'An instructor and students test a handmade glider in an open field', caption: 'Testing handmade gliders' },
-      { src: 'rocket-launch', alt: 'A large group of students in a field hold up the rockets they built', caption: 'Rockets ready for launch' },
-      { src: 'electronics-workshop', alt: 'Three students lean in to wire up a circuit together', caption: 'Wiring a circuit' },
-      { src: 'stargazing-group', alt: 'Students on a dark field point up at the night sky, with telescopes set up beside them', caption: 'Finding the stars' },
-      { src: 'purple-team', alt: 'A full batch in purple camp T-shirts poses in a stone hall beside Genex Space banners', caption: 'A batch in purple' },
-      { src: 'laptop-session', alt: 'Students huddle round a laptop to work through a problem together', caption: 'Working it out together' },
-      { src: 'rc-plane-team', alt: 'Students in yellow camp T-shirts hold up the RC plane they built', caption: 'A team with its RC plane' },
-      { src: 'rocket-team-field', alt: 'Students and mentors on a dry field grin and hold up their model rockets', caption: 'Rockets in hand' },
-      { src: 'night-observation', alt: 'Students take turns at telescopes on a dark field at night', caption: 'Telescopes out after dark' },
-      { src: 'data-analysis', alt: 'A student adjusts a small component with a screwdriver over an open notebook while a friend looks on', caption: 'Fine-tuning a component' },
-      { src: 'hal-visit', alt: 'A camp batch sits and stands for a group photo outside the HAL building', caption: 'Field trip to HAL' },
-      { src: 'spacesuit-costumes', alt: 'Students in spacesuits made from newspaper pose with their mentors', caption: 'The newspaper spacesuit challenge' },
-      { src: 'drone-batch', alt: 'A camp batch poses under a tree with the drone and model plane they built laid out in front', caption: 'A batch with its drone and plane' },
-      { src: 'diy-workshop', alt: 'Two students in purple camp T-shirts work on a build together on amphitheatre steps', caption: 'Building on the steps' },
-      { src: 'glider-models', alt: 'Three smiling students hold up the gliders they built', caption: 'Gliders built by hand' },
-      { src: 'white-team', alt: 'A batch in white camp T-shirts poses beside Astro Space Camp banners', caption: 'A batch in white' },
-      { src: 'outdoor-learning', alt: 'Students crowd round a mentor on a rooftop terrace for an outdoor demonstration', caption: 'Learning in the open' },
-      { src: 'rockets-group-amphitheater', alt: 'A big group on amphitheatre steps cheers and raises the paper rockets they made', caption: 'Raising the rockets' },
-      { src: 'team-building', alt: 'Students in red T-shirts assemble a frame from plastic pipes on the floor', caption: 'A team build challenge' },
-      { src: 'fun-group', alt: 'Students in purple T-shirts pull faces and make peace signs for the camera', caption: 'Off duty' },
-      { src: 'campers-seated', alt: 'Students in red camp T-shirts sit together on the steps of a brick amphitheatre', caption: 'A break in the amphitheatre' },
-      { src: 'group-photo', alt: 'A batch in red camp T-shirts stands together for a group photo in a stone hall', caption: 'A batch in red' },
-      { src: 'rockets-batch', alt: 'A batch of students holds up paper rockets outside a curved-roof building under pink bougainvillea', caption: 'Paper rockets, ready to fly' },
-      { src: 'yellow-batch-full', alt: 'A full camp batch in yellow T-shirts poses on a chequered plaza', caption: 'A full batch from a previous camp' },
+      { src: 'asc-2026-img-5460', alt: 'Two smiling campers crouch beside a yellow and white model rocket on a tripod stand' },
+      { src: 'asc-2026-img-4886', alt: 'Campers lean over circuit boards, wires and open cube frames on a shared table' },
+      { src: 'stargazing-group', alt: 'Students on a dark field point up at the night sky, with telescopes set up beside them' },
+      { src: 'asc-2026-dsc-1566', alt: 'Campers pose in a semicircle of stone seats around the open floor of the amphitheatre' },
+      { src: 'glider-testing', alt: 'An instructor and students test a handmade glider in an open field' },
+      { src: 'asc-2026-img-5505', alt: 'A camper reaches into a transparent enclosure through a large yellow glove' },
+      { src: 'asc-2026-img-5166', alt: 'Teammates support each other to reach the upper joints of a tall pole frame outdoors', position: [50, 10] },
+      { src: 'spacesuit-costumes', alt: 'Students in spacesuits made from newspaper pose with their mentors' },
+      { src: 'asc-2026-img-3755', alt: 'A camper colours the word “SPACE” on a drawing filled with stars, an astronaut and a rocket' },
+      { src: 'asc-2026-img-4460', alt: 'A camper swings a skipping rope with one foot lifted off the ground', position: [50, 30] },
+      { src: 'rc-plane-team', alt: 'Students in yellow camp T-shirts hold up the RC plane they built' },
+      { src: 'asc-2026-img-3997', alt: 'Seated campers look up from beside a small white and orange telescope' },
+      { src: 'asc-2026-dsc-2013', alt: 'Two campers hold a small assembly up between them to inspect its parts' },
+      { src: 'asc-2026-dsc-2787', alt: 'Campers raise their arms and make faces for a second group portrait in blue flight suits' },
+      { src: 'rocket-launch', alt: 'A large group of students in a field hold up the rockets they built' },
+      { src: 'electronics-workshop', alt: 'Three students lean in to wire up a circuit together' },
+      { src: 'laptop-session', alt: 'Students huddle round a laptop to work through a problem together' },
+      { src: 'rocket-team-field', alt: 'Students and mentors on a dry field grin and hold up their model rockets' },
+      { src: 'data-analysis', alt: 'A student adjusts a small component with a screwdriver over an open notebook while a friend looks on' },
+      { src: 'hal-visit', alt: 'A camp batch sits and stands for a group photo outside the HAL building' },
+      { src: 'drone-batch', alt: 'A camp batch poses under a tree with the drone and model plane they built laid out in front' },
+      { src: 'diy-workshop', alt: 'Two students in purple camp T-shirts work on a build together on amphitheatre steps', position: [50, 65] },
+      { src: 'glider-models', alt: 'Three smiling students hold up the gliders they built' },
+      { src: 'white-team', alt: 'A batch in white camp T-shirts poses beside Astro Space Camp banners' },
+      { src: 'outdoor-learning', alt: 'Students crowd round a mentor on a rooftop terrace for an outdoor demonstration' },
+      { src: 'rockets-group-amphitheater', alt: 'A big group on amphitheatre steps cheers and raises the paper rockets they made' },
+      { src: 'team-building', alt: 'Students in red T-shirts assemble a frame from plastic pipes on the floor' },
+      { src: 'fun-group', alt: 'Students in purple T-shirts pull faces and make peace signs for the camera', position: [12, 50] },
+      { src: 'campers-seated', alt: 'Students in red camp T-shirts sit together on the steps of a brick amphitheatre' },
+      { src: 'rockets-batch', alt: 'A batch of students holds up paper rockets outside a curved-roof building under pink bougainvillea' },
+      { src: 'yellow-batch-full', alt: 'A full camp batch in yellow T-shirts poses on a chequered plaza' },
+      { src: 'asc-2026-dsc-0650', alt: 'An instructor points to diagrams on a projection screen while campers watch from their desks' },
+      { src: 'asc-2026-dsc-1309', alt: 'A camper raises a hand as a speaker stands beside a projected slide' },
+      { src: 'asc-2026-dsc-1407', alt: 'A mentor holds a flat board level with the top of a camper’s head beside a measuring tape', position: [50, 0] },
+      { src: 'asc-2026-dsc-1425', alt: 'A camper smiles with one eye covered as a teammate watches from behind' },
+      { src: 'asc-2026-dsc-1460', alt: 'A smiling camper in a grey Astro Space Camp shirt looks down, a green lanyard around his neck' },
+      { src: 'asc-2026-dsc-1597', alt: 'Two campers share an open workbook, following a line on the page together' },
+      { src: 'asc-2026-dsc-1598', alt: 'A camper studies a laptop showing a timer, coloured panels and a chart' },
+      { src: 'asc-2026-dsc-2017', alt: 'Two campers examine small parts in their hands at a table spread with components' },
+      { src: 'asc-2026-dsc-2044', alt: 'Two seated campers hold up small black assemblies for the camera' },
+      { src: 'asc-2026-dsc-2056', alt: 'A camper holds a blue sheet against a yellow strip while a teammate cuts with scissors', position: [50, 75] },
+      { src: 'asc-2026-dsc-2058', alt: 'Campers lean over an outdoor table and hold a long white strip in place' },
+      { src: 'asc-2026-dsc-2308', alt: 'Campers in grey shirts and caps pose with their arms around each other outdoors' },
+      { src: 'asc-2026-dsc-2460', alt: 'Campers bend over a long white panel with a marker and wires laid out on it' },
+      { src: 'asc-2026-dsc-2491', alt: 'An instructor addresses a group in blue flight suits on a dirt track below a rocky hillside' },
+      { src: 'asc-2026-dsc-2619', alt: 'Two campers in blue flight suits grin, one leaning over the other’s shoulder' },
+      { src: 'asc-2026-img-3896', alt: 'A guest speaker in a striped shirt holds a microphone in front of a Genex Space banner' },
+      { src: 'asc-2026-img-3954', alt: 'A smiling speaker with glasses holds a microphone in front of an Astro Space Camp banner' },
+      { src: 'asc-2026-img-4030', alt: 'An instructor raises one arm beside a telescope as seated campers look on' },
+      { src: 'asc-2026-img-4385', alt: 'A presenter stands beside a projected slide about psychological screening with an image of an astronaut' },
+      { src: 'asc-2026-img-4450', alt: 'A seated camper watches a mentor position a dark cuff around his upper arm' },
+      { src: 'asc-2026-img-4496', alt: 'Teammates crouch around a camper holding a plank on a blue mat, smiling and giving thumbs up' },
+      { src: 'asc-2026-img-4905', alt: 'A camper in glasses holds a small circuit board at eye level with coloured wires hanging from it' },
+      { src: 'asc-2026-img-5195', alt: 'A camper stretches transparent wrap around the lower section of a black pole frame' },
+      { src: 'asc-2026-img-5262', alt: 'Three campers gather around a laptop and one reaches for the trackpad' },
+      { src: 'asc-2026-img-5340', alt: 'A camper in a blue flight suit reaches across green material spread beside a laptop' },
+      { src: 'asc-2026-img-5469', alt: 'Three campers in blue flight suits stand shoulder to shoulder and salute against a scrubland backdrop' },
+      { src: 'asc-2026-img-5472', alt: 'Campers in blue flight suits gather around a clear panel, looking down at a demonstration' },
+      { src: 'asc-2026-img-5514', alt: 'A camper wears a white virtual reality headset and holds a controller while teammates stand nearby' },
     ] as Photo[],
   },
 

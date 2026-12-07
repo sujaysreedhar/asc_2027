@@ -156,18 +156,6 @@ function groundStation() {
     })
 }
 
-function crew() {
-  const items = $$('.crew__wall li')
-  if (!items.length) return
-  gsap.from(items, {
-    clipPath: 'inset(100% 0% 0% 0%)',
-    duration: 1.2,
-    ease: 'expo.out',
-    stagger: { each: 0.07, from: 'center' },
-    scrollTrigger: { trigger: '.crew__wall', start: 'top 82%', once: true },
-  })
-}
-
 /** Batch cards rise; the selected batch's highlight Flips from card to card (continuity with the hero toggle). */
 function patches() {
   const cards = $$('.patch')
@@ -240,7 +228,6 @@ export async function buildSections() {
   await yieldToMain()
   subjects()
   groundStation()
-  crew()
   patches()
   reentry()
   ScrollTrigger.sort()

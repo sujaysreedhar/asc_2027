@@ -3,6 +3,6 @@
  * only the shared stylesheet and the photo viewer: no sky, no scroll choreography.
  */
 import './styles/main.css'
-import { viewer } from './ui/basics.ts'
+import { viewer } from './ui/viewer.ts'
 
 viewer()

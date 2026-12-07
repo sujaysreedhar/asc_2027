@@ -5,7 +5,7 @@ The official site for Astro Space Camp 2027 (Genex Space × SSERD). The hero ren
 - Static site: Vite + TypeScript, three.js (`three/webgpu` + TSL, automatic WebGL 2 fallback), GSAP, Lenis
 - Works without JavaScript, with reduced motion, and without WebGL (it shows a still image of the same sky)
 - Everything editable lives in **one file**: `src/content/camp.config.ts`
-- Two pages: the camp site (`/`) and the Day Camp page for Grades 3–6 (`/day-camp/`)
+- Three pages: the camp site (`/`), the Day Camp page for Grades 3–6 (`/day-camp/`) and a not-found page (`404.html`)
 
 See also: [`research.md`](research.md) (research and design brief), [`motion-script.md`](motion-script.md) (choreography), [`NOTES.md`](NOTES.md) (**read before launch**: placeholders, assumptions, test results).
 
@@ -48,16 +48,16 @@ Open **`src/content/camp.config.ts`**. Every value is commented. Common edits:
 | Pay link | `links.pay` | Adds a "Pay now" button to each batch card |
 | WhatsApp / phone | `contact.whatsapp` (digits only, with 91), `contact.whatsappDisplay`, `contact.phone` (for tap-to-call) | |
 | Stats | `stats` | e.g. `{ value: 2500, suffix: '+', label: 'students', note: '…' }` |
-| FAQ | `faq` | Set `confirmed: true` to remove the "To be confirmed" tag |
+| FAQ | `faq` | Set `confirmed: true` to remove the "To be confirmed" tag. Only confirmed answers go into the FAQ data for search engines |
 | Day themes & tracks | `itinerary`, `tracks` | Nine entries in order. `theme` is the shared headline; fill `advanced`/`basic` only on days the two tracks split, or leave both `null` for a shared day |
 | Hero subline | `heroSubline` | The one line under the headline saying what the camp teaches |
 | Subjects (aircraft, rockets, satellites, astronomy) | `disciplines`, `acrossSubjects` | Title, altitude label, one-liner, description, and `activities` chips (only list real activities) |
 | Testimonials | `testimonials` | Real quotes only; while empty, an invitation to share stories is shown |
 | Newsletter | `links.newsletterEndpoint` | Any endpoint that accepts a POST with an `email` field |
-| Logos | `brand.ascLogo` (+ `brand.ascLogoSize`), `organizers[].logo` | The ASC logo is `public/brand/asc-logo.svg`. Put organiser logos in `public/brand/` (see the README there) |
-| Photos | `photos.learn/build/launch`, `photos.wall[]` | Put the full-size file in `photos-original/`, run `npm run photos`, then list it by file name without the extension (e.g. `'rocket-assembly'`) with an `alt` and `caption`. The build fails on a name it can't find |
-| Film | `video` (`youtubeId`, `title`, `caption`, `poster`) | Click-to-play: nothing loads from YouTube until someone presses play. `null` hides it |
-| Day Camp page | `dayCamp` | `status` is the "Details to be announced soon" line |
+| Logos | `brand.ascLogo` (+ `brand.ascLogoSize`), `organizers[].logo` (+ `organizers[].logoSize`) | The ASC logo is `public/brand/asc-logo.svg`. Organiser logos are in `public/brand/` (see the README there); the footer shows them 56 px tall, and they are the organisers' logos in the search-engine data |
+| Photos | `photos.learn/build/launch`, `photos.wall[]` | Put the file in `photos-original/`, run `npm run photos`, then list its name without the extension and write descriptive `alt` text. The first three wall entries are gallery highlights. Stage photos also have a `caption`. |
+| Films | `videos[]` (`youtubeId`, `title`, `caption`, `by`, `poster`, `aspect`, `section`, `uploadDate`, `duration`) | Click-to-play: nothing loads from YouTube until someone presses play. `aspect: 'vertical'` for Shorts. `section: 'crew'` films sit side by side above the gallery, `'ascent'` under the track record. Save the video's thumbnail in `photos-original/` as the `poster` and run `npm run photos` |
+| Day Camp page | `dayCamp` | `status` is the "Details to be announced soon" line; `photo` is shown under it |
 | Live 3D sky on phones | `sky.liveOnMobile` | `false` serves the still image of the same sky to phones (see NOTES.md §5) |
 
 After editing, run `npm run build` (or just save if `npm run dev` is running; the dev server restarts itself).
@@ -78,7 +78,7 @@ npx playwright install chromium
 
 ## Deploying
 
-`dist/` is a plain static site. `public/_headers` sets long-lived caching for hashed assets on Cloudflare Pages and Netlify.
+`dist/` is a plain static site. `public/_headers` sets long-lived caching for hashed assets on Cloudflare Pages and Netlify. `dist/404.html` is the not-found page: Cloudflare Pages, Netlify and Vercel all serve it, with a 404 status, for any path that doesn't exist. On another host, point its error page at `/404.html`.
 
 - **Cloudflare Pages:** Framework preset *None*. Build command `npm run build`. Output directory `dist`. Environment variable `NODE_VERSION=22`.
 - **Netlify:** Build command `npm run build`. Publish directory `dist`. Set `NODE_VERSION=22`.
@@ -111,15 +111,17 @@ Before going live, update `site.url` in the config if the domain isn't `https://
 ```
 src/
   content/camp.config.ts   ← all editable content
-  content/render.ts        ← turns the config into static HTML at build time (JS-off readable), both pages
+  content/render.ts        ← turns the config into static HTML at build time (JS-off readable), all three pages
   content/photos.gen.ts    ← photo sizes, generated by npm run photos
   content/ephemeris.ts     ← Moon/planets/moonrise per batch, computed at build time
   sky/astro.ts             ← sidereal time, precession, horizon transform (verified)
   sky/scene.ts             ← the WebGL sky (TSL shaders), lazy-loaded after first paint
   sky/boot.ts              ← device tiering + fallback to the poster
   motion/*                 ← Lenis + ScrollTrigger choreography, countdown, hero
-  ui/basics.ts             ← menu, FAQ, dock, newsletter, clock (works in every mode)
+  ui/basics.ts             ← menu, FAQ, gallery, films, dock, newsletter, clock (works in every mode)
+  ui/viewer.ts             ← full-size photo viewer (also loaded on its own by the Day Camp page)
 day-camp/index.html        ← shell for /day-camp/ (filled by render.ts)
+404.html                   ← shell for the not-found page (filled by render.ts)
 photos-original/           ← full-size camp photos (archive, not served)
 scripts/                   ← sky data, photos, font subsetting, posters, screenshots, maths check
 docs/screenshots/          ← delivery screenshots (desktop, mobile, fallbacks)
