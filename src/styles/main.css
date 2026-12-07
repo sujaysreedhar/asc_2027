@@ -334,6 +334,8 @@ main:focus-visible { outline: none; }
 .hero__content { position: relative; display: grid; gap: clamp(14px, 2.2vh, 22px); max-width: 780px; }
 .eyebrow { font: 600 0.78rem/1.3 var(--f-display); font-stretch: 80%; letter-spacing: 0.22em; text-transform: uppercase; color: var(--c-telemetry); }
 .eyebrow__sep { opacity: 0.5; margin: 0 0.3em; }
+/* The h1 holds the eyebrow and the headline, so search engines read the camp name and city in it. */
+.hero__heading { display: grid; gap: inherit; font: inherit; }
 .hero__title {
   font: 700 clamp(2.05rem, 5.6vw + 0.4rem, 5.9rem) / 0.98 var(--f-display);
   font-stretch: 108%; letter-spacing: -0.018em;
@@ -811,7 +813,32 @@ html:has(.viewer[open]) { overflow: hidden; }
 .dock .btn--ignite { flex: 1; }
 .js .dock.is-hidden { transform: translateY(140%); opacity: 0; pointer-events: none; }
 @media (min-width: 64em) { .js .dock { display: none; } }
-@media (max-width: 63.99em) { .js .reentry { padding-bottom: calc(96px + env(safe-area-inset-bottom)); } }
+/* ---------- Floating WhatsApp link ---------- */
+.floating-whatsapp:not([hidden]) {
+  position: fixed;
+  right: calc(16px + env(safe-area-inset-right));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 56;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #082617;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.3);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.floating-whatsapp:hover { background: #42e47e; }
+.floating-whatsapp .icon { width: 22px; height: 22px; flex: none; }
+@media (width < 64em) {
+  .js .dock:not(.is-hidden) + .floating-whatsapp { bottom: calc(80px + env(safe-area-inset-bottom)); }
+  .dock:has(+ .floating-whatsapp:not([hidden])) .btn--icon { display: none; }
+  .js .reentry { padding-bottom: calc(136px + env(safe-area-inset-bottom)); }
+}
 
 /* ---------- Day Camp page (/day-camp/): static, reuses the hero layout ---------- */
 .hero--daycamp { min-height: calc(100vh - 120px); min-height: calc(100svh - 120px); }

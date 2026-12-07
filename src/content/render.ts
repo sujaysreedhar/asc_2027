@@ -197,8 +197,10 @@ function hero(camp: Camp, eph: BatchEphemeris[]): string {
   </div>
   <div class="hero__scrim" aria-hidden="true"></div>
   <div class="hero__content">
-    <p class="eyebrow" data-hero-meta>${esc(camp.name)} <span class="eyebrow__sep">·</span> ${camp.edition}th year</p>
-    <h1 class="hero__title" id="hero-title" data-hero-title>This is the sky your child will see on night&nbsp;one.</h1>
+    <h1 class="hero__heading" id="hero-title">
+      <span class="eyebrow" data-hero-meta>${esc(camp.name)} <span class="eyebrow__sep">·</span> ${esc(camp.venue.town)} <span class="eyebrow__sep">·</span> ${camp.edition}th year</span>
+      <span class="hero__title" data-hero-title>This is the sky your child will see on night&nbsp;one.</span>
+    </h1>
     <p class="hero__sub" data-hero-meta>${esc(camp.heroSubline)}</p>
     <ul class="hero__facts" data-hero-meta>
       <li><strong>Grades ${g.from}–${g.to}</strong></li>
@@ -659,6 +661,11 @@ function dock(camp: Camp): string {
 </div>`
 }
 
+function floatingWhatsApp(camp: Camp): string {
+  const href = whatsappHref(camp, `Hi, I'm interested in ${camp.name}.`)
+  return `<a class="floating-whatsapp" data-floating-whatsapp hidden href="${esc(href)}"${ext(true)}>${icon.whatsapp} Chat on WhatsApp</a>`
+}
+
 // ───────────────────────────────── Head ─────────────────────────────────
 
 /** Node id for an organiser in the structured data, e.g. https://www.astrospacecamp.com/#org-genex-space */
@@ -791,19 +798,19 @@ export function renderBody(camp: Camp, eph: BatchEphemeris[]): string {
     `</main>`,
     footer(camp),
     dock(camp),
+    floatingWhatsApp(camp),
   ].join('\n')
 }
 
 // ───────────────────────────────── Day Camp page (/day-camp/) ─────────────────────────────────
 
 const dayCampUrl = (camp: Camp) => camp.site.url + camp.dayCamp.path
-const dayCampTitle = (camp: Camp) => `${camp.shortName} ${camp.dayCamp.label} for Grades ${camp.dayCamp.grades.from}–${camp.dayCamp.grades.to}`
 
 export function renderDayCampHead(camp: Camp): string {
   const s = camp.site
   const dc = camp.dayCamp
-  const title = `${dayCampTitle(camp)}: ${dc.status.toLowerCase()}`
-  const description = `${camp.shortName} is coming to Grades ${dc.grades.from} to ${dc.grades.to} as a ${dc.label.toLowerCase()}. ${dc.status}. For Grades ${camp.grades.from}–${camp.grades.to}, see the residential ${camp.name}.`
+  const title = `${dc.label} for Grades ${dc.grades.from}–${dc.grades.to} | ${camp.shortName}`
+  const description = `A ${dc.label.toLowerCase()} for Grades ${dc.grades.from}–${dc.grades.to} is coming from ${camp.shortName}. Message us on WhatsApp to hear first when dates, venue and fees are out. Grades ${camp.grades.from}–${camp.grades.to}: residential camp.`
   // The share card (og.jpg) carries the residential camp's headline, so this page shares the plain sky poster instead.
   const og = `${s.url}/posters/sky-${camp.batches[0].id}-1600.jpg`
   return `<title>${esc(title)}</title>

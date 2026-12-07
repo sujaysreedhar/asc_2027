@@ -7,3 +7,20 @@
   Cache-Control: public, max-age=604800
 /posters/*
   Cache-Control: public, max-age=86400
+
+# Photos and logos have no hash in their names, so a week (rename a file if you replace it).
+/photos/*
+  Cache-Control: public, max-age=604800
+/brand/*
+  Cache-Control: public, max-age=604800
+/favicon.svg
+  Cache-Control: public, max-age=604800
+/og.jpg
+  Cache-Control: public, max-age=86400
+
+# Baseline security headers on every response. No CSP yet: test one on staging first (YouTube embeds).
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()

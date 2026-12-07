@@ -102,7 +102,7 @@ export const camp = {
   organizers: [
     // Logos are in public/brand/ (see README.txt there). logoSize is the file's own size; the footer shows them 56px tall.
     { name: 'Genex Space', role: 'ISRO educational content partner', url: 'https://genex.space', logo: '/brand/genex-space.webp' as string | null, logoSize: { width: 277, height: 168 } },
-    { name: 'SSERD', fullName: 'Society for Space Education Research and Development', role: 'ISRO Space Tutor', url: 'https://sserd.org', logo: '/brand/sserd.svg' as string | null, logoSize: { width: 992, height: 663 } },
+    { name: 'SSERD', fullName: 'Society for Space Education Research and Development', role: 'ISRO-registered Space Tutor', url: 'https://sserd.org', logo: '/brand/sserd.svg' as string | null, logoSize: { width: 992, height: 663 } },
   ],
 
   /** Keep the existing ASC logo: drop the file in /public/brand and set the path here. */
@@ -515,9 +515,9 @@ export const camp = {
 
   site: {
     url: 'https://www.astrospacecamp.com',
-    title: 'Astro Space Camp 2027: rockets, satellites, aircraft & astronomy | Grades 7–12, Bengaluru',
+    title: 'Astro Space Camp 2027 | Residential Space Exploration Experience for Grades 7–12',
     description:
-      'India’s longest-running residential space camp for school students: 9 days of rockets, satellites, aircraft and astronomy at Genex Space, Bengaluru. Build and launch rockets, design satellite payloads, learn how aircraft fly, track satellites and study the night sky. Grades 7–12.',
+      'Join Astro Space Camp 2027 – a residential space exploration experience for Grades 7–12. Build rockets, train like astronauts, hunt meteorites in Bengaluru.',
     ogImage: '/og.jpg',
     locale: 'en_IN',
   },

@@ -183,6 +183,19 @@ function dock() {
   }).observe(heroCtas)
 }
 
+function floatingWhatsApp() {
+  const link = document.querySelector<HTMLAnchorElement>('[data-floating-whatsapp]')
+  if (!link) return
+
+  const update = () => {
+    link.hidden = window.scrollY < window.innerHeight * 0.8
+  }
+  window.addEventListener('scroll', update, { passive: true })
+  window.addEventListener('resize', update)
+  window.addEventListener('pageshow', update)
+  update()
+}
+
 function consoleNote() {
   const lst = localSiderealDeg(julianDate(Date.now()), camp.venue.longitude) / 15
   const h = Math.floor(lst), m = Math.floor((lst - h) * 60)
@@ -206,5 +219,6 @@ export function initBasics(opts: { onScrollLock?: (locked: boolean) => void; onG
   newsletter()
   istClock()
   dock()
+  floatingWhatsApp()
   consoleNote()
 }
