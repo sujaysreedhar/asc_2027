@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- /day-camp/ is left out while it is noindex (camp.config.ts: dayCamp.indexable). Add it back when that is true.
+     Change lastmod only when the page's content changes meaningfully, not on every deploy. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.astrospacecamp.com/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://www.astrospacecamp.com/day-camp/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://www.astrospacecamp.com/</loc><lastmod>2026-12-07</lastmod></url>
 </urlset>

@@ -17,7 +17,7 @@ export function heroIntro(): gsap.core.Timeline {
   tl.from(split.lines, { yPercent: 110, duration: 1.2, stagger: 0.09, ease: 'expo.out' })
     .from('[data-hero-meta]', { y: 24, opacity: 0, duration: 0.9, stagger: 0.06, ease: 'expo.out' }, '-=0.95')
     .from('[data-header]', { yPercent: -100, opacity: 0, duration: 0.9, ease: 'expo.out' }, '<0.1')
-    .from('[data-hero-readout], .hero__credit', { opacity: 0, duration: 0.8, ease: 'power2.out' }, '-=0.6')
+    .from('[data-hero-readout]', { opacity: 0, duration: 0.8, ease: 'power2.out' }, '-=0.6')
     // Restore the original text so the headline re-wraps naturally on resize/rotation.
     .call(() => split.revert())
   return tl
@@ -55,8 +55,6 @@ export function bindSky(sky: Sky, lite: boolean) {
       sky.dispose()
       container.classList.remove('is-fixed')
       if (readout) readout.innerHTML = staticReadout
-      const mode = document.querySelector('[data-sky-mode]')
-      if (mode) mode.textContent = `Star positions computed for ${camp.venue.town}`
       ScrollTrigger.refresh()
     })
   })
@@ -107,7 +105,7 @@ export function bindSky(sky: Sky, lite: boolean) {
       sky.state.labelsOpacity = self.progress < 0.15 ? 1 : 0
     },
   })
-  gsap.to('.hero__content, .hero__readout, .hero__credit', {
+  gsap.to('.hero__content, .hero__readout', {
     y: -60, opacity: 0, ease: 'none',
     scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom 30%', scrub: 1 },
   })

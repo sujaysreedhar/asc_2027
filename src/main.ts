@@ -47,7 +47,7 @@ async function full() {
     if (progress) {
       lenis.stop()
       progress.add('fonts', 1, 'Loading type')
-      progress.add('poster', 1, 'Developing star chart')
+      progress.add('poster', 1, 'Loading telemetry')
       progress.track('fonts', document.fonts.ready)
       const poster = document.querySelector<HTMLImageElement>('.hero__poster img')
       if (poster && !poster.complete) {
@@ -131,7 +131,7 @@ async function posterMode(batchId: string) {
       ? `<img class="og-card__logo" src="${camp.brand.ascLogo}" alt="" width="${width}" height="${height}"><span class="og-card__year">${camp.year}</span>`
       : `<span class="brand__mark"></span>${camp.name}`
     card.innerHTML = `<p class="og-card__brand">${brand}</p>
-      <p class="og-card__title">This is the sky your child will see on night one.</p>
+      <p class="og-card__title">${camp.heroTitle}</p>
       <p class="og-card__subjects">${camp.disciplines.map((d) => d.title).join(' · ')}</p>
       <p class="og-card__meta">Grades ${camp.grades.from}–${camp.grades.to} · ${camp.format.days}-day residential camp · ${camp.venue.town}, ${camp.venue.state}</p>`
     document.body.appendChild(card)

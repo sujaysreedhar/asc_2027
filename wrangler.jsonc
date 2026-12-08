@@ -1,0 +1,11 @@
+// Cloudflare Workers config for the static site. Workers Builds runs the build command set in the
+// dashboard (npm run build), then `npx wrangler deploy` uploads ./dist with these settings.
+{
+  "name": "asc-2027",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown paths get dist/404.html with a real 404 status, instead of the home page with 200.
+    "not_found_handling": "404-page"
+  }
+}

@@ -34,11 +34,11 @@ Moon and planet positions
     Astronomy Engine by Don Cross, MIT licensed.
     https://github.com/cosinekitty/astronomy
 
-    Used at build time only, to compute each camp night's darkness and moonrise.
+    Used at build time only, to place the Moon and planets in the hero sky.
     None of it is served to the browser.
 
-Every position on this site is computed for the Agastya campus at Kuppam,
-Andhra Pradesh: 12.75 deg N, 78.34 deg E.
+Every position on this site is computed for the camp venue in HSR Layout,
+Bengaluru: 12.91 deg N, 77.64 deg E.
 
 
 ================================================================================

@@ -134,14 +134,14 @@ export const camp = {
     {
       id: 'advanced',
       label: 'Advanced',
-      line: 'Astronomical instruments and astrophotography, a radio-controlled aircraft, a working ground station and recovery rockets.',
+      line: 'A radio-controlled aircraft, a working ground station, recovery rockets, and astrophotography with real instruments.',
       earlyBird: { amount: 48000, label: 'Early bird' } as Price,
       regular: { amount: 50000, label: 'Regular' } as Price,
     },
     {
       id: 'basic',
       label: 'Basic',
-      line: 'Sky gazing with real instruments, a chuck glider, a CubeSat build and C-class rockets.',
+      line: 'A CubeSat build, C-class rockets, a chuck glider, and hands-on time with telescopes.',
       earlyBird: { amount: 48000, label: 'Early bird' } as Price,
       regular: { amount: 50000, label: 'Regular' } as Price,
     },
@@ -163,6 +163,8 @@ export const camp = {
     name: 'Genex Space',
     area: 'HSR Layout',
     town: 'Bengaluru',
+    /** The town's other common name. Shown once in the venue section, because many parents search for it. */
+    townAlt: 'Bangalore' as string | null,
     state: 'Karnataka',
     country: 'IN',
     /** Street address (from genex.space). Shown in the venue section and given to search engines. */
@@ -188,8 +190,10 @@ export const camp = {
     liveOnMobile: true,
   },
 
-  /** One line under the hero headline: what the camp actually teaches (it is not only astronomy). */
-  heroSubline: 'They’ll build rockets, design satellites, learn how aircraft fly, and learn to read this sky.',
+  /** The hero headline. Also the line on the share image (og.jpg, re-render with `npm run release`) and og:title. */
+  heroTitle: 'Train like an astronaut. Build like an engineer.',
+  /** One line under the hero headline: what the camp actually teaches. Lead with the builds, not the sky. */
+  heroSubline: 'Nine days in Bengaluru, India’s space-tech hub, building rockets, CubeSats, aircraft and a working ground station.',
 
   /**
    * The four subjects, ordered by altitude (the page "ascends" through them).
@@ -228,13 +232,13 @@ export const camp = {
     },
     {
       key: 'astronomy',
-      title: 'Astronomy',
+      title: 'Space science',
       photo: { src: 'night-observation', alt: 'Campers take turns looking through telescopes set up on a field at night.' },
       altitude: 'Light-years',
-      altitudeNote: 'the night sky over Bengaluru',
-      line: 'Read the sky.',
-      body: 'Constellations, planets and the Moon through real astronomical instruments, plus a hunt for meteorites on the ground.',
-      activities: ['Astronomical instruments & astrophotography', 'Night sky gazing', 'Meteorite hunting'],
+      altitudeNote: 'where the instruments point',
+      line: 'See further.',
+      body: 'How telescopes and cameras collect light, how astrophotography turns it into data, and how to tell a meteorite from an ordinary rock.',
+      activities: ['Telescopes & astrophotography', 'Meteorite hunting'],
     },
   ],
   /** Shown under the four subjects. */
@@ -269,15 +273,15 @@ export const camp = {
   ],
 
   highlights: [
-    'Experience centre & field trip',
-    'Astronomical instruments, astrophotography & sky gazing',
-    'Astronaut training',
-    'RC plane & chuck glider builds',
-    'Meteorite hunting',
-    'Ground station & live satellite tracking',
     'CubeSat build',
+    'Ground station & live satellite tracking',
     'Recovery & C-class rockets',
+    'RC plane & chuck glider builds',
+    'Astronaut training',
     'Guest speakers from the space sector',
+    'Experience centre & field trip',
+    'Astronomical instruments & astrophotography',
+    'Meteorite hunting',
   ],
 
   inclusions: [
@@ -297,7 +301,7 @@ export const camp = {
    */
   itinerary: [
     { theme: 'Experience centre & field trip', advanced: null, basic: null },
-    { theme: 'Under the night sky', advanced: 'Astronomical instruments & astrophotography', basic: 'Sky gazing & astronomical instruments' },
+    { theme: 'Space instruments & imaging', advanced: 'Astronomical instruments & astrophotography', basic: 'Telescopes & astronomical instruments' },
     { theme: 'Rest day', advanced: null, basic: null },
     { theme: 'Astronaut training', advanced: null, basic: null },
     { theme: 'Principles of flight', advanced: 'RC plane build & flight test', basic: 'Chuck glider build & flight test' },
@@ -345,7 +349,7 @@ export const camp = {
     },
     {
       q: 'What should we pack?',
-      a: 'A packing list will be sent after registration. Expect to need comfortable clothes for 9 days, a water bottle, a cap, a notebook, and a warm layer for night-sky sessions.',
+      a: 'A packing list will be sent after registration. Expect to need comfortable clothes for 9 days, a water bottle, a cap, a notebook, and a warm layer for evening sessions.',
       confirmed: false,
     },
     {
@@ -399,7 +403,7 @@ export const camp = {
     wall: [
       { src: 'asc-2026-img-5460', alt: 'Two smiling campers crouch beside a yellow and white model rocket on a tripod stand' },
       { src: 'asc-2026-img-4886', alt: 'Campers lean over circuit boards, wires and open cube frames on a shared table' },
-      { src: 'stargazing-group', alt: 'Students on a dark field point up at the night sky, with telescopes set up beside them' },
+      { src: 'rc-plane-team', alt: 'Students in yellow camp T-shirts hold up the RC plane they built' },
       { src: 'asc-2026-dsc-1566', alt: 'Campers pose in a semicircle of stone seats around the open floor of the amphitheatre' },
       { src: 'glider-testing', alt: 'An instructor and students test a handmade glider in an open field' },
       { src: 'asc-2026-img-5505', alt: 'A camper reaches into a transparent enclosure through a large yellow glove' },
@@ -407,7 +411,7 @@ export const camp = {
       { src: 'spacesuit-costumes', alt: 'Students in spacesuits made from newspaper pose with their mentors' },
       { src: 'asc-2026-img-3755', alt: 'A camper colours the word “SPACE” on a drawing filled with stars, an astronaut and a rocket' },
       { src: 'asc-2026-img-4460', alt: 'A camper swings a skipping rope with one foot lifted off the ground', position: [50, 30] },
-      { src: 'rc-plane-team', alt: 'Students in yellow camp T-shirts hold up the RC plane they built' },
+      { src: 'stargazing-group', alt: 'Students on a dark field point up at the night sky, with telescopes set up beside them' },
       { src: 'asc-2026-img-3997', alt: 'Seated campers look up from beside a small white and orange telescope' },
       { src: 'asc-2026-dsc-2013', alt: 'Two campers hold a small assembly up between them to inspect its parts' },
       { src: 'asc-2026-dsc-2787', alt: 'Campers raise their arms and make faces for a second group portrait in blue flight suits' },
@@ -506,18 +510,35 @@ export const camp = {
     grades: { from: 3, to: 6 },
     /** Shown on the Day Camp page until details are ready. */
     status: 'Details to be announced soon',
+    /**
+     * false keeps the page out of search results (noindex) while it only says "details soon".
+     * Set true once dates, venue and fees are on the page, and add the URL back to public/sitemap.xml.
+     */
+    indexable: false,
     /** Shown below the Day Camp hero. The children in it look younger than Grade 7, so it is not on the main wall. */
     photo: { src: 'telescope-session', alt: 'Young students take turns at a telescope while an instructor adjusts it under the trees', caption: 'A telescope session at a previous camp' } as Photo | null,
   },
 
-  /** Add real quotes from previous campers/parents here. Empty → an invitation to share is shown. */
-  testimonials: [] as Array<{ quote: string; name: string; detail: string }>,
+  /**
+   * Real quotes from previous campers/parents. Empty → an invitation to share is shown.
+   * These eight are from the testimonials on the 2026 site (www.astrospacecamp.com), copied as published.
+   */
+  testimonials: [
+    { quote: 'It was quite a thrilling and unique experience. I got to explore so many fields that I did not have any access to in school, which elevated the engagement and excitement in all of the activities. From Chemical rocketry to rovers I had a wonderful time.', name: 'Hrishita Miglani', detail: 'Student' },
+    { quote: 'Astro Space Camp is a one-of-a-kind experience where learning, experimenting, observing, failing, succeeding, teamwork, and coordination all come alive. It’s a camp that has captivated me for over five years, never once letting me down, always thrilling and surprising me with something new each time I attend. What truly makes this possible is the incredible faculty, always supportive, approachable, and dedicated. I truly believe everyone should experience this camp at least once.', name: 'Lakshith Pavuluru', detail: 'Student' },
+    { quote: 'It was really nice to come to Astro Space Camp. I made new friends, learned new things, saw the moon and Jupiter through a telescope. And the teachers were really nice.', name: 'Komalika Ramesh Nagalamadugu', detail: 'Student' },
+    { quote: 'My experience at Astro Space Camp was amazing. I could definitely see the evolution of the camp from the last time. It was really fun.', name: 'Srilingesh Bharanidharan', detail: 'Student' },
+    { quote: 'Astro Space Camp by Genex Space was very educative and interactive and the experience was top quality.', name: 'Vandita Vijay Kulkarni', detail: 'Student' },
+    { quote: 'Astro Space Camp was amazing, I was very engaged with the topics and really liked the way the faculty taught us.', name: 'K Abhi Karthikeya', detail: 'Student' },
+    { quote: 'It was very informative and fun. It was a very memorable experience. I enjoyed it a lot.', name: 'Ata Naresh Choudhary', detail: 'Student' },
+    { quote: 'The experience was really amazing, we built many things and experienced it.', name: 'Aditi Bhargav', detail: 'Student' },
+  ] as Array<{ quote: string; name: string; detail: string }>,
 
   site: {
     url: 'https://www.astrospacecamp.com',
     title: 'Astro Space Camp 2027 | Residential Space Exploration Experience for Grades 7–12',
     description:
-      'Join Astro Space Camp 2027 – a residential space exploration experience for Grades 7–12. Build rockets, train like astronauts, hunt meteorites in Bengaluru.',
+      'A 9-day residential space camp for Grades 7–12 in Bengaluru, India’s space-tech hub. Build and launch rockets, a CubeSat and a ground station.',
     ogImage: '/og.jpg',
     locale: 'en_IN',
   },
