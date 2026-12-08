@@ -173,10 +173,10 @@ export const camp = {
     /** Approximate position of HSR Layout Sector 6. The hero sky is computed for this point. */
     latitude: 12.91,
     longitude: 77.64,
+    /** Street-map pin published by Genex Space: https://luma.com/cq4jzs1y */
+    map: { latitude: 12.9167381, longitude: 77.6258725, googlePlaceId: 'ChIJ64QV1zESrjsRWMmCn4JV_ms' },
     /** Where students stay. null shows "To be confirmed" on the batch cards and the venue section. */
     accommodation: null as string | null,
-    /** Pickup and drop arrangements. null shows "To be confirmed". */
-    pickup: null as string | null,
     airport: { name: 'Kempegowda International Airport, Bengaluru', code: 'BLR' },
   },
 
@@ -354,8 +354,8 @@ export const camp = {
     },
     {
       q: 'Where is the camp, and how do we get there?',
-      a: 'The camp is held at Genex Space in HSR Layout, Bengaluru. The nearest airport is Kempegowda International Airport (BLR). Pickup and drop arrangements will be confirmed with the accommodation.',
-      confirmed: false,
+      a: 'The camp is held at Genex Space in HSR Layout, Bengaluru. The nearest airport is Kempegowda International Airport (BLR).',
+      confirmed: true,
     },
     {
       q: 'Are the dates final?',
@@ -478,6 +478,17 @@ export const camp = {
       section: 'crew',
       uploadDate: '2025-11-09',
       duration: 'PT4M3S',
+    },
+    {
+      youtubeId: '35zqg8NEepA',
+      title: 'Some lessons are taught. Others are experienced.',
+      caption: 'A look at nine days of hands-on learning at Astro Space Camp.',
+      by: 'Genex Space',
+      poster: 'video-poster-35zqg8NEepA',
+      aspect: 'vertical',
+      section: 'crew',
+      uploadDate: '2026-12-08',
+      duration: 'PT50S',
     },
     {
       youtubeId: 'lfzzcOfyOrc',

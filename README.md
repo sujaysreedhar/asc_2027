@@ -43,7 +43,7 @@ Open **`src/content/camp.config.ts`**. Every value is commented. Common edits:
 | Early-bird deadline | Per batch: `batches[].earlyBirdUntil` (`'YYYY-MM-DD'`) | After the date, visitors' browsers strike the early-bird price through; rebuild to drop it from the HTML |
 | "Limited seats" badge | `batches[].limitedSeats` | |
 | Schedule link | `batches[].scheduleUrl` | While `null`, the card links to the itinerary on this page. Only link a document anyone can open |
-| Venue, accommodation, pickup | `venue` (`accommodation`, `pickup`: `null` shows "To be confirmed") | Changing `latitude`/`longitude` moves the sky: **re-render posters** (below) |
+| Venue and accommodation | `venue` (`accommodation`: `null` shows "To be confirmed") | Changing `latitude`/`longitude` moves the sky: **re-render posters** (below) |
 | Register link | `links.register` (or per batch: `batches[].registerUrl`) | While `null`, Register opens WhatsApp with a pre-filled message |
 | Pay link | `links.pay` | Adds a "Pay now" button to each batch card |
 | WhatsApp / phone | `contact.whatsapp` (digits only, with 91), `contact.whatsappDisplay`, `contact.phone` (for tap-to-call) | |

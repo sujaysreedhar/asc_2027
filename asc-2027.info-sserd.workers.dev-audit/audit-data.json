@@ -1,0 +1,1511 @@
+{
+  "meta": {
+    "domain": "asc-2027.info-sserd.workers.dev",
+    "url": "https://asc-2027.info-sserd.workers.dev/",
+    "production_domain": "www.astrospacecamp.com",
+    "audit_date": "2026-12-07",
+    "audit_context": "Pre-launch staging of the 2027 site; www.astrospacecamp.com still serves the 2026 site.",
+    "pages_crawled": 2,
+    "html_pages": 2,
+    "sitemap_urls": 2,
+    "data_sources": [
+      "render_page",
+      "sitemap_discovery",
+      "crawl_site",
+      "keyword_discover",
+      "transport_check",
+      "page_checks",
+      "content_quality",
+      "metadata_template",
+      "agentic_check",
+      "Lighthouse 13.5 (lab)",
+      "Playwright (lab)",
+      "Common Crawl web graph",
+      "WebSearch",
+      "repo source (src/content)"
+    ],
+    "unavailable": [
+      "GSC",
+      "GA4",
+      "CrUX",
+      "PageSpeed Insights API",
+      "DataForSEO",
+      "Moz",
+      "Bing Webmaster",
+      "Matomo",
+      "PostHog",
+      "Lighthouse Agentic Browsing (PSI quota)"
+    ]
+  },
+  "summary": {
+    "health_score": 67.9,
+    "business_type": "Education / event: residential space camp at a Bengaluru venue (local + national intent)",
+    "top_findings": [
+      "Brand search and AI assistants show stale 2025/2026 facts from astrospacecamp.pages.dev, the live 2026 www site and old listings; no 2027 fact is indexed anywhere",
+      "Host serves 200 + homepage for every unknown URL (soft 404) and the staging host is indexable",
+      "Registration opens a Zoho form named 'Testing' and 8 of 11 parent FAQ answers (safety, accommodation, ratio, medical, refund) are still 'to be confirmed'"
+    ],
+    "quick_wins": [
+      "Set not_found_handling = 404-page and put Cloudflare Access on workers.dev",
+      "Replace the 'Testing' registration form URL",
+      "Add /photos/* and /brand/* cache rules and security headers to public/_headers",
+      "Shorten the homepage title (89->62) and description (280->~170)",
+      "301 astrospacecamp.pages.dev to www at launch"
+    ]
+  },
+  "categories": [
+    {
+      "name": "Technical SEO",
+      "score": 62,
+      "weight": 22,
+      "what_works": [
+        "Content is static HTML (2,050 words without JS); no rendering gap (is_spa=false)",
+        "TLS 1.3, valid certificate; viewport meta present; 1 H1 per page",
+        "Crawl complete: 2/2 pages, 0 errors; robots.txt and sitemap.xml valid",
+        "Built 404.html carries noindex; canonical/og:url consistently target https://www.astrospacecamp.com/"
+      ],
+      "findings": [
+        {
+          "title": "Soft 404: every unknown path returns 200 with the homepage",
+          "severity": "Critical",
+          "description": "/this-does-not-exist, /404, /llms.txt, /sitemap_index.xml and /.well-known/* all return HTTP 200 with the full homepage HTML on the staging Worker. The repo builds 404.html, but the host serves index.html instead (SPA-style not_found_handling). Shipping this to www.astrospacecamp.com exposes unlimited duplicate homepages.",
+          "recommendation": "Set Workers static assets not_found_handling = \"404-page\" (fixes/07-cloudflare-host-config.md §1) before launch.",
+          "effort": "Low",
+          "surface": "Hosting/DNS",
+          "verify_check": "curl -s -o /dev/null -w '%{http_code}' https://<host>/this-does-not-exist returns 404; /day-camp/ still 200"
+        },
+        {
+          "title": "Staging host is indexable and canonicalises to a page with different content",
+          "severity": "High",
+          "description": "asc-2027.info-sserd.workers.dev has no noindex/X-Robots-Tag and robots.txt allows all. Its canonical points to https://www.astrospacecamp.com/, which still serves the 2026 site (different title, venue and dates), so Google may ignore the canonical and index staging as a duplicate.",
+          "recommendation": "Enable Cloudflare Access on the workers.dev host now; disable workers.dev (workers_dev = false) after launch. Do not add noindex to public/_headers (ships to production).",
+          "effort": "Low",
+          "surface": "Hosting/DNS",
+          "verify_check": "Logged-out request to the workers.dev URL shows the Access login; site:asc-2027.info-sserd.workers.dev returns no results after 2-4 weeks"
+        },
+        {
+          "title": "Legacy astrospacecamp.pages.dev host serves the 2025 site, indexable",
+          "severity": "High",
+          "description": "https://astrospacecamp.pages.dev/ returns 200 with 'AstroSpaceCamp 2025 - Best International Space and STEM summer Camp In India', no canonical, no noindex; /bangalore and /residential rank for brand and Bengaluru queries.",
+          "recommendation": "Account-level Bulk Redirect astrospacecamp.pages.dev -> https://www.astrospacecamp.com/ (301, include subdomains) at launch (fixes/07 §3).",
+          "effort": "Low",
+          "surface": "Hosting/DNS",
+          "verify_check": "curl -sI https://astrospacecamp.pages.dev/bangalore returns 301 to https://www.astrospacecamp.com/"
+        },
+        {
+          "title": "Production sitemap and robots target return 404 / old site until cutover",
+          "severity": "Medium",
+          "description": "robots.txt Sitemap: https://www.astrospacecamp.com/sitemap.xml returns 404 today (old 2026 site). Self-resolves at cutover if the 2027 Worker takes over www.",
+          "recommendation": "At launch confirm /sitemap.xml returns 200 application/xml on www; submit it in Search Console and Bing Webmaster Tools; use fixes/sitemap.xml (no changefreq, real lastmod).",
+          "effort": "Low",
+          "surface": "Hosting/DNS",
+          "verify_check": "curl -sI https://www.astrospacecamp.com/sitemap.xml returns 200 application/xml"
+        },
+        {
+          "title": "Temporary 307 redirects for /day-camp and /index.html",
+          "severity": "Low",
+          "description": "/day-camp -> /day-camp/ and /index.html -> / answer 307 (auto-trailing-slash). Internal links already use /day-camp/, so impact is small.",
+          "recommendation": "Optional public/_redirects with 301 rules (fixes/07 §5); test for loops on staging.",
+          "effort": "Low",
+          "surface": "Hosting/DNS",
+          "verify_check": "curl -sI https://<host>/day-camp shows 301"
+        },
+        {
+          "title": "No security headers on HTML responses",
+          "severity": "Medium",
+          "description": "No HSTS, X-Content-Type-Options, Referrer-Policy, X-Frame-Options/frame-ancestors or Permissions-Policy; public/_headers only has cache rules. http:// on workers.dev does not redirect to https.",
+          "recommendation": "Append the /* block in fixes/06-headers-additions.txt to public/_headers; enable HSTS and Always Use HTTPS on the production zone.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "curl -sI https://<host>/ shows nosniff, Referrer-Policy, X-Frame-Options, Permissions-Policy"
+        }
+      ]
+    },
+    {
+      "name": "Content Quality",
+      "score": 68,
+      "weight": 23,
+      "what_works": [
+        "Clear, specific prose: content_quality.py overall 83, filler 0, AI-pattern 0",
+        "Detailed 9-day programme across aircraft, rockets, satellites and astronomy; ~60 real camp photos with descriptive alt text; 3 films",
+        "Dates, both batch cards, fees (INR 48,000 early bird / 50,000 regular) and the venue address are on the page",
+        "Metadata is hand-written (templated_ratio 0)"
+      ],
+      "findings": [
+        {
+          "title": "Parent-safety answers are 'to be confirmed' on a residential camp for minors",
+          "severity": "High",
+          "description": "8 of 11 FAQ entries in camp.config.ts are confirmed:false: safety/who looks after students, accommodation, student-to-staff ratio, phones, illness/medical, refund and cancellation, packing, getting there. Refund currently says ask on WhatsApp before paying.",
+          "recommendation": "Get organiser sign-off and publish each answer (camp.config.ts faq), then set confirmed:true. Add a short 'Safety and supervision' section near the batch cards.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "All 11 FAQ entries confirmed:true; FAQPage schema emits 11 Questions; no 'to be confirmed' strings on /"
+        },
+        {
+          "title": "Thin /day-camp/ page (101 words, details TBA)",
+          "severity": "High",
+          "description": "/day-camp/ has an H1, one paragraph and a notify CTA; no dates, venue, fee, format or programme.",
+          "recommendation": "Add known facts (Grades 3-6, day format, Bengaluru, what kids will do, waitlist) to 250+ words, or noindex it and remove it from the sitemap until details exist.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Page has 250+ words of specific content, or returns noindex and is absent from sitemap.xml"
+        },
+        {
+          "title": "Thin proof of experience and authority",
+          "severity": "High",
+          "description": "testimonials is an empty array; no named camp director, instructors or speakers; contact.email is null. 'ISRO educational content partner' (Genex Space) and 'ISRO Space Tutor' (SSERD) appear without evidence; 'India's longest-running' is in the meta description but the config only supports 'since 2017, 11th year'; '2,000+ students' has no source.",
+          "recommendation": "Add 3-5 attributed testimonials from past campers/parents, a team section with names and roles, a contact email, and links to evidence for the ISRO roles; drop or substantiate 'longest-running'.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Homepage shows named team members, attributed quotes and an email; each ISRO claim links to a source"
+        },
+        {
+          "title": "Registration link opens a Zoho form named 'Testing'",
+          "severity": "High",
+          "description": "links.register (camp.config.ts:379) and every Offer url point to forms.zohopublic.in/.../form/Testing/... . Parents see 'Testing' in the URL and it may be a test form.",
+          "recommendation": "Replace with the production registration form URL and test a submission end to end.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Register button URL no longer contains /form/Testing/; a test submission reaches the team inbox"
+        },
+        {
+          "title": "Fees published while the config says to keep them null until sign-off",
+          "severity": "Info",
+          "description": "camp.config.ts:138-146 sets 48000/50000 for both tracks; the comment at :44 says keep both amounts null until organisers sign off. Live page and Offer schema publish them.",
+          "recommendation": "Confirm the amounts are final; if not, set them to null (the site then shows the pending message and publishes no price).",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Organisers confirm the figures in writing"
+        }
+      ]
+    },
+    {
+      "name": "On-Page SEO",
+      "score": 66,
+      "weight": 20,
+      "what_works": [
+        "One H1 per page; 9 H2 sections on the homepage; logical section order",
+        "Canonical, og:* and twitter:card present on both pages; og:image 1200x630 with alt",
+        "Internal links use the final /day-camp/ form; no broken internal links",
+        "'Bengaluru' appears in the title, description, H2s, batch cards and FAQ"
+      ],
+      "findings": [
+        {
+          "title": "Homepage title (89 chars) and meta description (280 chars) truncate in results",
+          "severity": "Medium",
+          "description": "Title 'Astro Space Camp 2027: rockets, satellites, aircraft & astronomy | Grades 7-12, Bengaluru' (89); description 280 chars and reused for og:description. Day-camp title 70 chars.",
+          "recommendation": "Use the rows in fixes/04-titles-and-descriptions.csv (homepage 62/~170 chars; day camp 46/~160).",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "View source shows the new title <= 65 chars and description <= 160-175 chars"
+        },
+        {
+          "title": "H1 has no topic, place or audience words",
+          "severity": "Medium",
+          "description": "H1 is 'This is the sky your child will see on night one.' Brand, 'space camp', 'Bengaluru' and 'Grades 7-12' appear only in the eyebrow and chips.",
+          "recommendation": "Keep the emotive line but add a visually small keyword line inside the H1 or directly above it, e.g. 'Astro Space Camp 2027, a residential space camp in Bengaluru for Grades 7-12' (camp.config.ts hero copy).",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "H1 text contains 'space camp' and 'Bengaluru'"
+        },
+        {
+          "title": "No 'Bangalore' spelling anywhere",
+          "severity": "Low",
+          "description": "Many parents search 'space camp Bangalore'; the site only uses 'Bengaluru'.",
+          "recommendation": "Add natural mentions such as 'Bengaluru (Bangalore)' in the venue copy and the 'Where is the camp' FAQ.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Page text contains 'Bangalore' at least once in visible copy"
+        }
+      ]
+    },
+    {
+      "name": "Schema / Structured Data",
+      "score": 68,
+      "weight": 10,
+      "what_works": [
+        "One valid @graph: 2 Organization, 2 Event, FAQPage, 3 VideoObject; all @id references resolve",
+        "Events have startDate/endDate with +05:30, eventStatus, eventAttendanceMode, Place + PostalAddress, image and organizer",
+        "FAQPage only emits the 3 confirmed answers, matching visible content"
+      ],
+      "findings": [
+        {
+          "title": "Offers point to the 'Testing' Zoho form and publish unconfirmed fees",
+          "severity": "High",
+          "description": "Every Offer url is the Zoho /form/Testing/ link; Offer prices 48000/50000 are emitted although the config comment says keep them null until sign-off.",
+          "recommendation": "Fix links.register; keep emitting Offers only when amounts are confirmed (render.ts already skips null amounts); add validFrom when registration opens.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Rich Results Test shows Event with Offer url = production form and correct price"
+        },
+        {
+          "title": "Hard-coded times and age range not backed by config",
+          "severity": "Medium",
+          "description": "render.ts:697-698 adds T09:00/T17:00 to every Event; render.ts:717 sets typicalAgeRange '12-18'. Neither value exists in camp.config.ts.",
+          "recommendation": "Use date-only startDate/endDate (fixes/02-event-schema.jsonld) or add real times and age range to the config.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Event JSON-LD dates match config, no unsourced fields"
+        },
+        {
+          "title": "/day-camp/ has no structured data; no WebSite/WebPage/BreadcrumbList anywhere",
+          "severity": "Medium",
+          "description": "Only the homepage has JSON-LD.",
+          "recommendation": "Add fixes/01 WebSite node to the homepage graph and fixes/03-daycamp-schema.jsonld (WebPage + BreadcrumbList) to renderDayCampHead.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "validator.schema.org parses both pages without errors"
+        },
+        {
+          "title": "Organizations lack sameAs, contactPoint and precise geo",
+          "severity": "Low",
+          "description": "No sameAs, telephone or contactPoint on Genex Space / SSERD; Event geo is 12.91, 77.64 (about 1 km precision); Events have no @id/url.",
+          "recommendation": "Add sameAs (Facebook in config + confirmed profiles), contactPoint with +91 9187099707, 5-decimal venue coordinates, and Event @id/url (fixes/02).",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Organization nodes show sameAs and contactPoint"
+        },
+        {
+          "title": "FAQPage rich results retired by Google (2026-05-07)",
+          "severity": "Info",
+          "description": "FAQPage no longer produces a Google SERP feature for any site. Keep it; no removal needed.",
+          "recommendation": "No action.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "n/a"
+        }
+      ]
+    },
+    {
+      "name": "Performance (CWV)",
+      "score": 72,
+      "weight": 10,
+      "what_works": [
+        "Lab CLS 0.006 mobile / 0.0004 desktop; images carry width/height",
+        "Only render-blocking resource is 11.7 KB CSS; JS deferred; fonts preloaded and immutable-cached",
+        "~330 KB before the 3D scene; the 233 KB (gzip) Three.js chunk, star data and Milky Way load after first paint",
+        "Lighthouse 13.5 mobile (lab): / 69, /day-camp/ 96"
+      ],
+      "findings": [
+        {
+          "title": "Gallery photos, brand images and OG image are not cached",
+          "severity": "High",
+          "description": "/photos/*, /brand/*, /favicon.svg and /og.jpg return max-age=0, must-revalidate, so ~40 photos (75-170 KB each) revalidate every visit.",
+          "recommendation": "Append the cache rules in fixes/06-headers-additions.txt to public/_headers (7-day cache; file names are not hashed).",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "curl -sI .../photos/rocket-launch-1600.webp shows max-age=604800"
+        },
+        {
+          "title": "INP risk from scroll animations and 3D scene (lab, unmeasured field)",
+          "severity": "Medium",
+          "description": "Throttled mobile lab run: ~65 long tasks of 50-120 ms during scroll plus a 2.2 s task at scene init (inflated by software GL). No field INP (no CrUX key).",
+          "recommendation": "Pause the sky render loop when the hero is off-screen (src/sky/scene.ts), yield during init (src/sky/boot.ts), and check ScrollTrigger/Lenis work in src/motion/sections.ts; cap DPR/star count on mobile.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Real-device Chrome DevTools Performance shows no task > 200 ms during scroll; CrUX INP < 200 ms after launch"
+        },
+        {
+          "title": "First-visit preloader holds users 3-6 s",
+          "severity": "Medium",
+          "description": "src/motion/preloader.ts runs min 1.2 s / max 4 s plus a ~2 s outro. LCP element (H1) is in the DOM, so crawlers are unaffected, but real users wait.",
+          "recommendation": "Shorten MIN_MS and the outro, or allow tap-to-skip.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "First-visit screenshot at 1.5 s shows the H1 and Register button"
+        },
+        {
+          "title": "Hidden batch-2 poster fetched eagerly; phones get 1600w gallery images",
+          "severity": "Low",
+          "description": "~37 KB poster for the non-selected batch loads at start (render.ts ~L192); gallery srcset has no tier below 800w and sizes favour 1600w on phones.",
+          "recommendation": "loading=lazy on the hidden poster; add a 480w/640w srcset tier or tighter sizes.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Mobile network panel shows no batch-2 poster until switched; gallery images <= 800w on a 390 px phone"
+        }
+      ]
+    },
+    {
+      "name": "AI Search Readiness",
+      "score": 72,
+      "weight": 10,
+      "what_works": [
+        "robots.txt allows all crawlers; spoofed OAI-SearchBot/ClaudeBot/PerplexityBot requests return 200",
+        "Static HTML, 11-question FAQ, Event/Offer/Place/VideoObject JSON-LD; agent-UX heuristic 100/100 (0 unnamed interactive elements)",
+        "Dates, fees, eligibility and the Register/WhatsApp actions are reachable as named links"
+      ],
+      "findings": [
+        {
+          "title": "Assistants and search cite stale hosts with contradictory facts",
+          "severity": "High",
+          "description": "In 5 WebSearch-proxy queries the brand domain was never cited; sources were astrospacecamp.pages.dev, scholasticworld.blogspot.com, school.noticebard.com, slideshare.net, sserd.org, yourstory.com, all with 2025/2026 dates and the Agastya/Kuppam venue.",
+          "recommendation": "Cut over www, 301 pages.dev, and update the off-site listings with the text in fixes/05-copy-and-offsite.md.",
+          "effort": "Medium",
+          "surface": "Off-Site Accounts",
+          "verify_check": "Re-run the 5 queries on 2027-01-06: www.astrospacecamp.com cited and 2027 dates shown"
+        },
+        {
+          "title": "No sameAs links tying the brand to its profiles",
+          "severity": "High",
+          "description": "Organization JSON-LD has no sameAs; only a Facebook URL is configured.",
+          "recommendation": "Add sameAs for confirmed profiles (Facebook, YouTube, sserd.org, genex.space, GBP if any) in render.ts.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Organization nodes list sameAs URLs that resolve"
+        },
+        {
+          "title": "Key facts are not stated in one quotable sentence",
+          "severity": "Medium",
+          "description": "Dates and venue are spread across batch cards; the Dates FAQ says 'see the batch cards'.",
+          "recommendation": "Use the Dates/Where FAQ answers in fixes/05-copy-and-offsite.md (one sentence each with dates, venue, grades).",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "FAQ answer text contains both batch date ranges and 'HSR Layout, Bengaluru'"
+        },
+        {
+          "title": "llms.txt and discovery paths soft-404",
+          "severity": "Low",
+          "description": "/llms.txt and /.well-known/* return the homepage with 200 (same root cause as the soft 404). llms.txt is optional.",
+          "recommendation": "Fix 404 handling; optionally add fixes/03-llms.txt after launch.",
+          "effort": "Low",
+          "surface": "Hosting/DNS",
+          "verify_check": "/llms.txt returns 404 or the real file"
+        }
+      ]
+    },
+    {
+      "name": "Images",
+      "score": 85,
+      "weight": 5,
+      "what_works": [
+        "76 <img> tags: all have an alt attribute (6 intentionally empty for decorative/preloader/poster images), width and height",
+        "71 use srcset; 72 load lazily; 70 WebP + AVIF hero poster with portrait variant"
+      ],
+      "findings": [
+        {
+          "title": "Image caching and mobile sizing",
+          "severity": "Low",
+          "description": "Photos are not cached (see Performance) and phones receive 1600w gallery images.",
+          "recommendation": "Apply fixes/06 cache rules; add a smaller srcset tier.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Cache-Control on /photos/* is max-age=604800"
+        }
+      ]
+    }
+  ],
+  "keyword_opportunities": {
+    "data_source": "WebSearch (zero-paid-tool fallback)",
+    "note": "Monthly search volume, difficulty and positions are unmeasured (no GSC or paid keyword tool); autocomplete not used (no consent).",
+    "items": [
+      {
+        "keyword": "astro space camp",
+        "cluster": "brand",
+        "intent": "navigational/brand",
+        "est_difficulty": "low",
+        "opportunity": "high",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not observed (WebSearch, snippet-level)",
+        "serp_features": null,
+        "recommended_action": "Launch on www.astrospacecamp.com and 301 or canonicalise legacy hosts/listings",
+        "target_url": "/",
+        "evidence": "Name n-gram on site (freq 4); old astrospacecamp.pages.dev and 2022-2025 third-party listings (SlideShare, School NoticeBard, Scholastic World) rank for the brand",
+        "data_source": "WebSearch (zero-paid-tool fallback)"
+      },
+      {
+        "keyword": "astro space camp 2027",
+        "cluster": "brand",
+        "intent": "navigational",
+        "est_difficulty": "low",
+        "opportunity": "high",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not observed (WebSearch, snippet-level)",
+        "serp_features": null,
+        "recommended_action": "Keep '2027' in title/H1; update listings",
+        "target_url": "/",
+        "evidence": "On-site n-gram 'space camp 2027'; no 2027 results seen, 2026 and older only",
+        "data_source": "WebSearch (zero-paid-tool fallback)"
+      },
+      {
+        "keyword": "astro space camp bangalore",
+        "cluster": "brand+local",
+        "intent": "navigational/local",
+        "est_difficulty": "low",
+        "opportunity": "high",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not observed (WebSearch, snippet-level)",
+        "serp_features": null,
+        "recommended_action": "Own this query: venue/HSR Layout copy, Event+Place schema",
+        "target_url": "/",
+        "evidence": "astrospacecamp.pages.dev/bangalore and Scholastic World list the 2026 Bengaluru edition",
+        "data_source": "WebSearch (zero-paid-tool fallback)"
+      },
+      {
+        "keyword": "space camp for kids in bengaluru",
+        "cluster": "local",
+        "intent": "commercial",
+        "est_difficulty": "medium",
+        "opportunity": "high",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not observed (WebSearch, snippet-level)",
+        "serp_features": null,
+        "recommended_action": "Add 'Bengaluru' to H1/lead, venue section",
+        "target_url": "/",
+        "evidence": "SERP mixed: SPACE India, planetarium workshops, Astro Space Camp, Mera Events; mostly dated listings",
+        "data_source": "WebSearch (zero-paid-tool fallback)"
+      },
+      {
+        "keyword": "space camp in india for school students",
+        "cluster": "national",
+        "intent": "commercial",
+        "est_difficulty": "medium",
+        "opportunity": "high",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not observed (WebSearch, snippet-level)",
+        "serp_features": null,
+        "recommended_action": "Lead with verified facts ('residential space camp for Grades 7-12, since 2017, 11th year'); add a short comparison block. Do not use 'longest-running' unless substantiated",
+        "target_url": "/",
+        "evidence": "SERP: Astro Space Camp, Kalpana Chawla Space Academy, IIST@Schools, ISRO YUVIKA, SPACE India",
+        "data_source": "WebSearch (zero-paid-tool fallback)"
+      },
+      {
+        "keyword": "residential space camp india grades 7-12",
+        "cluster": "national",
+        "intent": "commercial",
+        "est_difficulty": "low",
+        "opportunity": "high",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not observed (WebSearch, snippet-level)",
+        "serp_features": null,
+        "recommended_action": "Keep grades 7-12 in H1, meta, FAQ",
+        "target_url": "/",
+        "evidence": "Exact-audience match to site; SERP has Astro Space Camp (old host), YUVIKA (class 9 only)",
+        "data_source": "WebSearch (zero-paid-tool fallback)"
+      },
+      {
+        "keyword": "summer space camp bangalore 2027",
+        "cluster": "local+seasonal",
+        "intent": "commercial",
+        "est_difficulty": "medium",
+        "opportunity": "high",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not observed (WebSearch, snippet-level)",
+        "serp_features": null,
+        "recommended_action": "Dates are confirmed (23 Apr-1 May, 25 Jun-3 Jul 2027): state both in one FAQ sentence and the meta description",
+        "target_url": "/",
+        "evidence": "Bengaluru astronomy camp results are 2024-2026; no 2027 content yet",
+        "data_source": "WebSearch (zero-paid-tool fallback)"
+      },
+      {
+        "keyword": "astronomy camp for school students bangalore",
+        "cluster": "local",
+        "intent": "commercial",
+        "est_difficulty": "medium",
+        "opportunity": "medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not observed (WebSearch, snippet-level)",
+        "serp_features": null,
+        "recommended_action": "Add astronomy/night-sky section (exists as H2 topic)",
+        "target_url": "/",
+        "evidence": "IIA RESS (classes 10-11), Jawaharlal Nehru Planetarium, Agastya Astro Space Camp",
+        "data_source": "WebSearch (zero-paid-tool fallback)"
+      },
+      {
+        "keyword": "rocket workshop for students bangalore",
+        "cluster": "local",
+        "intent": "commercial",
+        "est_difficulty": "medium",
+        "opportunity": "medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not observed (WebSearch, snippet-level)",
+        "serp_features": null,
+        "recommended_action": "Expand Rockets section with hands-on specifics",
+        "target_url": "/",
+        "evidence": "Planetarium water-rocket workshop; site has Rockets section",
+        "data_source": "WebSearch (zero-paid-tool fallback)"
+      },
+      {
+        "keyword": "aeromodelling aircraft camp for students india",
+        "cluster": "topical",
+        "intent": "commercial",
+        "est_difficulty": "medium",
+        "opportunity": "medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not observed (WebSearch, snippet-level)",
+        "serp_features": null,
+        "recommended_action": "Surface aircraft activities in a section",
+        "target_url": "/",
+        "evidence": "Vaayusastra and young-aeronauts camps rank; site has Aircraft section",
+        "data_source": "WebSearch (zero-paid-tool fallback)"
+      },
+      {
+        "keyword": "satellite building workshop for school students india",
+        "cluster": "topical",
+        "intent": "commercial",
+        "est_difficulty": "medium",
+        "opportunity": "medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not observed (WebSearch, snippet-level)",
+        "serp_features": null,
+        "recommended_action": "Expand Satellites section; add outcomes",
+        "target_url": "/",
+        "evidence": "SPACE India, Space X Camp, Spacenaut listings",
+        "data_source": "WebSearch (zero-paid-tool fallback)"
+      },
+      {
+        "keyword": "space camp for kids grades 3-6 bangalore",
+        "cluster": "local",
+        "intent": "commercial",
+        "est_difficulty": "medium",
+        "opportunity": "high",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not observed (WebSearch, snippet-level)",
+        "serp_features": null,
+        "recommended_action": "Fill /day-camp/ (dates, fee, schedule, FAQ) before indexing",
+        "target_url": "/day-camp/",
+        "evidence": "Closest rivals: SPACE India (5-14 yrs), Vaayusastra, Fun in Science; /day-camp/ is 101 words, 'to be announced soon'",
+        "data_source": "WebSearch (zero-paid-tool fallback)"
+      },
+      {
+        "keyword": "day camp space science bangalore",
+        "cluster": "local",
+        "intent": "commercial",
+        "est_difficulty": "medium",
+        "opportunity": "high",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not observed (WebSearch, snippet-level)",
+        "serp_features": null,
+        "recommended_action": "Add real details; link from home",
+        "target_url": "/day-camp/",
+        "evidence": "On-site 'day camp' n-gram (freq 4); generic STEM day camps dominate",
+        "data_source": "WebSearch (zero-paid-tool fallback)"
+      },
+      {
+        "keyword": "space camp for 9 to 12 year olds india",
+        "cluster": "national",
+        "intent": "commercial",
+        "est_difficulty": "medium",
+        "opportunity": "medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not observed (WebSearch, snippet-level)",
+        "serp_features": null,
+        "recommended_action": "Mention age/grade mapping on /day-camp/",
+        "target_url": "/day-camp/",
+        "evidence": "SPACE India age-band camps",
+        "data_source": "WebSearch (zero-paid-tool fallback)"
+      },
+      {
+        "keyword": "space camp fees india",
+        "cluster": "cost",
+        "intent": "commercial/transactional",
+        "est_difficulty": "low",
+        "opportunity": "high",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not observed (WebSearch, snippet-level)",
+        "serp_features": null,
+        "recommended_action": "Fees are already published (INR 48,000 early bird / 50,000 regular): add what the fee includes, payment steps and the refund policy; keep Offer schema",
+        "target_url": "/",
+        "evidence": "No verified fee on any Indian camp SERP; site fees are null in config",
+        "data_source": "WebSearch (zero-paid-tool fallback)"
+      },
+      {
+        "keyword": "astro space camp registration",
+        "cluster": "brand",
+        "intent": "transactional",
+        "est_difficulty": "low",
+        "opportunity": "high",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not observed (WebSearch, snippet-level)",
+        "serp_features": null,
+        "recommended_action": "Clear registration CTA/steps",
+        "target_url": "/",
+        "evidence": "Third-party listings point to old registration; site has WhatsApp +91 9187099707",
+        "data_source": "WebSearch (zero-paid-tool fallback)"
+      },
+      {
+        "keyword": "is residential space camp safe for kids",
+        "cluster": "trust",
+        "intent": "informational",
+        "est_difficulty": "low",
+        "opportunity": "high",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not observed (WebSearch, snippet-level)",
+        "serp_features": null,
+        "recommended_action": "Add safety/supervision/medical/parent-contact FAQ (TO CONFIRM facts)",
+        "target_url": "/",
+        "evidence": "No independent safety content in SERPs; only organiser claims",
+        "data_source": "WebSearch (zero-paid-tool fallback)"
+      },
+      {
+        "keyword": "space camp vs nasa space camp india",
+        "cluster": "comparison",
+        "intent": "informational/commercial",
+        "est_difficulty": "low",
+        "opportunity": "medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not observed (WebSearch, snippet-level)",
+        "serp_features": null,
+        "recommended_action": "FAQ answer: why an India-based camp; no spoke page needed",
+        "target_url": "/",
+        "evidence": "No direct comparison pages found; NASA Space Camp results dominate",
+        "data_source": "WebSearch (zero-paid-tool fallback)"
+      },
+      {
+        "keyword": "isro yuvika alternative",
+        "cluster": "comparison",
+        "intent": "informational",
+        "est_difficulty": "low",
+        "opportunity": "low",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not observed (WebSearch, snippet-level)",
+        "serp_features": null,
+        "recommended_action": "FAQ/comparison row; link to official YUVIKA only if desired",
+        "target_url": "/",
+        "evidence": "YUVIKA is class 9, 2 weeks, ISRO centres; ranks for 'residential space programme India'",
+        "data_source": "WebSearch (zero-paid-tool fallback)"
+      },
+      {
+        "keyword": "space camp bengaluru hsr layout",
+        "cluster": "local",
+        "intent": "navigational/local",
+        "est_difficulty": "low",
+        "opportunity": "medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not observed (WebSearch, snippet-level)",
+        "serp_features": null,
+        "recommended_action": "Add address, map, nearby transport; Google Business Profile (TO CONFIRM)",
+        "target_url": "/",
+        "evidence": "Genex Space venue in HSR Layout; no SERP evidence either way",
+        "data_source": "WebSearch (zero-paid-tool fallback)"
+      },
+      {
+        "keyword": "space camp certificate and what students learn",
+        "cluster": "outcomes",
+        "intent": "informational",
+        "est_difficulty": "low",
+        "opportunity": "medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not observed (WebSearch, snippet-level)",
+        "serp_features": null,
+        "recommended_action": "Add outcomes/what's included section",
+        "target_url": "/",
+        "evidence": "Old site claims certificate; fees include materials",
+        "data_source": "WebSearch (zero-paid-tool fallback)"
+      },
+      {
+        "keyword": "space camp for grades 7-12 age eligibility",
+        "cluster": "eligibility",
+        "intent": "informational",
+        "est_difficulty": "low",
+        "opportunity": "medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not observed (WebSearch, snippet-level)",
+        "serp_features": null,
+        "recommended_action": "Eligibility FAQ; clarify Grades 7-12 vs 3-6 split",
+        "target_url": "/",
+        "evidence": "On-site n-gram 'grades 12' on both pages",
+        "data_source": "WebSearch (zero-paid-tool fallback)"
+      }
+    ]
+  },
+  "paa_and_questions": {
+    "data_source": "Question-mining fallback (live Google PAA box hidden in WebSearch)",
+    "items": [
+      {
+        "question": "How much does a space camp in India cost?",
+        "source_type": "inferred_question",
+        "data_source": "question-mining fallback (WebSearch SERPs hide live PAA boxes; questions inferred from SERP themes, not observed PAA)",
+        "intent": "transactional",
+        "funnel_stage": "decision",
+        "cluster": "cost",
+        "answered_on_site": true,
+        "target_url": "FAQ on /",
+        "serp_format": "short FAQ answer"
+      },
+      {
+        "question": "Which is the best space camp in India for school students?",
+        "source_type": "inferred_question",
+        "data_source": "question-mining fallback (WebSearch SERPs hide live PAA boxes; questions inferred from SERP themes, not observed PAA)",
+        "intent": "commercial",
+        "funnel_stage": "consideration",
+        "cluster": "comparison",
+        "answered_on_site": false,
+        "target_url": "FAQ on /",
+        "serp_format": "short FAQ answer"
+      },
+      {
+        "question": "Is a residential space camp safe for my child?",
+        "source_type": "inferred_question",
+        "data_source": "question-mining fallback (WebSearch SERPs hide live PAA boxes; questions inferred from SERP themes, not observed PAA)",
+        "intent": "commercial",
+        "funnel_stage": "consideration",
+        "cluster": "trust",
+        "answered_on_site": false,
+        "target_url": "FAQ on /",
+        "serp_format": "short FAQ answer"
+      },
+      {
+        "question": "What is the age or grade eligibility for Astro Space Camp?",
+        "source_type": "inferred_question",
+        "data_source": "question-mining fallback (WebSearch SERPs hide live PAA boxes; questions inferred from SERP themes, not observed PAA)",
+        "intent": "informational",
+        "funnel_stage": "awareness",
+        "cluster": "eligibility",
+        "answered_on_site": true,
+        "target_url": "FAQ on /",
+        "serp_format": "short FAQ answer"
+      },
+      {
+        "question": "What will my child learn at a space camp?",
+        "source_type": "inferred_question",
+        "data_source": "question-mining fallback (WebSearch SERPs hide live PAA boxes; questions inferred from SERP themes, not observed PAA)",
+        "intent": "informational",
+        "funnel_stage": "awareness",
+        "cluster": "outcomes",
+        "answered_on_site": true,
+        "target_url": "FAQ on /",
+        "serp_format": "short FAQ answer"
+      },
+      {
+        "question": "Where is Astro Space Camp 2027 held and how do I reach it?",
+        "source_type": "inferred_question",
+        "data_source": "question-mining fallback (WebSearch SERPs hide live PAA boxes; questions inferred from SERP themes, not observed PAA)",
+        "intent": "informational",
+        "funnel_stage": "awareness",
+        "cluster": "logistics",
+        "answered_on_site": true,
+        "target_url": "FAQ on /",
+        "serp_format": "short FAQ answer"
+      },
+      {
+        "question": "What are the 2027 dates and how do I register?",
+        "source_type": "inferred_question",
+        "data_source": "question-mining fallback (WebSearch SERPs hide live PAA boxes; questions inferred from SERP themes, not observed PAA)",
+        "intent": "transactional",
+        "funnel_stage": "decision",
+        "cluster": "registration",
+        "answered_on_site": true,
+        "target_url": "FAQ on /",
+        "serp_format": "short FAQ answer"
+      },
+      {
+        "question": "Is there a space camp for younger kids (grades 3-6)?",
+        "source_type": "inferred_question",
+        "data_source": "question-mining fallback (WebSearch SERPs hide live PAA boxes; questions inferred from SERP themes, not observed PAA)",
+        "intent": "commercial",
+        "funnel_stage": "consideration",
+        "cluster": "age",
+        "answered_on_site": true,
+        "target_url": "FAQ on /day-camp/",
+        "serp_format": "short FAQ answer"
+      },
+      {
+        "question": "What should my child pack, and what are the food and accommodation arrangements?",
+        "source_type": "inferred_question",
+        "data_source": "question-mining fallback (WebSearch SERPs hide live PAA boxes; questions inferred from SERP themes, not observed PAA)",
+        "intent": "informational",
+        "funnel_stage": "awareness",
+        "cluster": "logistics",
+        "answered_on_site": false,
+        "target_url": "FAQ on /",
+        "serp_format": "short FAQ answer"
+      },
+      {
+        "question": "Do parents get to talk to or visit their child during the camp?",
+        "source_type": "inferred_question",
+        "data_source": "question-mining fallback (WebSearch SERPs hide live PAA boxes; questions inferred from SERP themes, not observed PAA)",
+        "intent": "informational",
+        "funnel_stage": "awareness",
+        "cluster": "trust",
+        "answered_on_site": false,
+        "target_url": "FAQ on /",
+        "serp_format": "short FAQ answer"
+      },
+      {
+        "question": "Is the camp certificate recognised / do students get a certificate?",
+        "source_type": "inferred_question",
+        "data_source": "question-mining fallback (WebSearch SERPs hide live PAA boxes; questions inferred from SERP themes, not observed PAA)",
+        "intent": "informational",
+        "funnel_stage": "awareness",
+        "cluster": "outcomes",
+        "answered_on_site": false,
+        "target_url": "FAQ on /",
+        "serp_format": "short FAQ answer"
+      },
+      {
+        "question": "Is there a day-camp option so my child does not stay overnight?",
+        "source_type": "inferred_question",
+        "data_source": "question-mining fallback (WebSearch SERPs hide live PAA boxes; questions inferred from SERP themes, not observed PAA)",
+        "intent": "commercial",
+        "funnel_stage": "consideration",
+        "cluster": "format",
+        "answered_on_site": true,
+        "target_url": "FAQ on /day-camp/",
+        "serp_format": "short FAQ answer"
+      }
+    ]
+  },
+  "competitor_comparison": {
+    "selection_method": "Organic results seen across 6 WebSearch queries (Bengaluru, India-wide, day-camp, cost, comparison); chosen for repeating across queries",
+    "competitors": [
+      {
+        "name": "SPACE India (space-india.com)",
+        "url": "https://space-india.com/services/rwa/space-camp/",
+        "seen_for": [
+          "space camp for kids bengaluru",
+          "best space camps india",
+          "grades 3-6"
+        ],
+        "notes": "5-day astronomy camp ages 5-14 in 3 age bands; ISRO-registered claim (unverified); also runs school/RWA formats; multiple landing pages by programme"
+      },
+      {
+        "name": "Agastya International Foundation Astro Space Camp (older edition, hosted on astrospacecamp.pages.dev and third-party listings)",
+        "url": "https://astrospacecamp.pages.dev/bangalore",
+        "seen_for": [
+          "residential space camp india",
+          "astronomy camp bengaluru"
+        ],
+        "notes": "Same brand lineage as this site (2017+ SSERD). Old host and 2022-2025 listings still rank: duplicate-brand risk; separate /bangalore and /residential pages"
+      },
+      {
+        "name": "Jawaharlal Nehru Planetarium (BASE) and IIA RESS",
+        "url": "https://www.deccanherald.com/india/karnataka/bengaluru/planetarium-announces-summer-science-workshops-extra-shows-for-children-3954521",
+        "seen_for": [
+          "astronomy summer camp bengaluru"
+        ],
+        "notes": "Local, low-cost, short non-residential workshops for grades 3-11; strong news coverage; not a 9-day residential offer"
+      }
+    ],
+    "dimensions": [
+      {
+        "dimension": "landing pages",
+        "your_site": "rivals have programme/age-specific pages; target has 2",
+        "competitors": "",
+        "winner": ""
+      },
+      {
+        "dimension": "depth",
+        "your_site": "target home ~2,050 words, day-camp 101 words",
+        "competitors": "",
+        "winner": ""
+      },
+      {
+        "dimension": "proof",
+        "your_site": "rivals cite ISRO registration/ press; target has videos and 2017+ history (verify)",
+        "competitors": "",
+        "winner": ""
+      },
+      {
+        "dimension": "pricing clarity",
+        "your_site": "Fees shown (INR 48,000 early bird / 50,000 regular); inclusions and refund not stated",
+        "competitors": "No rival seen with verified fees",
+        "winner": "Your site"
+      },
+      {
+        "dimension": "schema",
+        "your_site": "target has Event/Offer/FAQPage/VideoObject JSON-LD (per context); rivals unknown/unmeasured",
+        "competitors": "",
+        "winner": ""
+      },
+      {
+        "dimension": "tools/assets",
+        "your_site": "target has video; none observed with parent guide",
+        "competitors": "",
+        "winner": ""
+      }
+    ]
+  },
+  "content_gaps": [
+    {
+      "topic": "What the fee includes, payment steps and refund policy",
+      "gap_type": "commercial",
+      "funnel_stage": "decision",
+      "why_it_matters": "Fees (INR 48,000 / 50,000) are on the page, but what they include, how to pay and the refund policy are not; refund is 'ask on WhatsApp'. No ranking rival shows verified fees, so a clear fee block is a differentiator.",
+      "recommended_format": "section + Offer schema on /",
+      "priority": "High",
+      "effort": "Low"
+    },
+    {
+      "topic": "Parent safety, supervision, medical and communication policy",
+      "gap_type": "trust/informational",
+      "funnel_stage": "consideration",
+      "why_it_matters": "Only organiser claims in SERPs; parents of grades 7-12 residential campers need reassurance",
+      "recommended_format": "FAQ block + section on /",
+      "priority": "High",
+      "effort": "Low"
+    },
+    {
+      "topic": "/day-camp/ real content (dates, fee, schedule, age, FAQ)",
+      "gap_type": "commercial",
+      "funnel_stage": "consideration",
+      "why_it_matters": "101 words, TBA placeholder; thin page risks being soft/low value",
+      "recommended_format": "expand page or noindex until ready",
+      "priority": "High",
+      "effort": "Medium"
+    },
+    {
+      "topic": "2027 dates, timing and Bengaluru location (HSR Layout) near-term answer",
+      "gap_type": "local",
+      "funnel_stage": "decision",
+      "why_it_matters": "All Bengaluru results are 2024-2026",
+      "recommended_format": "hero/summary block + Event schema",
+      "priority": "High",
+      "effort": "Low"
+    },
+    {
+      "topic": "Why this camp vs NASA Space Camp, ISRO YUVIKA, planetarium workshops",
+      "gap_type": "comparison",
+      "funnel_stage": "consideration",
+      "why_it_matters": "No comparison content in SERPs; owns the evaluation moment",
+      "recommended_format": "comparison table in FAQ",
+      "priority": "Medium",
+      "effort": "Low"
+    },
+    {
+      "topic": "Daily schedule / sample day and learning outcomes (aircraft, rockets, satellites, astronomy)",
+      "gap_type": "informational",
+      "funnel_stage": "consideration",
+      "why_it_matters": "Topical matches for rocket, satellite, aeromodelling workshop queries",
+      "recommended_format": "schedule section on /",
+      "priority": "Medium",
+      "effort": "Medium"
+    },
+    {
+      "topic": "Alumni/2026 photo gallery and testimonials",
+      "gap_type": "proof",
+      "funnel_stage": "consideration",
+      "why_it_matters": "Repo has 2026 gallery; trust signal over thin rivals",
+      "recommended_format": "section (verify consent)",
+      "priority": "Medium",
+      "effort": "Low"
+    },
+    {
+      "topic": "Legacy hosts (pages.dev, old 2026 www site) duplicate brand",
+      "gap_type": "technical/brand",
+      "funnel_stage": "awareness",
+      "why_it_matters": "Old edition outranks for brand until cutover",
+      "recommended_format": "301/canonical at launch",
+      "priority": "High",
+      "effort": "Low"
+    }
+  ],
+  "ai_readiness": {
+    "summary": "Crawlable static HTML with rich JSON-LD, but off-site entity facts are stale and contradictory and no sameAs ties the brand together.",
+    "score": 72,
+    "citability_score": 78,
+    "agentic_fraction": "Unavailable (PSI quota 429); agent-UX heuristic 100/100",
+    "llms_txt": "Missing (path soft-404s to homepage)",
+    "crawlers": {
+      "robots": "User-agent * Allow /",
+      "search_bots_allowed": [
+        "OAI-SearchBot",
+        "Claude-SearchBot",
+        "PerplexityBot",
+        "Googlebot",
+        "Applebot"
+      ],
+      "training_bots_allowed_by_default": [
+        "GPTBot",
+        "ClaudeBot",
+        "CCBot",
+        "Google-Extended",
+        "Applebot-Extended",
+        "cohere-ai"
+      ],
+      "ua_spoof_http": {
+        "OAI-SearchBot": 200,
+        "ClaudeBot": 200,
+        "PerplexityBot": 200
+      }
+    }
+  },
+  "assistant_visibility": {
+    "tested_date": "2026-12-07",
+    "recheck_date": "2027-01-06",
+    "method": "Search & Entity Grounding Check (WebSearch Proxy)",
+    "disclaimer": "Point-in-time directional snapshot via WebSearch; not a live assistant scrape. LLM answers vary by model, session and location.",
+    "queries": [
+      {
+        "query": "space camp in Bangalore for students",
+        "query_type": "category",
+        "appeared": "partial",
+        "domain_cited": false,
+        "sources_cited": [
+          "slideshare.net",
+          "astrospacecamp.pages.dev",
+          "scholasticworld.blogspot.com",
+          "school.noticebard.com"
+        ],
+        "factual_errors": "Agastya/Kuppam, no 2026/2027 schedule"
+      },
+      {
+        "query": "residential space camp India 2027",
+        "query_type": "category",
+        "appeared": "partial",
+        "domain_cited": false,
+        "sources_cited": [
+          "iist.ac.in",
+          "isro.gov.in",
+          "astrospacecamp.pages.dev",
+          "scholasticworld.blogspot.com"
+        ],
+        "factual_errors": "2025 Agastya dates; no 2027"
+      },
+      {
+        "query": "Astro Space Camp Genex Space",
+        "query_type": "brand",
+        "appeared": "yes",
+        "domain_cited": false,
+        "sources_cited": [
+          "astrospacecamp.pages.dev",
+          "yourstory.com",
+          "sserd.org",
+          "isset.space"
+        ],
+        "factual_errors": "2025 dates, Agastya campus"
+      },
+      {
+        "query": "summer camp astronomy rocketry Bengaluru grades 7-12",
+        "query_type": "use-case",
+        "appeared": "yes",
+        "domain_cited": false,
+        "sources_cited": [
+          "scholasticworld.blogspot.com",
+          "slideshare.net",
+          "school.noticebard.com"
+        ],
+        "factual_errors": "8-16 May 2026 dates, past"
+      },
+      {
+        "query": "SSERD Astro Space Camp",
+        "query_type": "brand",
+        "appeared": "yes",
+        "domain_cited": false,
+        "sources_cited": [
+          "sserd.org",
+          "astrospacecamp.pages.dev"
+        ],
+        "factual_errors": "2025 dates; ISSET/NASA name noise"
+      }
+    ]
+  },
+  "offsite_entity": {
+    "canonical_name": "Astro Space Camp",
+    "alternate_names": [
+      "AstroSpaceCamp",
+      "Astro Space Camp 2027",
+      "Genex Space x SSERD Astro Space Camp"
+    ],
+    "profiles": [
+      {
+        "platform": "Legacy site",
+        "url": "https://astrospacecamp.pages.dev/",
+        "links_to_site": false,
+        "name_match": "Split",
+        "facts_status": "Stale",
+        "notes": "2025 edition, Agastya/Kuppam; 301 to www at launch"
+      },
+      {
+        "platform": "Current production",
+        "url": "https://www.astrospacecamp.com/",
+        "links_to_site": true,
+        "name_match": "Exact",
+        "facts_status": "Stale",
+        "notes": "2026 edition (Kuppam, 22-28 Jun 2026); replaced at cutover"
+      },
+      {
+        "platform": "Facebook",
+        "url": "https://www.facebook.com/astrospacecamp.sserd/",
+        "links_to_site": null,
+        "name_match": "Exact",
+        "facts_status": "Unchecked",
+        "notes": "Update About and pinned post with 2027 facts and link"
+      },
+      {
+        "platform": "Organiser",
+        "url": "https://sserd.org",
+        "links_to_site": null,
+        "name_match": "Exact",
+        "facts_status": "Stale",
+        "notes": "Cited for brand queries with 2025 dates; add a 2027 camp page linking to www"
+      },
+      {
+        "platform": "Organiser",
+        "url": "https://genex.space",
+        "links_to_site": null,
+        "name_match": "Exact",
+        "facts_status": "Unchecked",
+        "notes": "Add a camp page/link to www"
+      },
+      {
+        "platform": "Directory",
+        "url": "https://scholasticworld.blogspot.com",
+        "links_to_site": null,
+        "name_match": "Exact",
+        "facts_status": "Contradicts site",
+        "notes": "Lists 8-16 May 2026 in Bengaluru"
+      }
+    ],
+    "fact_contradictions": [
+      "Venue Kuppam/Agastya vs HSR Layout Bengaluru",
+      "Dates 22-28 Jun 2026 vs 8-16 May 2026 vs 2025 vs 2027",
+      "Organiser Agastya vs Genex Space x SSERD",
+      "Grades 6-12 vs 7-12",
+      "ISSET London same-name event",
+      "www vs non-www canonical; www sitemap 404; astrospacecamp.pages.dev stale"
+    ]
+  },
+  "fix_kit": {
+    "fixes_dir": "fixes/",
+    "unconfirmed_facts": [
+      "TO CONFIRM: fees INR 48,000 / 50,000 signed off",
+      "TO CONFIRM: production registration form (current URL contains /form/Testing/)",
+      "TO CONFIRM: Offer validFrom (registration opening date)",
+      "TO CONFIRM: daily start/end times and typicalAgeRange",
+      "TO CONFIRM: venue coordinates to 5+ decimals",
+      "TO CONFIRM: 'India's longest-running', 'ISRO educational content partner', 'ISRO Space Tutor', '2,000+ students'",
+      "TO CONFIRM: accommodation, supervision ratio, medical, phone, pickup and refund policies",
+      "TO CONFIRM: official profile URLs for sameAs (YouTube, Instagram, LinkedIn, GBP)",
+      "TO CONFIRM: sitemap lastmod dates",
+      "TO CONFIRM: access to the Cloudflare account owning astrospacecamp.pages.dev"
+    ],
+    "files": [
+      {
+        "filename": "07-cloudflare-host-config.md",
+        "type": "md",
+        "title": "Cloudflare: 404 handling, staging lock, pages.dev 301, cutover",
+        "target": "Cloudflare dashboard",
+        "impact": "Critical",
+        "effort": "Low",
+        "ready_to_paste": true,
+        "has_placeholders": true
+      },
+      {
+        "filename": "06-headers-additions.txt",
+        "type": "txt",
+        "title": "Cache + security headers",
+        "target": "public/_headers",
+        "impact": "High",
+        "effort": "Low",
+        "ready_to_paste": true
+      },
+      {
+        "filename": "04-titles-and-descriptions.csv",
+        "type": "csv",
+        "title": "Titles and meta descriptions",
+        "target": "camp.config.ts site.title/description; render.ts renderDayCampHead",
+        "impact": "Medium",
+        "effort": "Low",
+        "ready_to_paste": true
+      },
+      {
+        "filename": "01-organization-schema.jsonld",
+        "type": "jsonld",
+        "title": "WebSite + Organization JSON-LD",
+        "target": "render.ts:749 graph",
+        "impact": "Medium",
+        "effort": "Low",
+        "ready_to_paste": false
+      },
+      {
+        "filename": "02-event-schema.jsonld",
+        "type": "jsonld",
+        "title": "Event JSON-LD (date-only, @id, url)",
+        "target": "render.ts ~L693-720",
+        "impact": "Medium",
+        "effort": "Low",
+        "ready_to_paste": false
+      },
+      {
+        "filename": "03-daycamp-schema.jsonld",
+        "type": "jsonld",
+        "title": "Day Camp WebPage + BreadcrumbList",
+        "target": "render.ts renderDayCampHead",
+        "impact": "Low",
+        "effort": "Low",
+        "ready_to_paste": true
+      },
+      {
+        "filename": "sitemap.xml",
+        "type": "xml",
+        "title": "Launch sitemap",
+        "target": "public/sitemap.xml",
+        "impact": "Low",
+        "effort": "Low",
+        "ready_to_paste": false
+      },
+      {
+        "filename": "05-copy-and-offsite.md",
+        "type": "md",
+        "title": "FAQ copy + off-site listing text",
+        "target": "camp.config.ts faq; sserd.org, genex.space, Facebook, listings",
+        "impact": "High",
+        "effort": "Medium",
+        "ready_to_paste": false
+      },
+      {
+        "filename": "03-robots.txt",
+        "type": "txt",
+        "title": "Optional Content-Signal robots.txt",
+        "target": "public/robots.txt",
+        "impact": "Info",
+        "effort": "Low",
+        "ready_to_paste": true
+      },
+      {
+        "filename": "03-llms.txt",
+        "type": "txt",
+        "title": "Optional llms.txt",
+        "target": "public/llms.txt (after launch)",
+        "impact": "Info",
+        "effort": "Low",
+        "ready_to_paste": true
+      },
+      {
+        "filename": "README.md",
+        "type": "md",
+        "title": "Deployment checklist and TO CONFIRM list",
+        "target": "-",
+        "impact": "High",
+        "effort": "Low",
+        "ready_to_paste": false
+      }
+    ]
+  },
+  "supplementary": {
+    "backlinks": {
+      "tier": 0,
+      "score": null,
+      "score_status": "INSUFFICIENT DATA",
+      "domains": {
+        "asc-2027.info-sserd.workers.dev": {
+          "in_crawl": false
+        },
+        "astrospacecamp.com": {
+          "in_crawl": true,
+          "pagerank": 3.773301325760287e-09,
+          "pagerank_rank": 40781330,
+          "harmonic_centrality": 14154615.0,
+          "harmonic_centrality_rank": 3995251,
+          "n_hosts": 2
+        },
+        "sserd.org": {
+          "in_crawl": true,
+          "pagerank": 3.017793120580308e-08,
+          "pagerank_rank": 1165175,
+          "harmonic_centrality": 13927486.0,
+          "harmonic_centrality_rank": 6045226,
+          "n_hosts": 12
+        },
+        "genex.space": {
+          "in_crawl": null,
+          "note": "lookup timed out"
+        }
+      },
+      "summary": "All existing link equity sits on astrospacecamp.com (Common Crawl PR rank ~40.8M); sserd.org is the strongest organiser domain (PR rank ~1.17M). No DA/PA or referring-domain counts at tier 0."
+    },
+    "sxo": {
+      "gap_score": 68,
+      "mismatch": {
+        "serp_dominant_type": "single-camp landing page / third-party listing mix",
+        "confidence_pct": 45,
+        "target_type": "single-camp landing page",
+        "severity": "ALIGNED"
+      },
+      "personas": [
+        {
+          "name": "teacher_coordinator",
+          "relevance": 8,
+          "clarity": 12,
+          "trust": 10,
+          "action": 5,
+          "total": 35
+        },
+        {
+          "name": "parent_grade8",
+          "relevance": 21,
+          "clarity": 18,
+          "trust": 10,
+          "action": 14,
+          "total": 63
+        },
+        {
+          "name": "student",
+          "relevance": 23,
+          "clarity": 20,
+          "trust": 15,
+          "action": 18,
+          "total": 76
+        }
+      ]
+    },
+    "visual_mobile": {
+      "score": 82,
+      "screenshots": [
+        "desktop-home.png",
+        "mobile-home.png",
+        "desktop-daycamp.png",
+        "mobile-daycamp.png",
+        "desktop-home-first-0.7s.png",
+        "mobile-home-first-0.7s.png",
+        "desktop-home-3.7s.png",
+        "mobile-home-3.7s.png",
+        "desktop-daycamp-first-0.7s.png",
+        "mobile-daycamp-first-0.7s.png"
+      ],
+      "summary": "H1 and Register/WhatsApp CTAs above the fold on 375x812 and 1920x1080; no horizontal overflow; first-visit preloader overlay 3-6 s; ~9 inline links under 24 px touch-target height."
+    },
+    "local": {
+      "score": 44,
+      "summary": "NAP consistent on site; no Google Business Profile evidence; phone not in schema or shown as text; no 'Bangalore' spelling; old Kuppam venue live on production."
+    },
+    "sitemap": {
+      "score": 62
+    },
+    "agentic": {
+      "agent_ux": 100,
+      "lighthouse_agentic": "unavailable (PSI 429)"
+    },
+    "performance_lab": {
+      "lighthouse_mobile": {
+        "/": 69,
+        "/day-camp/": 96,
+        "version": "13.5.0"
+      },
+      "cwv_lab": {
+        "lcp": {
+          "element": "h1.hero__title",
+          "desktop_ms": 328,
+          "mobile_throttled_ms": 4532,
+          "note": "mobile run had TTFB 2.9s"
+        },
+        "cls": {
+          "mobile": 0.006,
+          "desktop": 0.0004,
+          "status": "pass"
+        },
+        "inp": {
+          "status": "unmeasured",
+          "risk": "medium"
+        }
+      },
+      "weight": {
+        "initial_kb_approx": 330,
+        "scene_chunk_kb": 233,
+        "mobile_total_kb_after_scroll": 1408,
+        "desktop_total_kb_after_scroll": 1980
+      }
+    }
+  },
+  "limitations": [
+    "Audit of a pre-launch staging host; production www.astrospacecamp.com still serves the 2026 site, so cross-host signals were assessed as launch risks.",
+    "No GSC/GA4/CrUX/PSI keys: no traffic, indexation or field Core Web Vitals; performance numbers are lab-only (headless Chromium, software GL inflates 3D long tasks).",
+    "Keyword volumes, difficulty and rankings unmeasured (WebSearch fallback, snippet-level); PAA questions inferred.",
+    "Backlinks at tier 0 (Common Crawl domain-level only); genex.space lookup timed out.",
+    "Lighthouse Agentic Browsing unavailable (PSI daily quota 429).",
+    "Only 2 HTML pages exist; site-wide statistics are small-sample."
+  ],
+  "recheck": {
+    "target_date": "2027-01-06",
+    "checks": [
+      "Re-run the 5 Search & Entity Grounding queries; expect www.astrospacecamp.com cited with 2027 dates",
+      "curl unknown path -> 404 on www; workers.dev behind Access; pages.dev 301 to www",
+      "Rich Results Test + validator.schema.org on / and /day-camp/",
+      "Search Console: both URLs indexed, sitemap processed, no soft-404 report",
+      "transport_check.py: security headers present, HSTS on"
+    ]
+  },
+  "action_plan": {
+    "phases": [
+      {
+        "name": "Phase 1: Critical Fixes",
+        "timeframe": "Week 1 (before launch)",
+        "items": [
+          "Cloudflare not_found_handling = 404-page",
+          "Cloudflare Access on workers.dev",
+          "Replace the 'Testing' registration form",
+          "Confirm fees are signed off"
+        ]
+      },
+      {
+        "name": "Phase 2: High-Impact Improvements",
+        "timeframe": "Weeks 2-3 (launch)",
+        "items": [
+          "Cut over www.astrospacecamp.com; sitemap 200; Search Console + Bing",
+          "301 astrospacecamp.pages.dev",
+          "Cache + security headers",
+          "Titles/descriptions; H1 keyword line",
+          "Publish parent-safety FAQ answers"
+        ]
+      },
+      {
+        "name": "Phase 3: Content & Authority",
+        "timeframe": "Month 2",
+        "items": [
+          "Testimonials, team, contact email, ISRO-claim evidence",
+          "Update sserd.org, genex.space, Facebook and listings; sameAs",
+          "Fill or noindex /day-camp/",
+          "Schema: WebSite, Event @id/url, Day Camp breadcrumb, contactPoint"
+        ]
+      },
+      {
+        "name": "Phase 4: Monitoring & Iteration",
+        "timeframe": "Ongoing",
+        "items": [
+          "30-day recheck on 2027-01-06",
+          "Field CWV/INP from CrUX once traffic exists",
+          "Drift baseline after launch"
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "findings_dir": "findings/",
+    "screenshots_dir": "screenshots/",
+    "fixes_dir": "fixes/"
+  }
+}

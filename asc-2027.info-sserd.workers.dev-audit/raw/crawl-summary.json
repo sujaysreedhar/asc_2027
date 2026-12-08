@@ -1,0 +1,112 @@
+{
+  "meta": {
+    "start_url": "https://asc-2027.info-sserd.workers.dev/",
+    "canonical_host": "asc-2027.info-sserd.workers.dev",
+    "pages_crawled": 2,
+    "max_pages": 100,
+    "robots_skipped": 0,
+    "robots_status": "ok",
+    "robots_http_status": 200,
+    "robots_error": null,
+    "crawl_blocked_reason": null,
+    "errors_count": 0,
+    "sitemap_urls_count": 0,
+    "depth_limited": false,
+    "rate_limited": false,
+    "truncated": false,
+    "crawl_complete": true
+  },
+  "summary": {
+    "status_counts": {
+      "200": 2
+    },
+    "duplicate_titles": [],
+    "duplicate_descriptions": [],
+    "duplicate_h1s": [],
+    "missing_titles": [],
+    "missing_descriptions": [],
+    "thin_pages_under_300w": [
+      "https://asc-2027.info-sserd.workers.dev/day-camp"
+    ],
+    "redirect_chains": [],
+    "broken_internal_links": [],
+    "orphan_urls": [],
+    "orphans_verified": true,
+    "unverified_orphan_candidates": [],
+    "uncrawled_sitemap_urls": [],
+    "ai_directive_pages": [],
+    "top_linked_pages": [
+      {
+        "url": "https://asc-2027.info-sserd.workers.dev/",
+        "inlinks": 1
+      },
+      {
+        "url": "https://asc-2027.info-sserd.workers.dev/day-camp",
+        "inlinks": 1
+      }
+    ],
+    "least_linked_pages": [
+      {
+        "url": "https://asc-2027.info-sserd.workers.dev/",
+        "inlinks": 1
+      },
+      {
+        "url": "https://asc-2027.info-sserd.workers.dev/day-camp",
+        "inlinks": 1
+      }
+    ]
+  },
+  "pages": [
+    {
+      "url": "https://asc-2027.info-sserd.workers.dev/",
+      "final_url": "https://asc-2027.info-sserd.workers.dev/",
+      "status": 200,
+      "depth": 0,
+      "redirect_hops": 0,
+      "title": "Astro Space Camp 2027: rockets, satellites, aircraft & astronomy | Grades 7\u201312, Bengaluru",
+      "title_len": 89,
+      "meta_description": "India\u2019s longest-running residential space camp for school students: 9 days of rockets, satellites, aircraft and astronomy at Genex Space, Bengaluru. Build and launch rockets, design satellite payloads, learn how aircraft fly, track satellites and study the night sky. Grades 7\u201312.",
+      "desc_len": 280,
+      "h1": [
+        "This is the sky your child will see on night one."
+      ],
+      "h1_count": 1,
+      "word_count": 2050,
+      "canonical": "https://www.astrospacecamp.com/",
+      "inlinks": 1,
+      "outlinks": 1,
+      "images_total": 76,
+      "images_missing_alt": 3,
+      "schema_types": [
+        "Event",
+        "FAQPage",
+        "Organization",
+        "VideoObject"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://asc-2027.info-sserd.workers.dev/day-camp",
+      "final_url": "https://asc-2027.info-sserd.workers.dev/day-camp",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Astro Space Camp Day Camp for Grades 3\u20136: details to be announced soon",
+      "title_len": 70,
+      "meta_description": "Astro Space Camp is coming to Grades 3 to 6 as a day camp. Details to be announced soon. For Grades 7\u201312, see the residential Astro Space Camp 2027.",
+      "desc_len": 148,
+      "h1": [
+        "A day camp for Grades 3\u20136."
+      ],
+      "h1_count": 1,
+      "word_count": 101,
+      "canonical": "https://www.astrospacecamp.com/day-camp/",
+      "inlinks": 1,
+      "outlinks": 1,
+      "images_total": 4,
+      "images_missing_alt": 0,
+      "schema_types": [],
+      "ai_directives_count": 0
+    }
+  ]
+}

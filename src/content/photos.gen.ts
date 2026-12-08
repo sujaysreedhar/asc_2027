@@ -402,6 +402,10 @@ export const photoSizes: Record<string, { width: number; height: number }> = {
     "width": 1440,
     "height": 1920
   },
+  "video-poster-35zqg8NEepA": {
+    "width": 405,
+    "height": 608
+  },
   "video-poster-lfzzcOfyOrc": {
     "width": 720,
     "height": 1280

@@ -1,0 +1,10 @@
+{"agent":"visual","date":"2026-12-07","score":82,
+"screenshots":["desktop-home.png","mobile-home.png","desktop-daycamp.png","mobile-daycamp.png","desktop-home-first-0.7s.png","mobile-home-first-0.7s.png","desktop-home-3.7s.png","mobile-home-3.7s.png","desktop-daycamp-first-0.7s.png","mobile-daycamp-first-0.7s.png"],
+"supplementary":{"visual_mobile":{"horizontal_overflow":false,"scrollWidth":375,"viewport":375,"base_font_px":16,"h1_above_fold":true,"primary_cta_above_fold":true,"cta_sizes_px":{"register_hero":"133x48","whatsapp":"198x48","header_register":"90x40","menu":"40x44"},"cls_lab":{"mobile_home":0,"mobile_daycamp":0,"desktop_daycamp":0.006},"preloader":{"present":true,"content_in_dom_during_preloader":true,"removed_when_settled":true},"undersized_targets":[["Open in Google Maps","125x17"],["Switch batch","91x20"],["see FAQ","63x22"],["Message us on WhatsApp","208x22"],["Facebook","75x22"],["Day Camp, Grades 3-6","176x22"],["Day-by-day itinerary","150x21"],["phone link","119x21"],["nav FAQ desktop","23x33"]]}},
+"findings":[
+{"severity":"Medium","title":"Timed full-screen preloader delays visible content on first visit (content is in DOM)","file":"src/ui/ (preloader), src/styles/main.css"},
+{"severity":"Medium","title":"Inline links/buttons below fold under 24px high (WCAG 2.5.8 / 48px guideline)","file":"src/styles/main.css"},
+{"severity":"Low","title":"Tiny HUD/eyebrow/caption text may have low contrast over animated sky; verify","file":"src/styles/main.css"},
+{"severity":"Low","title":"H1 emotive, lacks brand/location/audience keywords","file":"src/content/camp.config.ts"},
+{"severity":"Info","title":"No horizontal overflow, CLS ~0, H1 and Register CTA above the fold on mobile and desktop"}],
+"sandbox":"not reported"}

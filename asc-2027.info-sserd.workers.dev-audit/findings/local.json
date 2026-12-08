@@ -1,0 +1,13 @@
+{"category":"Local SEO","score":44,"business_type":"hybrid venue-based event","vertical":"education/kids camp","data":"free-tier only, no DataForSEO, GBP unverified",
+"dimensions":{"gbp":8,"reviews":4,"on_page":15,"nap_citations":6,"schema":7,"links":4},
+"findings":[
+{"id":"L1","severity":"High","title":"Old Kuppam 2026 venue still live on production domain","file":"deploy/cutover"},
+{"id":"L2","severity":"High","title":"Phone missing from JSON-LD and visible text","file":"src/content/render.ts"},
+{"id":"L3","severity":"High","title":"No GBP/Maps embed/place link; GBP existence unverified","file":"src/content/render.ts"},
+{"id":"L4","severity":"High","title":"Register/Offer URL is a Zoho form named Testing","file":"src/content/camp.config.ts"},
+{"id":"L5","severity":"Medium","title":"Organization lacks address/telephone/sameAs/contactPoint","file":"src/content/render.ts"},
+{"id":"L6","severity":"Medium","title":"geo only 2 decimals (12.91, 77.64)","file":"src/content/camp.config.ts"},
+{"id":"L7","severity":"Medium","title":"Confirm fee amounts before shipping in Offer schema","file":"src/content/camp.config.ts"},
+{"id":"L8","severity":"Medium","title":"No 'Bangalore' wording anywhere","file":"src/content/render.ts"},
+{"id":"L9","severity":"Medium","title":"No real testimonials/reviews; unsourced 2,000+ claim","file":"src/content/camp.config.ts"},
+{"id":"L10","severity":"Low","title":"Day camp page lacks venue details","file":"src/content/render.ts"}]}

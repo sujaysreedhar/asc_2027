@@ -1,0 +1,16 @@
+{
+  "category": "Schema / Structured Data",
+  "score": 68,
+  "detected": {"/": {"format":"JSON-LD","blocks":1,"types":["Organization x2","Event x2","FAQPage","VideoObject x3"]}, "/day-camp/": {"blocks":0}},
+  "findings": [
+    {"severity":"High","issue":"Offers emit prices 48000/50000 INR while brief says fees are unconfirmed/null; gate on sign-off","file":"src/content/render.ts L681-692; src/content/camp.config.ts L138-146"},
+    {"severity":"High","issue":"Offer url is a Zoho 'Testing' form","file":"src/content/camp.config.ts L379"},
+    {"severity":"Medium","issue":"Schema URLs (og.jpg, logos, posters) 404 on www.astrospacecamp.com until cutover","file":"src/content/render.ts L670"},
+    {"severity":"Medium","issue":"Hard-coded 09:00/17:00 times and typicalAgeRange 12-18 unverified","file":"src/content/render.ts L697-698, L717"},
+    {"severity":"Medium","issue":"/day-camp/ has no JSON-LD; no WebSite/WebPage/BreadcrumbList","file":"src/content/render.ts L810"},
+    {"severity":"Low","issue":"Events lack @id/url; geo precision 2 decimals; no Org sameAs/contactPoint; Offer lacks validFrom"},
+    {"severity":"Info","issue":"FAQPage: no Google rich result since 2026-05-07; keep, AI/GEO benefit unconfirmed"}
+  ],
+  "unconfirmed_facts": ["fee amounts and sign-off","offer validFrom","registration URL","daily start/end times","age range 12-18","precise venue coordinates","owner of phone and Facebook page (contactPoint/sameAs)"],
+  "fixes": ["fixes/01-organization-schema.jsonld","fixes/02-event-schema.jsonld","fixes/03-daycamp-schema.jsonld"]
+}

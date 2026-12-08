@@ -1,0 +1,71 @@
+{
+  "target": "https://asc-2027.info-sserd.workers.dev",
+  "robots_url": "https://asc-2027.info-sserd.workers.dev/robots.txt",
+  "declared": [
+    {
+      "url": "https://www.astrospacecamp.com/sitemap.xml",
+      "query_redacted": false
+    }
+  ],
+  "found": [
+    {
+      "url": "https://asc-2027.info-sserd.workers.dev/sitemap.xml",
+      "query_redacted": false,
+      "source": "common_path",
+      "status_code": 200,
+      "kind": "urlset",
+      "valid": true,
+      "error": null
+    }
+  ],
+  "checked": [
+    {
+      "url": "https://www.astrospacecamp.com/sitemap.xml",
+      "query_redacted": false,
+      "source": "robots.txt",
+      "status_code": 404,
+      "kind": null,
+      "valid": false,
+      "error": "HTTP 404",
+      "cross_host": true
+    },
+    {
+      "url": "https://asc-2027.info-sserd.workers.dev/sitemap.xml",
+      "query_redacted": false,
+      "source": "common_path",
+      "status_code": 200,
+      "kind": "urlset",
+      "valid": true,
+      "error": null
+    },
+    {
+      "url": "https://asc-2027.info-sserd.workers.dev/sitemap_index.xml",
+      "query_redacted": false,
+      "source": "common_path",
+      "status_code": 200,
+      "kind": null,
+      "valid": false,
+      "error": "DOCTYPE is not allowed in sitemap XML"
+    },
+    {
+      "url": "https://asc-2027.info-sserd.workers.dev/sitemap-index.xml",
+      "query_redacted": false,
+      "source": "common_path",
+      "status_code": 200,
+      "kind": null,
+      "valid": false,
+      "error": "DOCTYPE is not allowed in sitemap XML"
+    },
+    {
+      "url": "https://asc-2027.info-sserd.workers.dev/wp-sitemap.xml",
+      "query_redacted": false,
+      "source": "common_path",
+      "status_code": 200,
+      "kind": null,
+      "valid": false,
+      "error": "DOCTYPE is not allowed in sitemap XML"
+    }
+  ],
+  "warnings": [],
+  "error": null
+}

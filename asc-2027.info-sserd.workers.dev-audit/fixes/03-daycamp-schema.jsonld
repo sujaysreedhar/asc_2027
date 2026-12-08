@@ -1,0 +1,22 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.astrospacecamp.com/day-camp/#webpage",
+      "url": "https://www.astrospacecamp.com/day-camp/",
+      "name": "Astro Space Camp Day Camp for Grades 3-6: details to be announced soon",
+      "inLanguage": "en-IN",
+      "isPartOf": { "@id": "https://www.astrospacecamp.com/#website" },
+      "breadcrumb": { "@id": "https://www.astrospacecamp.com/day-camp/#breadcrumb" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.astrospacecamp.com/day-camp/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Astro Space Camp 2027", "item": "https://www.astrospacecamp.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Day Camp", "item": "https://www.astrospacecamp.com/day-camp/" }
+      ]
+    }
+  ]
+}

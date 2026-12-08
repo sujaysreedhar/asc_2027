@@ -1,0 +1,642 @@
+{
+ "data_source": "unmeasured_websearch_fallback",
+ "note": "No search volume, difficulty or position data: all null/unmeasured. Autocomplete not used. 6 WebSearches run (budget 8-10).",
+ "keyword_opportunities": [
+  {
+   "keyword": "astro space camp",
+   "cluster": "brand",
+   "intent": "navigational/brand",
+   "est_difficulty": "low",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": null,
+   "recommended_action": "Launch on www.astrospacecamp.com and 301 or canonicalise legacy hosts/listings",
+   "target_url": "/",
+   "evidence": "Name n-gram on site (freq 4); old astrospacecamp.pages.dev and 2022-2025 third-party listings (SlideShare, School NoticeBard, Scholastic World) rank for the brand",
+   "data_source": "unmeasured_websearch_fallback"
+  },
+  {
+   "keyword": "astro space camp 2027",
+   "cluster": "brand",
+   "intent": "navigational",
+   "est_difficulty": "low",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": null,
+   "recommended_action": "Keep '2027' in title/H1; update listings",
+   "target_url": "/",
+   "evidence": "On-site n-gram 'space camp 2027'; no 2027 results seen, 2026 and older only",
+   "data_source": "unmeasured_websearch_fallback"
+  },
+  {
+   "keyword": "astro space camp bangalore",
+   "cluster": "brand+local",
+   "intent": "navigational/local",
+   "est_difficulty": "low",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": null,
+   "recommended_action": "Own this query: venue/HSR Layout copy, Event+Place schema",
+   "target_url": "/",
+   "evidence": "astrospacecamp.pages.dev/bangalore and Scholastic World list the 2026 Bengaluru edition",
+   "data_source": "unmeasured_websearch_fallback"
+  },
+  {
+   "keyword": "space camp for kids in bengaluru",
+   "cluster": "local",
+   "intent": "commercial",
+   "est_difficulty": "medium",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": null,
+   "recommended_action": "Add 'Bengaluru' to H1/lead, venue section",
+   "target_url": "/",
+   "evidence": "SERP mixed: SPACE India, planetarium workshops, Astro Space Camp, Mera Events; mostly dated listings",
+   "data_source": "unmeasured_websearch_fallback"
+  },
+  {
+   "keyword": "space camp in india for school students",
+   "cluster": "national",
+   "intent": "commercial",
+   "est_difficulty": "medium",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": null,
+   "recommended_action": "Lead with 'India's longest-running residential space camp' (verify claim); add comparison block",
+   "target_url": "/",
+   "evidence": "SERP: Astro Space Camp, Kalpana Chawla Space Academy, IIST@Schools, ISRO YUVIKA, SPACE India",
+   "data_source": "unmeasured_websearch_fallback"
+  },
+  {
+   "keyword": "residential space camp india grades 7-12",
+   "cluster": "national",
+   "intent": "commercial",
+   "est_difficulty": "low",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": null,
+   "recommended_action": "Keep grades 7-12 in H1, meta, FAQ",
+   "target_url": "/",
+   "evidence": "Exact-audience match to site; SERP has Astro Space Camp (old host), YUVIKA (class 9 only)",
+   "data_source": "unmeasured_websearch_fallback"
+  },
+  {
+   "keyword": "summer space camp bangalore 2027",
+   "cluster": "local+seasonal",
+   "intent": "commercial",
+   "est_difficulty": "medium",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": null,
+   "recommended_action": "Add dates + 'summer 2027' once confirmed",
+   "target_url": "/",
+   "evidence": "Bengaluru astronomy camp results are 2024-2026; no 2027 content yet",
+   "data_source": "unmeasured_websearch_fallback"
+  },
+  {
+   "keyword": "astronomy camp for school students bangalore",
+   "cluster": "local",
+   "intent": "commercial",
+   "est_difficulty": "medium",
+   "opportunity": "medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": null,
+   "recommended_action": "Add astronomy/night-sky section (exists as H2 topic)",
+   "target_url": "/",
+   "evidence": "IIA RESS (classes 10-11), Jawaharlal Nehru Planetarium, Agastya Astro Space Camp",
+   "data_source": "unmeasured_websearch_fallback"
+  },
+  {
+   "keyword": "rocket workshop for students bangalore",
+   "cluster": "local",
+   "intent": "commercial",
+   "est_difficulty": "medium",
+   "opportunity": "medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": null,
+   "recommended_action": "Expand Rockets section with hands-on specifics",
+   "target_url": "/",
+   "evidence": "Planetarium water-rocket workshop; site has Rockets section",
+   "data_source": "unmeasured_websearch_fallback"
+  },
+  {
+   "keyword": "aeromodelling aircraft camp for students india",
+   "cluster": "topical",
+   "intent": "commercial",
+   "est_difficulty": "medium",
+   "opportunity": "medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": null,
+   "recommended_action": "Surface aircraft activities in a section",
+   "target_url": "/",
+   "evidence": "Vaayusastra and young-aeronauts camps rank; site has Aircraft section",
+   "data_source": "unmeasured_websearch_fallback"
+  },
+  {
+   "keyword": "satellite building workshop for school students india",
+   "cluster": "topical",
+   "intent": "commercial",
+   "est_difficulty": "medium",
+   "opportunity": "medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": null,
+   "recommended_action": "Expand Satellites section; add outcomes",
+   "target_url": "/",
+   "evidence": "SPACE India, Space X Camp, Spacenaut listings",
+   "data_source": "unmeasured_websearch_fallback"
+  },
+  {
+   "keyword": "space camp for kids grades 3-6 bangalore",
+   "cluster": "local",
+   "intent": "commercial",
+   "est_difficulty": "medium",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": null,
+   "recommended_action": "Fill /day-camp/ (dates, fee, schedule, FAQ) before indexing",
+   "target_url": "/day-camp/",
+   "evidence": "Closest rivals: SPACE India (5-14 yrs), Vaayusastra, Fun in Science; /day-camp/ is 101 words, 'to be announced soon'",
+   "data_source": "unmeasured_websearch_fallback"
+  },
+  {
+   "keyword": "day camp space science bangalore",
+   "cluster": "local",
+   "intent": "commercial",
+   "est_difficulty": "medium",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": null,
+   "recommended_action": "Add real details; link from home",
+   "target_url": "/day-camp/",
+   "evidence": "On-site 'day camp' n-gram (freq 4); generic STEM day camps dominate",
+   "data_source": "unmeasured_websearch_fallback"
+  },
+  {
+   "keyword": "space camp for 9 to 12 year olds india",
+   "cluster": "national",
+   "intent": "commercial",
+   "est_difficulty": "medium",
+   "opportunity": "medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": null,
+   "recommended_action": "Mention age/grade mapping on /day-camp/",
+   "target_url": "/day-camp/",
+   "evidence": "SPACE India age-band camps",
+   "data_source": "unmeasured_websearch_fallback"
+  },
+  {
+   "keyword": "space camp fees india",
+   "cluster": "cost",
+   "intent": "commercial/transactional",
+   "est_difficulty": "low",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": null,
+   "recommended_action": "Publish fee table or 'fee to be announced' with contact; Offer schema",
+   "target_url": "/",
+   "evidence": "No verified fee on any Indian camp SERP; site fees are null in config",
+   "data_source": "unmeasured_websearch_fallback"
+  },
+  {
+   "keyword": "astro space camp registration",
+   "cluster": "brand",
+   "intent": "transactional",
+   "est_difficulty": "low",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": null,
+   "recommended_action": "Clear registration CTA/steps",
+   "target_url": "/",
+   "evidence": "Third-party listings point to old registration; site has WhatsApp +91 9187099707",
+   "data_source": "unmeasured_websearch_fallback"
+  },
+  {
+   "keyword": "is residential space camp safe for kids",
+   "cluster": "trust",
+   "intent": "informational",
+   "est_difficulty": "low",
+   "opportunity": "high",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": null,
+   "recommended_action": "Add safety/supervision/medical/parent-contact FAQ (TO CONFIRM facts)",
+   "target_url": "/",
+   "evidence": "No independent safety content in SERPs; only organiser claims",
+   "data_source": "unmeasured_websearch_fallback"
+  },
+  {
+   "keyword": "space camp vs nasa space camp india",
+   "cluster": "comparison",
+   "intent": "informational/commercial",
+   "est_difficulty": "low",
+   "opportunity": "medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": null,
+   "recommended_action": "FAQ answer: why an India-based camp; no spoke page needed",
+   "target_url": "/",
+   "evidence": "No direct comparison pages found; NASA Space Camp results dominate",
+   "data_source": "unmeasured_websearch_fallback"
+  },
+  {
+   "keyword": "isro yuvika alternative",
+   "cluster": "comparison",
+   "intent": "informational",
+   "est_difficulty": "low",
+   "opportunity": "low",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": null,
+   "recommended_action": "FAQ/comparison row; link to official YUVIKA only if desired",
+   "target_url": "/",
+   "evidence": "YUVIKA is class 9, 2 weeks, ISRO centres; ranks for 'residential space programme India'",
+   "data_source": "unmeasured_websearch_fallback"
+  },
+  {
+   "keyword": "space camp bengaluru hsr layout",
+   "cluster": "local",
+   "intent": "navigational/local",
+   "est_difficulty": "low",
+   "opportunity": "medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": null,
+   "recommended_action": "Add address, map, nearby transport; Google Business Profile (TO CONFIRM)",
+   "target_url": "/",
+   "evidence": "Genex Space venue in HSR Layout; no SERP evidence either way",
+   "data_source": "unmeasured_websearch_fallback"
+  },
+  {
+   "keyword": "space camp certificate and what students learn",
+   "cluster": "outcomes",
+   "intent": "informational",
+   "est_difficulty": "low",
+   "opportunity": "medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": null,
+   "recommended_action": "Add outcomes/what's included section",
+   "target_url": "/",
+   "evidence": "Old site claims certificate; fees include materials",
+   "data_source": "unmeasured_websearch_fallback"
+  },
+  {
+   "keyword": "space camp for grades 7-12 age eligibility",
+   "cluster": "eligibility",
+   "intent": "informational",
+   "est_difficulty": "low",
+   "opportunity": "medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": null,
+   "serp_features": null,
+   "recommended_action": "Eligibility FAQ; clarify Grades 7-12 vs 3-6 split",
+   "target_url": "/",
+   "evidence": "On-site n-gram 'grades 12' on both pages",
+   "data_source": "unmeasured_websearch_fallback"
+  }
+ ],
+ "paa_and_questions": [
+  {
+   "question": "How much does a space camp in India cost?",
+   "source_type": "inferred_question",
+   "data_source": "question-mining fallback (WebSearch SERPs hide live PAA boxes; questions inferred from SERP themes, not observed PAA)",
+   "intent": "transactional",
+   "funnel_stage": "decision",
+   "cluster": "cost",
+   "answered_on_site": "check on site FAQ (FAQPage schema exists)",
+   "target_url": "FAQ on /",
+   "serp_format": "short FAQ answer"
+  },
+  {
+   "question": "Which is the best space camp in India for school students?",
+   "source_type": "inferred_question",
+   "data_source": "question-mining fallback (WebSearch SERPs hide live PAA boxes; questions inferred from SERP themes, not observed PAA)",
+   "intent": "commercial",
+   "funnel_stage": "consideration",
+   "cluster": "comparison",
+   "answered_on_site": "check on site FAQ (FAQPage schema exists)",
+   "target_url": "FAQ on /",
+   "serp_format": "short FAQ answer"
+  },
+  {
+   "question": "Is a residential space camp safe for my child?",
+   "source_type": "inferred_question",
+   "data_source": "question-mining fallback (WebSearch SERPs hide live PAA boxes; questions inferred from SERP themes, not observed PAA)",
+   "intent": "commercial",
+   "funnel_stage": "consideration",
+   "cluster": "trust",
+   "answered_on_site": "check on site FAQ (FAQPage schema exists)",
+   "target_url": "FAQ on /",
+   "serp_format": "short FAQ answer"
+  },
+  {
+   "question": "What is the age or grade eligibility for Astro Space Camp?",
+   "source_type": "inferred_question",
+   "data_source": "question-mining fallback (WebSearch SERPs hide live PAA boxes; questions inferred from SERP themes, not observed PAA)",
+   "intent": "informational",
+   "funnel_stage": "awareness",
+   "cluster": "eligibility",
+   "answered_on_site": "check on site FAQ (FAQPage schema exists)",
+   "target_url": "FAQ on /",
+   "serp_format": "short FAQ answer"
+  },
+  {
+   "question": "What will my child learn at a space camp?",
+   "source_type": "inferred_question",
+   "data_source": "question-mining fallback (WebSearch SERPs hide live PAA boxes; questions inferred from SERP themes, not observed PAA)",
+   "intent": "informational",
+   "funnel_stage": "awareness",
+   "cluster": "outcomes",
+   "answered_on_site": "check on site FAQ (FAQPage schema exists)",
+   "target_url": "FAQ on /",
+   "serp_format": "short FAQ answer"
+  },
+  {
+   "question": "Where is Astro Space Camp 2027 held and how do I reach it?",
+   "source_type": "inferred_question",
+   "data_source": "question-mining fallback (WebSearch SERPs hide live PAA boxes; questions inferred from SERP themes, not observed PAA)",
+   "intent": "informational",
+   "funnel_stage": "awareness",
+   "cluster": "logistics",
+   "answered_on_site": "check on site FAQ (FAQPage schema exists)",
+   "target_url": "FAQ on /",
+   "serp_format": "short FAQ answer"
+  },
+  {
+   "question": "What are the 2027 dates and how do I register?",
+   "source_type": "inferred_question",
+   "data_source": "question-mining fallback (WebSearch SERPs hide live PAA boxes; questions inferred from SERP themes, not observed PAA)",
+   "intent": "transactional",
+   "funnel_stage": "decision",
+   "cluster": "registration",
+   "answered_on_site": "check on site FAQ (FAQPage schema exists)",
+   "target_url": "FAQ on /",
+   "serp_format": "short FAQ answer"
+  },
+  {
+   "question": "Is there a space camp for younger kids (grades 3-6)?",
+   "source_type": "inferred_question",
+   "data_source": "question-mining fallback (WebSearch SERPs hide live PAA boxes; questions inferred from SERP themes, not observed PAA)",
+   "intent": "commercial",
+   "funnel_stage": "consideration",
+   "cluster": "age",
+   "answered_on_site": "check on site FAQ (FAQPage schema exists)",
+   "target_url": "FAQ on /day-camp/",
+   "serp_format": "short FAQ answer"
+  },
+  {
+   "question": "What should my child pack, and what are the food and accommodation arrangements?",
+   "source_type": "inferred_question",
+   "data_source": "question-mining fallback (WebSearch SERPs hide live PAA boxes; questions inferred from SERP themes, not observed PAA)",
+   "intent": "informational",
+   "funnel_stage": "awareness",
+   "cluster": "logistics",
+   "answered_on_site": "check on site FAQ (FAQPage schema exists)",
+   "target_url": "FAQ on /",
+   "serp_format": "short FAQ answer"
+  },
+  {
+   "question": "Do parents get to talk to or visit their child during the camp?",
+   "source_type": "inferred_question",
+   "data_source": "question-mining fallback (WebSearch SERPs hide live PAA boxes; questions inferred from SERP themes, not observed PAA)",
+   "intent": "informational",
+   "funnel_stage": "awareness",
+   "cluster": "trust",
+   "answered_on_site": "check on site FAQ (FAQPage schema exists)",
+   "target_url": "FAQ on /",
+   "serp_format": "short FAQ answer"
+  },
+  {
+   "question": "Is the camp certificate recognised / do students get a certificate?",
+   "source_type": "inferred_question",
+   "data_source": "question-mining fallback (WebSearch SERPs hide live PAA boxes; questions inferred from SERP themes, not observed PAA)",
+   "intent": "informational",
+   "funnel_stage": "awareness",
+   "cluster": "outcomes",
+   "answered_on_site": "check on site FAQ (FAQPage schema exists)",
+   "target_url": "FAQ on /",
+   "serp_format": "short FAQ answer"
+  },
+  {
+   "question": "Is there a day-camp option so my child does not stay overnight?",
+   "source_type": "inferred_question",
+   "data_source": "question-mining fallback (WebSearch SERPs hide live PAA boxes; questions inferred from SERP themes, not observed PAA)",
+   "intent": "commercial",
+   "funnel_stage": "consideration",
+   "cluster": "format",
+   "answered_on_site": "check on site FAQ (FAQPage schema exists)",
+   "target_url": "FAQ on /day-camp/",
+   "serp_format": "short FAQ answer"
+  }
+ ],
+ "competitor_comparison": {
+  "selection_method": "Organic results seen across 6 WebSearch queries (Bengaluru, India-wide, day-camp, cost, comparison); chosen for repeating across queries",
+  "competitors": [
+   {
+    "name": "SPACE India (space-india.com)",
+    "url": "https://space-india.com/services/rwa/space-camp/",
+    "seen_for": [
+     "space camp for kids bengaluru",
+     "best space camps india",
+     "grades 3-6"
+    ],
+    "notes": "5-day astronomy camp ages 5-14 in 3 age bands; ISRO-registered claim (unverified); also runs school/RWA formats; multiple landing pages by programme"
+   },
+   {
+    "name": "Agastya International Foundation Astro Space Camp (older edition, hosted on astrospacecamp.pages.dev and third-party listings)",
+    "url": "https://astrospacecamp.pages.dev/bangalore",
+    "seen_for": [
+     "residential space camp india",
+     "astronomy camp bengaluru"
+    ],
+    "notes": "Same brand lineage as this site (2017+ SSERD). Old host and 2022-2025 listings still rank: duplicate-brand risk; separate /bangalore and /residential pages"
+   },
+   {
+    "name": "Jawaharlal Nehru Planetarium (BASE) and IIA RESS",
+    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/planetarium-announces-summer-science-workshops-extra-shows-for-children-3954521",
+    "seen_for": [
+     "astronomy summer camp bengaluru"
+    ],
+    "notes": "Local, low-cost, short non-residential workshops for grades 3-11; strong news coverage; not a 9-day residential offer"
+   }
+  ],
+  "dimensions": [
+   "landing pages: rivals have programme/age-specific pages; target has 2",
+   "depth: target home ~2,050 words, day-camp 101 words",
+   "proof: rivals cite ISRO registration/ press; target has videos and 2017+ history (verify)",
+   "pricing clarity: none of the rivals show verified fees; target fees null",
+   "schema: target has Event/Offer/FAQPage/VideoObject JSON-LD (per context); rivals unknown/unmeasured",
+   "tools/assets: target has video; none observed with parent guide"
+  ]
+ },
+ "content_gaps": [
+  {
+   "topic": "Fees, what's included, payment/registration steps",
+   "gap_type": "commercial",
+   "funnel_stage": "decision",
+   "why_it_matters": "'space camp fees india' and registration intent unanswered by every SERP result seen; config fees are null",
+   "recommended_format": "section + Offer schema on /",
+   "priority": "High",
+   "effort": "Low"
+  },
+  {
+   "topic": "Parent safety, supervision, medical and communication policy",
+   "gap_type": "trust/informational",
+   "funnel_stage": "consideration",
+   "why_it_matters": "Only organiser claims in SERPs; parents of grades 7-12 residential campers need reassurance",
+   "recommended_format": "FAQ block + section on /",
+   "priority": "High",
+   "effort": "Low"
+  },
+  {
+   "topic": "/day-camp/ real content (dates, fee, schedule, age, FAQ)",
+   "gap_type": "commercial",
+   "funnel_stage": "consideration",
+   "why_it_matters": "101 words, TBA placeholder; thin page risks being soft/low value",
+   "recommended_format": "expand page or noindex until ready",
+   "priority": "High",
+   "effort": "Medium"
+  },
+  {
+   "topic": "2027 dates, timing and Bengaluru location (HSR Layout) near-term answer",
+   "gap_type": "local",
+   "funnel_stage": "decision",
+   "why_it_matters": "All Bengaluru results are 2024-2026",
+   "recommended_format": "hero/summary block + Event schema",
+   "priority": "High",
+   "effort": "Low"
+  },
+  {
+   "topic": "Why this camp vs NASA Space Camp, ISRO YUVIKA, planetarium workshops",
+   "gap_type": "comparison",
+   "funnel_stage": "consideration",
+   "why_it_matters": "No comparison content in SERPs; owns the evaluation moment",
+   "recommended_format": "comparison table in FAQ",
+   "priority": "Medium",
+   "effort": "Low"
+  },
+  {
+   "topic": "Daily schedule / sample day and learning outcomes (aircraft, rockets, satellites, astronomy)",
+   "gap_type": "informational",
+   "funnel_stage": "consideration",
+   "why_it_matters": "Topical matches for rocket, satellite, aeromodelling workshop queries",
+   "recommended_format": "schedule section on /",
+   "priority": "Medium",
+   "effort": "Medium"
+  },
+  {
+   "topic": "Alumni/2026 photo gallery and testimonials",
+   "gap_type": "proof",
+   "funnel_stage": "consideration",
+   "why_it_matters": "Repo has 2026 gallery; trust signal over thin rivals",
+   "recommended_format": "section (verify consent)",
+   "priority": "Medium",
+   "effort": "Low"
+  },
+  {
+   "topic": "Legacy hosts (pages.dev, old 2026 www site) duplicate brand",
+   "gap_type": "technical/brand",
+   "funnel_stage": "awareness",
+   "why_it_matters": "Old edition outranks for brand until cutover",
+   "recommended_format": "301/canonical at launch",
+   "priority": "High",
+   "effort": "Low"
+  }
+ ],
+ "cluster_architecture": {
+  "hub_spoke_warranted_now": false,
+  "reasoning": "Two pages, ~2,150 words total, one real topic. Keywords share a single intent set (residential space camp for grades 7-12 in Bengaluru), and SERP competitors are programme pages, not blog/cluster content. Hub-and-spoke would create thin or cannibalising pages.",
+  "before_launch": "Do not add pages. Strengthen / with sections (fees, safety, schedule, comparison, location) and FAQ; either complete /day-camp/ or keep it noindex/out of sitemap until details exist.",
+  "after_launch": "Keep 2 core pages. Optionally add 2-3 evidence pages only once real content exists: /2026-camp-gallery or recap, /parents (safety, packing, logistics), /faq. Only build a blog cluster if the team will publish regularly. Cannibalisation: none between / and /day-camp/ if grades 3-6 vs 7-12 are kept distinct."
+ },
+ "category_findings": {
+  "score": 58,
+  "items": [
+   {
+    "severity": "High",
+    "finding": "Unanswered commercial/trust intents: fees, safety, 2027 dates",
+    "file": "src/content/camp.config.ts (FAQ, fees), src/content/render.ts"
+   },
+   {
+    "severity": "High",
+    "finding": "/day-camp/ is 101 words with 'to be announced soon'",
+    "file": "src/content/camp.config.ts / day-camp page"
+   },
+   {
+    "severity": "High",
+    "finding": "Legacy hosts (astrospacecamp.pages.dev, old 2026 www) rank for brand",
+    "file": "DNS/host config, not repo"
+   },
+   {
+    "severity": "Medium",
+    "finding": "No comparison / why-us content",
+    "file": "src/content/camp.config.ts FAQ"
+   },
+   {
+    "severity": "Info",
+    "finding": "Hub-and-spoke not warranted yet",
+    "file": "n/a"
+   }
+  ]
+ }
+}

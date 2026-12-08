@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Launch sitemap for https://www.astrospacecamp.com/ . Deploy as public/sitemap.xml ONLY when the 2027 site replaces the 2026 site.
+     changefreq removed (ignored by Google). lastmod TO CONFIRM: set each to the real date of the last significant content change
+     (e.g. the build/deploy date of the 2027 content), then uncomment. Never use a build timestamp that changes on every deploy. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://www.astrospacecamp.com/</loc>
+    <!-- <lastmod>TO CONFIRM (YYYY-MM-DD)</lastmod> -->
+  </url>
+  <url>
+    <loc>https://www.astrospacecamp.com/day-camp/</loc>
+    <!-- <lastmod>TO CONFIRM (YYYY-MM-DD); update when Day Camp details are published</lastmod> -->
+  </url>
+</urlset>
