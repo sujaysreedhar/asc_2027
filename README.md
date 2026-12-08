@@ -1,6 +1,6 @@
 # Astro Space Camp 2027 website
 
-The official site for Astro Space Camp 2027 (Genex Space × SSERD). The hero renders **the real night sky above the venue (Genex Space, Bengaluru) at 21:00 IST on night one** of the selected batch. Star positions come from the HYG catalogue, and Moon and planet positions are computed for the actual dates in the config.
+The official site for Astro Space Camp 2027 (Genex Space × SSERD). The copy leads with space tech (rockets, satellites, aircraft) and Bengaluru's space industry. Behind it, the hero background is the real night sky above the venue (Genex Space, Bengaluru) at 21:00 IST on the selected batch's first night. Star positions come from the HYG catalogue, and Moon and planet positions are computed for the actual dates in the config.
 
 - Static site: Vite + TypeScript, three.js (`three/webgpu` + TSL, automatic WebGL 2 fallback), GSAP, Lenis
 - Works without JavaScript, with reduced motion, and without WebGL (it shows a still image of the same sky)
@@ -78,8 +78,9 @@ npx playwright install chromium
 
 ## Deploying
 
-`dist/` is a plain static site. `public/_headers` sets long-lived caching for hashed assets on Cloudflare Pages and Netlify. `dist/404.html` is the not-found page: Cloudflare Pages, Netlify and Vercel all serve it, with a 404 status, for any path that doesn't exist. On another host, point its error page at `/404.html`.
+`dist/` is a plain static site. `public/_headers` sets caching and security headers and `public/_redirects` two permanent redirects (Cloudflare and Netlify read both). `dist/404.html` is the not-found page: Cloudflare, Netlify and Vercel all serve it, with a 404 status, for any path that doesn't exist. On another host, point its error page at `/404.html`. The build also writes `dist/llms.txt` from the config.
 
+- **Cloudflare Workers (current host):** Workers Builds, build command `npm run build`, deploy command `npx wrangler deploy`. `wrangler.jsonc` points it at `dist` and sets `not_found_handling` to `404-page`.
 - **Cloudflare Pages:** Framework preset *None*. Build command `npm run build`. Output directory `dist`. Environment variable `NODE_VERSION=22`.
 - **Netlify:** Build command `npm run build`. Publish directory `dist`. Set `NODE_VERSION=22`.
 - **Vercel:** Import the repo. Vite is detected automatically (build `npm run build`, output `dist`). Choose Node 22 in project settings.

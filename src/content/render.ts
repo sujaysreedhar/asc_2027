@@ -1,10 +1,9 @@
 /**
- * BUILD-TIME static renderer: turns camp.config.ts (+ computed ephemeris) into the
- * page's HTML, so every word is readable with JavaScript disabled and is the
- * reduced-motion base. Used by the Vite plugin in vite.config.ts.
+ * BUILD-TIME static renderer: turns camp.config.ts into the page's HTML, so every
+ * word is readable with JavaScript disabled and is the reduced-motion base. Used by
+ * the Vite plugin in vite.config.ts.
  */
 import type { Camp, Photo } from './camp.config.ts'
-import type { BatchEphemeris } from './ephemeris.ts'
 import { photoSizes, PHOTO_WIDTHS } from './photos.gen.ts'
 
 const esc = (s: string) =>
@@ -155,13 +154,13 @@ function preloader(camp: Camp): string {
     <p class="preloader__hud">${camp.brand.ascLogo ? camp.year : esc(camp.name)} · Grades ${g.from}–${g.to} · ${esc(camp.venue.town)}</p>
     <p class="preloader__count"><span class="preloader__t">T</span><span class="preloader__minus">−</span><span class="preloader__num" data-count>10</span></p>
     <div class="preloader__bar"><span data-progress></span></div>
-    <p class="preloader__status" data-status>Aligning star catalogue</p>
+    <p class="preloader__status" data-status>Running pre-flight checks</p>
   </div>
   <div class="preloader__ignition" data-ignition></div>
 </div>`
 }
 
-function hero(camp: Camp, eph: BatchEphemeris[]): string {
+function hero(camp: Camp): string {
   const g = camp.grades
   const batchToggle = camp.batches
     .map(
@@ -180,7 +179,6 @@ function hero(camp: Camp, eph: BatchEphemeris[]): string {
       return `<span data-batch="${b.id}">${p.d} ${MONTHS[p.m - 1].toUpperCase()} ${p.y} · ${camp.sky.nightOneTime} ${camp.sky.timezoneLabel}</span>`
     })
     .join('')
-  const summaries = eph.map((e) => `<span data-batch="${e.id}">${esc(e.summary)}</span>`).join('')
   return `<section class="hero" id="top" aria-labelledby="hero-title">
   <div class="hero__sky" data-sky aria-hidden="true">
     ${camp.batches
@@ -199,7 +197,7 @@ function hero(camp: Camp, eph: BatchEphemeris[]): string {
   <div class="hero__content">
     <h1 class="hero__heading" id="hero-title">
       <span class="eyebrow" data-hero-meta>${esc(camp.name)} <span class="eyebrow__sep">·</span> ${esc(camp.venue.town)} <span class="eyebrow__sep">·</span> ${camp.edition}th year</span>
-      <span class="hero__title" data-hero-title>This is the sky your child will see on night&nbsp;one.</span>
+      <span class="hero__title" data-hero-title>${esc(camp.heroTitle)}</span>
     </h1>
     <p class="hero__sub" data-hero-meta>${esc(camp.heroSubline)}</p>
     <ul class="hero__facts" data-hero-meta>
@@ -209,7 +207,7 @@ function hero(camp: Camp, eph: BatchEphemeris[]): string {
       ${camp.batches.some((b) => b.limitedSeats) ? '<li>Limited seats</li>' : ''}
     </ul>
     <fieldset class="batch-toggle" data-hero-meta>
-      <legend class="batch-toggle__legend">Pick a batch to see its sky</legend>
+      <legend class="batch-toggle__legend">Pick your batch</legend>
       <div class="batch-toggle__track">${batchToggle}</div>
     </fieldset>
     <div class="hero__ctas" data-hero-meta>
@@ -221,8 +219,6 @@ function hero(camp: Camp, eph: BatchEphemeris[]): string {
     <span class="hero__readout-live" data-sky-clock>${readouts}</span>
     <span class="hero__coords">${Math.abs(camp.venue.latitude).toFixed(2)}° N ${camp.venue.longitude.toFixed(2)}° E · ${esc(camp.venue.town)}</span>
   </p>
-  <p class="sr-only" id="sky-summary">Background: the real night sky over the camp. ${summaries}</p>
-  <p class="hero__credit"><span data-sky-mode>Star positions computed for ${esc(camp.venue.town)}</span></p>
 </section>`
 }
 
@@ -240,8 +236,8 @@ function ascent(camp: Camp): string {
   return `<section class="ascent" id="ascent" aria-labelledby="ascent-title">
   <div class="ascent__inner">
     <p class="kicker" data-reveal>Ascent</p>
-    <h2 class="h2" id="ascent-title" data-split>India’s longest-running residential space camp for school students.</h2>
-    <p class="lede" data-reveal>Rockets, satellites, aircraft and astronomy, taught hands-on. Organised by ${esc(camp.organizers[0].name)} × ${esc(camp.organizers[1].name)}: an ${esc(camp.organizers[0].role)} and an ${esc(camp.organizers[1].role)}.</p>
+    <h2 class="h2" id="ascent-title" data-split>Space camp for school students, every year since ${camp.since}.</h2>
+    <p class="lede" data-reveal>Rockets, satellites, aircraft and space science, taught hands-on. Organised by ${esc(camp.organizers[0].name)} × ${esc(camp.organizers[1].name)}: an ${esc(camp.organizers[0].role)} and an ${esc(camp.organizers[1].role)}.</p>
     <ul class="stats" aria-label="Track record">${items}</ul>
     ${films(camp, 'ascent')}
   </div>
@@ -277,8 +273,8 @@ function subjects(camp: Camp): string {
   return `<section class="subjects" id="subjects" aria-labelledby="subjects-title">
   <div class="subjects__head">
     <p class="kicker" data-reveal>What they’ll learn</p>
-    <h2 class="h2" id="subjects-title" data-split>From the runway to the stars.</h2>
-    <p class="lede" data-reveal>An aerospace camp, not just a stargazing one. Four subjects, in order of altitude, each taught the same way: learn it, build it, launch it.</p>
+    <h2 class="h2" id="subjects-title" data-split>From the runway to orbit.</h2>
+    <p class="lede" data-reveal>An aerospace camp: four subjects, in order of altitude, each taught the same way: learn it, build it, launch it.</p>
   </div>
   <ol class="subjects__ladder" data-subjects>${cards}</ol>
   <p class="subjects__across" data-reveal><span>Across all four</span> ${camp.acrossSubjects.map((a) => esc(a)).join(' · ')}</p>
@@ -328,27 +324,15 @@ function dayTheme(camp: Camp, day: Camp['itinerary'][number]): string {
       </div>`
 }
 
-function missionLog(camp: Camp, eph: BatchEphemeris[]): string {
+function missionLog(camp: Camp): string {
   const days = camp.format.days
   const cards: string[] = []
   for (let d = 0; d < days; d++) {
     const day = camp.itinerary[d]
     const perBatch = camp.batches
-      .map((b, bi) => {
+      .map((b) => {
         const date = new Date(Date.parse(`${b.start}T12:00:00Z`) + d * 86_400_000).toISOString().slice(0, 10)
-        const n = eph[bi].nights[d]
-        let sky = ''
-        if (n) {
-          const dark = n.darkMinutesBeforeMidnight
-          sky =
-            dark >= 180
-              ? `Moonless from ${n.astroDark} until moonrise at ${n.moonrise ?? 'dawn'}`
-              : dark > 0
-                ? `${Math.floor(dark / 60) ? Math.floor(dark / 60) + ' h ' : ''}${dark % 60} min of dark sky before moonrise (${n.moonrise})`
-                : `Moon up at dusk, ${Math.round(n.moonIllum * 100)}% lit`
-        } else sky = 'Last day of camp'
-        return `<p class="day__date" data-batch="${b.id}"><time datetime="${date}">${shortDate(date)}</time></p>
-          <p class="day__sky" data-batch="${b.id}"><span class="day__sky-icon" aria-hidden="true"></span>${esc(sky)}</p>`
+        return `<p class="day__date" data-batch="${b.id}"><time datetime="${date}">${shortDate(date)}</time></p>`
       })
       .join('')
     cards.push(`<li class="day" style="--d:${d}">
@@ -361,8 +345,8 @@ function missionLog(camp: Camp, eph: BatchEphemeris[]): string {
   return `<section class="log" id="mission-log" aria-labelledby="log-title">
   <div class="log__head">
     <p class="kicker" data-reveal>Mission log</p>
-    <h2 class="h2" id="log-title" data-split>Nine days, eight nights under a real sky.</h2>
-    <p class="lede" data-reveal>Nine days, two tracks running side by side (${camp.tracks.map((t) => `<b>${esc(t.label)}</b>`).join(' and ')}), splitting only on the four build days. Each night’s darkness and moonrise below is computed for ${esc(camp.venue.town)}.
+    <h2 class="h2" id="log-title" data-split>Nine days, eight nights, one mission.</h2>
+    <p class="lede" data-reveal>Nine days, two tracks running side by side (${camp.tracks.map((t) => `<b>${esc(t.label)}</b>`).join(' and ')}), splitting only on the four build days.
       <span class="log__showing">Showing ${camp.batches.map((b) => `<span data-batch="${b.id}">${esc(b.label)}</span>`).join('')}. <a class="link" href="#top" data-batch-switch>Switch batch</a>.</span></p>
     <ul class="highlights" aria-label="Camp highlights">${highlights}</ul>
     <dl class="tracks" aria-label="The two tracks">${camp.tracks
@@ -382,7 +366,7 @@ function groundStation(camp: Camp): string {
   <div class="ground__head">
     <p class="kicker" data-reveal>Ground station</p>
     <h2 class="h2" id="ground-title" data-split>Mission control is in ${esc(v.town)}.</h2>
-    <p class="lede" data-reveal>The camp is held at ${esc(v.name)} in ${esc(v.area)}, ${esc(v.town)}. It is residential: ${v.accommodation ? `students stay at ${esc(v.accommodation)}` : 'where students stay is being confirmed and will be announced here'}.</p>
+    <p class="lede" data-reveal>${esc(v.town)}${v.townAlt ? ` (${esc(v.townAlt)})` : ''} is the centre of India’s space and aerospace industry. The camp is held in the middle of it, at ${esc(v.name)} in ${esc(v.area)}. It is residential: ${v.accommodation ? `students stay at ${esc(v.accommodation)}` : 'where students stay is being confirmed and will be announced here'}.</p>
   </div>
   <div class="ground__grid">
     <div class="ground__map" data-reveal>
@@ -506,7 +490,7 @@ function crew(camp: Camp): string {
   <div class="crew__head">
     <p class="kicker" data-reveal>Crew</p>
     <h2 class="h2" id="crew-title" data-split>A decade of crews before yours.</h2>
-    <p class="lede" data-reveal>Rockets, gliders, telescopes and a lot of newspaper spacesuits. Photos from previous Astro Space Camps.</p>
+    <p class="lede" data-reveal>Rockets, gliders, telescopes and a lot of newspaper spacesuits. ${camp.testimonials.length ? 'Photos and campers’ own words' : 'Photos'} from previous Astro Space Camps.</p>
   </div>
   ${films(camp, 'crew')}
   ${gallery(camp.photos.wall)}
@@ -588,7 +572,7 @@ function batches(camp: Camp): string {
   <div class="batches__head">
     <p class="kicker" data-reveal>Batches &amp; fees</p>
     <h2 class="h2" id="batches-title" data-split>Choose your mission.</h2>
-    <p class="lede" data-reveal>${camp.batches.some((b) => b.tentative) ? 'Both batches are tentative until the organisers confirm them. ' : 'Both batches are confirmed. '}Same programme, different sky.${camp.batches.some((b) => b.limitedSeats) ? ' Seats are limited.' : ''}</p>
+    <p class="lede" data-reveal>${camp.batches.some((b) => b.tentative) ? 'Both batches are tentative until the organisers confirm them. ' : 'Both batches are confirmed. '}Same programme, two sets of dates.${camp.batches.some((b) => b.limitedSeats) ? ' Seats are limited.' : ''}</p>
   </div>
   <div class="patches">${cards}</div>
   <div class="inclusions" data-reveal>
@@ -628,7 +612,7 @@ function footer(camp: Camp): string {
   return `<footer class="reentry" id="contact" aria-labelledby="footer-title">
   <div class="reentry__glow" aria-hidden="true"></div>
   <div class="reentry__inner">
-    <h2 class="reentry__title" id="footer-title" data-split>See you under the ${esc(camp.venue.town)} sky.</h2>
+    <h2 class="reentry__title" id="footer-title" data-split>Ready for liftoff?</h2>
     <div class="reentry__ctas">
       <a class="btn btn--ignite btn--lg" href="${esc(registerHref(camp).href)}"${ext(true)} data-magnetic data-register>${registerVerb(camp)} ${icon.arrow}</a>
       <a class="btn btn--ghost btn--lg" href="${esc(whatsappHref(camp, `Hi! I have a question about ${camp.name}.`))}"${ext(true)}>${icon.whatsapp} ${esc(camp.contact.whatsappDisplay)}</a>
@@ -671,10 +655,10 @@ function floatingWhatsApp(camp: Camp): string {
 /** Node id for an organiser in the structured data, e.g. https://www.astrospacecamp.com/#org-genex-space */
 const orgId = (camp: Camp, o: { name: string }) => `${camp.site.url}/#org-${o.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
 
-export function renderHead(camp: Camp, eph: BatchEphemeris[]): string {
+export function renderHead(camp: Camp): string {
   const s = camp.site
   const og = s.url + s.ogImage
-  const events = camp.batches.map((b, i) => {
+  const events = camp.batches.map((b) => {
     // An early-bird Offer (valid until the batch's deadline) and a regular Offer per track; tracks with
     // identical prices are merged. No price set means no offers key at all.
     const availability = b.limitedSeats ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock'
@@ -694,10 +678,13 @@ export function renderHead(camp: Camp, eph: BatchEphemeris[]): string {
     const offers = trackOffers.length ? { offers: trackOffers } : {}
     return {
       '@type': 'Event',
+      '@id': `${s.url}/#event-${b.id}`,
+      url: `${s.url}/`,
       name: `${camp.name}: ${b.label}${b.tentative ? ' (tentative dates)' : ''}`,
-      description: `${b.tentative ? 'Tentative dates, to be confirmed by the organisers. ' : ''}Residential ${camp.format.days}-day space camp for students in Grades ${camp.grades.from}–${camp.grades.to}: ${camp.disciplines.map((d) => d.title.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' and $1')}. ${eph[i].summary}`,
-      startDate: `${b.start}T09:00:00${camp.sky.utcOffset}`,
-      endDate: `${b.end}T17:00:00${camp.sky.utcOffset}`,
+      description: `${b.tentative ? 'Tentative dates, to be confirmed by the organisers. ' : ''}Residential ${camp.format.days}-day space camp for students in Grades ${camp.grades.from}–${camp.grades.to}: ${camp.disciplines.map((d) => d.title.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`,
+      // Dates only: daily start and end times aren't confirmed, so none are published.
+      startDate: b.start,
+      endDate: b.end,
       // schema.org has no "tentative" status; EventScheduled + explicit description/name is the closest honest encoding.
       eventStatus: 'https://schema.org/EventScheduled',
       eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
@@ -748,7 +735,15 @@ export function renderHead(camp: Camp, eph: BatchEphemeris[]): string {
       author: org ? { '@id': orgId(camp, org) } : { '@type': 'Organization', name: v.by },
     }
   })
-  const graph = { '@context': 'https://schema.org', '@graph': [...orgs, ...events, ...faqPage, ...videos] }
+  const website = {
+    '@type': 'WebSite',
+    '@id': `${s.url}/#website`,
+    url: `${s.url}/`,
+    name: camp.shortName,
+    inLanguage: s.locale.replace('_', '-'),
+    publisher: camp.organizers.map((o) => ({ '@id': orgId(camp, o) })),
+  }
+  const graph = { '@context': 'https://schema.org', '@graph': [website, ...orgs, ...events, ...faqPage, ...videos] }
   // Batch visibility without JS: the hero radios drive every [data-batch] element via :has().
   const batchCss = camp.batches
     .map(
@@ -766,13 +761,13 @@ export function renderHead(camp: Camp, eph: BatchEphemeris[]): string {
     <link rel="canonical" href="${esc(s.url)}/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="${esc(camp.shortName)}">
-    <meta property="og:title" content="${esc(camp.name)}: the sky your child will see on night one">
+    <meta property="og:title" content="${esc(camp.name)}: ${esc(camp.heroTitle)}">
     <meta property="og:description" content="${esc(s.description)}">
     <meta property="og:url" content="${esc(s.url)}/">
     <meta property="og:image" content="${esc(og)}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="The real night sky over ${esc(camp.venue.town)} on night one of ${esc(camp.name)}">
+    <meta property="og:image:alt" content="${esc(camp.name)}: ${esc(camp.heroTitle)}">
     <meta property="og:locale" content="${esc(s.locale)}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#05070d">
@@ -780,17 +775,17 @@ export function renderHead(camp: Camp, eph: BatchEphemeris[]): string {
     <style>@supports not selector(:has(a)){${firstHide}{display:none}}${batchCss}${posterCss}</style>`
 }
 
-export function renderBody(camp: Camp, eph: BatchEphemeris[]): string {
+export function renderBody(camp: Camp): string {
   return [
     `<a class="skip-link" href="#main">Skip to content</a>`,
     preloader(camp),
     header(camp),
     `<main id="main" tabindex="-1">`,
-    hero(camp, eph),
+    hero(camp),
     ascent(camp),
     subjects(camp),
     lbl(camp),
-    missionLog(camp, eph),
+    missionLog(camp),
     groundStation(camp),
     crew(camp),
     batches(camp),
@@ -813,8 +808,30 @@ export function renderDayCampHead(camp: Camp): string {
   const description = `A ${dc.label.toLowerCase()} for Grades ${dc.grades.from}–${dc.grades.to} is coming from ${camp.shortName}. Message us on WhatsApp to hear first when dates, venue and fees are out. Grades ${camp.grades.from}–${camp.grades.to}: residential camp.`
   // The share card (og.jpg) carries the residential camp's headline, so this page shares the plain sky poster instead.
   const og = `${s.url}/posters/sky-${camp.batches[0].id}-1600.jpg`
+  const graph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${dayCampUrl(camp)}#webpage`,
+        url: dayCampUrl(camp),
+        name: title,
+        inLanguage: s.locale.replace('_', '-'),
+        isPartOf: { '@id': `${s.url}/#website` },
+        breadcrumb: { '@id': `${dayCampUrl(camp)}#breadcrumb` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${dayCampUrl(camp)}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: camp.name, item: `${s.url}/` },
+          { '@type': 'ListItem', position: 2, name: dc.label, item: dayCampUrl(camp) },
+        ],
+      },
+    ],
+  }
   return `<title>${esc(title)}</title>
-    <meta name="description" content="${esc(description)}">
+    <meta name="description" content="${esc(description)}">${dc.indexable ? '' : '\n    <meta name="robots" content="noindex">'}
     <link rel="canonical" href="${esc(dayCampUrl(camp))}">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="${esc(camp.shortName)}">
@@ -827,7 +844,8 @@ export function renderDayCampHead(camp: Camp): string {
     <meta property="og:image:alt" content="The night sky, rendered star by star">
     <meta property="og:locale" content="${esc(s.locale)}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="theme-color" content="#05070d">`
+    <meta name="theme-color" content="#05070d">
+    <script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>`
 }
 
 /** The first batch's sky poster as a still hero background, for the simple pages (Day Camp, 404). */
@@ -926,4 +944,33 @@ export function renderNotFoundBody(camp: Camp): string {
   </section>
 </main>
 ${pageFooter(camp)}`
+}
+
+// ───────────────────────────────── llms.txt ─────────────────────────────────
+
+/** A plain-text summary for AI assistants (llmstxt.org), built from the same config as the pages. Fees stay out until confirmed. */
+export function renderLlmsTxt(camp: Camp): string {
+  const s = camp.site
+  const v = camp.venue
+  const dc = camp.dayCamp
+  const orgs = camp.organizers.map((o) => `${'fullName' in o ? `${o.name} (${o.fullName})` : o.name}, ${o.role}`).join('; ')
+  return [
+    `# ${camp.name}`,
+    '',
+    `> A residential space exploration experience for school students in Grades ${camp.grades.from}–${camp.grades.to}: ${camp.format.days} days and ${camp.format.nights} nights of ${camp.disciplines.map((d) => d.title.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' and $1')} at ${v.name}, ${v.area}, ${v.town}${v.townAlt ? ` (${v.townAlt})` : ''}. Held every year since ${camp.since}.`,
+    '',
+    `Organised by ${orgs}.`,
+    '',
+    '## Dates',
+    ...camp.batches.map((b) => `- ${b.label}: ${formatRange(b.start, b.end)}${b.tentative ? ' (tentative)' : ''}`),
+    '',
+    '## Pages',
+    `- [${camp.name}](${s.url}/): programme, day-by-day itinerary, venue, batches, fees, FAQ and registration`,
+    `- [${dc.label} for Grades ${dc.grades.from}–${dc.grades.to}](${s.url}${dc.path}): ${dc.status.toLowerCase()}`,
+    '',
+    '## Contact',
+    `- Phone and WhatsApp: ${camp.contact.whatsappDisplay}`,
+    ...(camp.contact.email ? [`- Email: ${camp.contact.email}`] : []),
+    '',
+  ].join('\n')
 }

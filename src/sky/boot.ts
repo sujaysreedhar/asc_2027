@@ -41,8 +41,8 @@ export async function bootSky(tier: SkyTier, progress: Progress | null, labelExc
   const labels = document.querySelector<HTMLElement>('[data-sky-labels]')
   if (!container || !labels) throw new Error('sky: [data-sky] / [data-sky-labels] missing from the hero')
   progress?.add('sky-code', 2, 'Loading flight software')
-  progress?.add('sky-assets', 3, 'Aligning star catalogue')
-  progress?.add('sky-gpu', 1, 'Plotting tonight’s sky')
+  progress?.add('sky-assets', 3, 'Running pre-flight checks')
+  progress?.add('sky-gpu', 1, 'Arming the launch pad')
   try {
     const mod = await (progress ? progress.track('sky-code', import('./scene.ts')) : import('./scene.ts'))
     const params = new URLSearchParams(location.search)
@@ -60,8 +60,6 @@ export async function bootSky(tier: SkyTier, progress: Progress | null, labelExc
     })
     progress?.set('sky-assets', 1)
     progress?.set('sky-gpu', 1)
-    const mode = document.querySelector('[data-sky-mode]')
-    if (mode) mode.textContent = `Live sky computed for ${camp.venue.town}`
     return sky
   } catch (err) {
     // Fail loudly in the console, gracefully on screen: the poster of the same sky stays.
