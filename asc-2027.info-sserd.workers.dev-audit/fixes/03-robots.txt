@@ -1,0 +1,7 @@
+# OPTIONAL. Replace public/robots.txt only if you want to state an AI-use preference.
+# Content-Signal is a Cloudflare/IETF-draft preference (checked 2026-09-23), not enforcement.
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+
+Sitemap: https://www.astrospacecamp.com/sitemap.xml

@@ -1,0 +1,18 @@
+{"category":"geo","score":74,"dimensions":{"citability":78,"structural_readability":82,"multi_modal":80,"authority_brand":55,"technical_accessibility":80},
+"ai_crawlers":{"robots":"User-agent * Allow /","search_bots_allowed":["OAI-SearchBot","Claude-SearchBot","PerplexityBot","Googlebot","Applebot"],"training_bots_allowed_by_default":["GPTBot","ClaudeBot","CCBot","Google-Extended","Applebot-Extended","cohere-ai"],"ua_spoof_http":{"OAI-SearchBot":200,"ClaudeBot":200,"PerplexityBot":200}},
+"llms_txt":{"status":"missing_soft_404_returns_homepage_html","rsl":"none"},
+"assistant_visibility":{"source":"Search & Entity Grounding Check (WebSearch Proxy)","not_live_assistant_snapshot":true,"recheck_date":"2027-01-06","queries":[
+{"query":"space camp in Bangalore for students","query_type":"category","appeared":"partial","domain_cited":false,"sources_cited":["slideshare.net","astrospacecamp.pages.dev","scholasticworld.blogspot.com","school.noticebard.com"],"factual_errors":"Agastya/Kuppam, no 2026/2027 schedule"},
+{"query":"residential space camp India 2027","query_type":"category","appeared":"partial","domain_cited":false,"sources_cited":["iist.ac.in","isro.gov.in","astrospacecamp.pages.dev","scholasticworld.blogspot.com"],"factual_errors":"2025 Agastya dates; no 2027"},
+{"query":"Astro Space Camp Genex Space","query_type":"brand","appeared":"yes","domain_cited":false,"sources_cited":["astrospacecamp.pages.dev","yourstory.com","sserd.org","isset.space"],"factual_errors":"2025 dates, Agastya campus"},
+{"query":"summer camp astronomy rocketry Bengaluru grades 7-12","query_type":"use-case","appeared":"yes","domain_cited":false,"sources_cited":["scholasticworld.blogspot.com","slideshare.net","school.noticebard.com"],"factual_errors":"8-16 May 2026 dates, past"},
+{"query":"SSERD Astro Space Camp","query_type":"brand","appeared":"yes","domain_cited":false,"sources_cited":["sserd.org","astrospacecamp.pages.dev"],"factual_errors":"2025 dates; ISSET/NASA name noise"}]},
+"offsite_entity":{"fact_contradictions":["Venue Kuppam/Agastya vs HSR Layout Bengaluru","Dates 22-28 Jun 2026 vs 8-16 May 2026 vs 2025 vs 2027","Organiser Agastya vs Genex Space x SSERD","Grades 6-12 vs 7-12","ISSET London same-name event","www vs non-www canonical; www sitemap 404; astrospacecamp.pages.dev stale"],
+"matrix_file":"findings/geo.md"},
+"findings":[
+{"severity":"High","title":"Stale conflicting entity facts on astrospacecamp.com (CSR shell), pages.dev and third-party listings","fix":"Launch swap + 301 pages.dev + update listings"},
+{"severity":"High","title":"No sameAs in Organization JSON-LD","file":"src/content/render.ts"},
+{"severity":"Medium","title":"Dates/venue not in a literal prose answer; fees/safety/accommodation all TBC","file":"src/content/camp.config.ts"},
+{"severity":"Medium","title":"/llms.txt and unknown paths return 200 homepage (soft 404)","file":"host config"},
+{"severity":"Low","title":"ISRO partner claims unlinked; ISSET name collision","file":"src/content/camp.config.ts"},
+{"severity":"Info","title":"No Cloudflare UA-level AI bot blocking detected; static HTML readable without JS"}]}

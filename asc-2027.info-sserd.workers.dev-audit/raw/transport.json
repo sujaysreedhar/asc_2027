@@ -1,0 +1,189 @@
+{
+  "url": "https://asc-2027.info-sserd.workers.dev/",
+  "host": "asc-2027.info-sserd.workers.dev",
+  "tls": {
+    "host": "asc-2027.info-sserd.workers.dev",
+    "port": 443,
+    "connected_ip": "104.21.70.216",
+    "verified": true,
+    "verify_error": null,
+    "verify_code": null,
+    "certificate_read": true,
+    "subject": {
+      "common_name": "info-sserd.workers.dev",
+      "organization": null
+    },
+    "issuer": {
+      "common_name": "WE1",
+      "organization": "Google Trust Services"
+    },
+    "not_before": "2026-11-25T15:46:00Z",
+    "not_after": "2027-02-23T16:44:26Z",
+    "days_until_expiry": 78,
+    "expired": false,
+    "not_yet_valid": false,
+    "san": [
+      "info-sserd.workers.dev",
+      "*.info-sserd.workers.dev"
+    ],
+    "san_count": 2,
+    "covers_host": true,
+    "sibling_host": "www.asc-2027.info-sserd.workers.dev",
+    "covers_sibling": false,
+    "protocol": "TLSv1.3",
+    "cipher": "TLS_AES_256_GCM_SHA384",
+    "cipher_bits": 256
+  },
+  "headers": {
+    "url": "https://asc-2027.info-sserd.workers.dev/",
+    "status": 200,
+    "https": true,
+    "hsts": {
+      "present": false,
+      "value": null,
+      "max_age": null,
+      "include_subdomains": false,
+      "preload": false,
+      "meets_preload_requirements": false,
+      "preload_gaps": [
+        "No Strict-Transport-Security header."
+      ],
+      "preload_scope_note": "Covers the header directives, the certificate and the same-host HTTP redirect when those sections ran. Not checked: that every subdomain serves HTTPS, and that this host is the registrable domain the preload list requires.",
+      "issues": [
+        "Strict-Transport-Security was not sent."
+      ]
+    },
+    "csp": {
+      "present": false,
+      "report_only": false,
+      "policies": 0,
+      "issues": [
+        "Content-Security-Policy was not sent."
+      ]
+    },
+    "x_content_type_options": {
+      "present": false,
+      "value": null,
+      "ok": false
+    },
+    "framing": {
+      "x_frame_options": null,
+      "frame_ancestors": false,
+      "ok": false
+    },
+    "referrer_policy": {
+      "present": false,
+      "value": null,
+      "ok": false
+    },
+    "permissions_policy": {
+      "present": false,
+      "feature_policy_present": false
+    },
+    "cookies": []
+  },
+  "redirects": {
+    "http_to_https": {
+      "checked_url": "http://asc-2027.info-sserd.workers.dev/",
+      "redirects_to_https": false,
+      "one_hop": false,
+      "first_hop_status": null,
+      "first_hop_target": null,
+      "first_hop_same_host": null,
+      "permanent": null,
+      "hops": 0,
+      "final_url": "http://asc-2027.info-sserd.workers.dev/",
+      "error": null
+    },
+    "www": {
+      "host": "asc-2027.info-sserd.workers.dev",
+      "sibling_host": "www.asc-2027.info-sserd.workers.dev",
+      "host_final_url": "https://asc-2027.info-sserd.workers.dev/",
+      "sibling_final_url": null,
+      "sibling_resolves": true,
+      "sibling_tls_error": true,
+      "same_final_url": null,
+      "error": "SSLError: HTTPSConnectionPool(host='www.asc-2027.info-sserd.workers.dev', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1032)')))"
+    }
+  },
+  "findings": [
+    {
+      "id": "http-no-https-redirect",
+      "severity": "High",
+      "message": "The http:// address does not redirect to https://.",
+      "evidence": {
+        "checked_url": "http://asc-2027.info-sserd.workers.dev/",
+        "first_hop_status": null,
+        "first_hop_target": null,
+        "hops": 0,
+        "final_url": "http://asc-2027.info-sserd.workers.dev/"
+      }
+    },
+    {
+      "id": "tls-sibling-not-covered",
+      "severity": "Medium",
+      "message": "The www or non-www counterpart fails its HTTPS request with a certificate or TLS error, and this host's certificate does not cover it.",
+      "evidence": {
+        "sibling_host": "www.asc-2027.info-sserd.workers.dev",
+        "error": "SSLError: HTTPSConnectionPool(host='www.asc-2027.info-sserd.workers.dev', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1032)')))"
+      }
+    },
+    {
+      "id": "hsts-missing",
+      "severity": "Medium",
+      "message": "The HTTPS response does not send a Strict-Transport-Security header.",
+      "evidence": {}
+    },
+    {
+      "id": "csp-missing",
+      "severity": "Low",
+      "message": "No Content-Security-Policy header is sent.",
+      "evidence": {}
+    },
+    {
+      "id": "nosniff-missing",
+      "severity": "Low",
+      "message": "X-Content-Type-Options is not set to nosniff.",
+      "evidence": {
+        "value": null
+      }
+    },
+    {
+      "id": "clickjacking-protection-missing",
+      "severity": "Low",
+      "message": "The effective response headers do not restrict framing to specific origins.",
+      "evidence": {
+        "x_frame_options": null
+      }
+    },
+    {
+      "id": "www-sibling-unreachable",
+      "severity": "Info",
+      "message": "The www or non-www counterpart of the host did not answer.",
+      "evidence": {
+        "sibling_host": "www.asc-2027.info-sserd.workers.dev",
+        "error": "SSLError: HTTPSConnectionPool(host='www.asc-2027.info-sserd.workers.dev', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1032)')))"
+      }
+    },
+    {
+      "id": "referrer-policy-missing",
+      "severity": "Info",
+      "message": "No Referrer-Policy header is sent, so the browser default applies.",
+      "evidence": {}
+    },
+    {
+      "id": "permissions-policy-missing",
+      "severity": "Info",
+      "message": "No Permissions-Policy header is sent.",
+      "evidence": {}
+    }
+  ],
+  "summary": {
+    "Critical": 0,
+    "High": 1,
+    "Medium": 2,
+    "Low": 3,
+    "Info": 3,
+    "total": 9
+  }
+}

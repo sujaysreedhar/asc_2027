@@ -1,0 +1,9 @@
+{"category":"Performance","data_type":"lab_only","score":72,"lighthouse_mobile":{"/":69,"/day-camp/":96,"version":"13.5.0"},
+"cwv_lab":{"lcp":{"element":"h1.hero__title","desktop_ms":328,"mobile_throttled_ms":4532,"note":"mobile run had TTFB 2.9s"},"cls":{"mobile":0.006,"desktop":0.0004,"status":"pass"},"inp":{"status":"unmeasured","risk":"medium"}},
+"weight":{"initial_kb_approx":330,"scene_chunk_kb":233,"mobile_total_kb_after_scroll":1408,"desktop_total_kb_after_scroll":1980},
+"findings":[
+{"severity":"High","title":"No cache headers for /photos/*, /brand/*, favicon, og.jpg (max-age=0 must-revalidate)","file":"public/_headers"},
+{"severity":"Medium","title":"INP risk: repeated 50-120ms long tasks while scrolling plus scene init task (software GL lab, verify on device)","file":"src/motion/sections.ts, src/sky/scene.ts, src/sky/boot.ts"},
+{"severity":"Medium","title":"Preloader holds first-visit users ~3-6s","file":"src/motion/preloader.ts"},
+{"severity":"Low","title":"Second hero poster loaded eagerly (~37KB)","file":"src/content/render.ts"},
+{"severity":"Low","title":"1600w gallery photos 75-170KB on phones","file":"src/content/render.ts"}]}

@@ -145,17 +145,6 @@ function subjects() {
     .from($$('.subject__icon path, .subject__icon circle', ladder), { drawSVG: '0%', duration: 1.4, stagger: 0.04, ease: 'power2.inOut' }, '-=0.9')
 }
 
-function groundStation() {
-  const route = $<SVGPathElement>('.map__route')
-  if (route) gsap.from(route, { drawSVG: '0%', duration: 2.2, ease: 'power2.inOut', scrollTrigger: { trigger: route, start: 'top 80%', once: true } })
-  const pulse = $('.map__pulse')
-  if (pulse)
-    gsap.fromTo(pulse, { scale: 1, opacity: 0.9 }, {
-      scale: 2.6, opacity: 0, duration: 2.4, ease: 'power2.out', repeat: -1,
-      scrollTrigger: { trigger: pulse, start: 'top bottom', end: 'bottom top', toggleActions: 'play pause resume pause' },
-    })
-}
-
 /** Batch cards rise; the selected batch's highlight Flips from card to card (continuity with the hero toggle). */
 function patches() {
   const cards = $$('.patch')
@@ -227,7 +216,6 @@ export async function buildSections() {
   })
   await yieldToMain()
   subjects()
-  groundStation()
   patches()
   reentry()
   ScrollTrigger.sort()

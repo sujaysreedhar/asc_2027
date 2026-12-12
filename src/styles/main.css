@@ -322,19 +322,26 @@ main:focus-visible { outline: none; }
 }
 .sky-label.is-visible { opacity: 0.86; }
 .sky-label::before { content: ''; width: 14px; height: 1px; background: currentColor; opacity: 0.7; }
-.sky-label--con { color: var(--c-telemetry); font-weight: 500; letter-spacing: 0.24em; }
-.sky-label--con::before { display: none; }
+.sky-label--site { color: var(--c-ignite-hi); letter-spacing: 0.24em; }
+.sky-label--sat { color: var(--c-telemetry); font-weight: 500; }
 .hero__scrim {
   position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
     linear-gradient(to top, rgb(5 7 13 / 0.94) 0%, rgb(5 7 13 / 0.78) 30%, rgb(5 7 13 / 0.25) 58%, rgb(5 7 13 / 0) 75%),
     linear-gradient(to bottom, rgb(5 7 13 / 0.6), transparent 18%);
 }
+/* The view behind stays put while the hero scrolls away, so the scrim's dark bottom edge fades out
+   below the hero instead of stopping in a hard line over Earth. */
+.hero__scrim::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 45vh;
+  background: linear-gradient(to bottom, rgb(5 7 13 / 0.94), rgb(5 7 13 / 0));
+}
 @media (min-width: 64em) {
   .hero__scrim { background:
     linear-gradient(to right, rgb(5 7 13 / 0.72) 0%, rgb(5 7 13 / 0.35) 38%, rgb(5 7 13 / 0) 58%),
     linear-gradient(to top, rgb(5 7 13 / 0.9) 0%, rgb(5 7 13 / 0.55) 26%, rgb(5 7 13 / 0) 55%),
     linear-gradient(to bottom, rgb(5 7 13 / 0.6), transparent 18%); }
+  .hero__scrim::after { background: linear-gradient(to bottom, rgb(5 7 13 / 0.9), rgb(5 7 13 / 0)); }
 }
 .hero__content { position: relative; display: grid; gap: clamp(14px, 2.2vh, 22px); max-width: 780px; }
 .eyebrow { font: 600 0.78rem/1.3 var(--f-display); font-stretch: 80%; letter-spacing: 0.22em; text-transform: uppercase; color: var(--c-telemetry); }
@@ -539,21 +546,16 @@ main:focus-visible { outline: none; }
 
 /* ---------- Ground station (calm) ---------- */
 .ground { background: var(--c-surface); }
-.ground__grid { display: grid; gap: clamp(28px, 4vw, 56px); }
-.ground__map { border: 1px solid var(--c-line); border-radius: var(--radius); padding: 16px; background: var(--c-base); align-self: start; }
-.ground__map svg { width: 100%; height: auto; }
-.ground__mapnote { font-size: 0.76rem; color: var(--c-muted); margin-top: 8px; }
-.map__grid { stroke: rgb(163 174 198 / 0.08); stroke-width: 1; }
-.map__route { fill: none; stroke: var(--c-telemetry); stroke-width: 2; stroke-dasharray: 6 6; }
-.map__rail { fill: none; stroke: var(--c-muted); stroke-width: 2; stroke-dasharray: 1 5; stroke-linecap: round; }
-.map__node circle { fill: var(--c-base); stroke: var(--c-ink); stroke-width: 2; }
-.map__node--camp circle { fill: var(--c-ignite); stroke: none; }
-.map__pulse { fill: none !important; stroke: var(--c-ignite) !important; stroke-width: 1.5 !important; transform-box: fill-box; transform-origin: center; }
-.map__node text { fill: var(--c-ink); font: 600 15px var(--f-display); }
-.map__node .map__sub, .map__note { fill: var(--c-muted); font: 500 12px var(--f-text); }
-.map__compass path { fill: var(--c-muted); }
-.map__compass text { fill: var(--c-muted); font: 600 11px var(--f-display); }
-.map__city { fill: rgb(124 196 255 / 0.05); stroke: rgb(124 196 255 / 0.22); stroke-width: 1; stroke-dasharray: 3 5; }
+.ground__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); }
+.ground__map { border: 1px solid var(--c-line); border-radius: var(--radius); background: var(--c-base); align-self: start; }
+.ground__map-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; padding: 14px 16px; }
+.ground__map-bar strong { display: block; font: 650 1.12rem/1.25 var(--f-display); }
+.ground__map-bar span { display: block; color: var(--c-muted); font-size: 0.86rem; }
+.ground__map-frame {
+  display: block; width: 100%; height: clamp(300px, 38vw, 440px); border: 0;
+  border-radius: 0 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px);
+}
+.ground__map-frame:focus-visible { outline-offset: -3px; }
 .facts { display: grid; gap: 0; border-top: 1px solid var(--c-line); }
 .fact { display: grid; gap: 6px; padding: 20px 0; border-bottom: 1px solid var(--c-line); }
 .fact dt { font: 600 0.78rem/1 var(--f-display); font-stretch: 80%; letter-spacing: 0.2em; text-transform: uppercase; color: var(--c-telemetry); }
@@ -563,7 +565,7 @@ main:focus-visible { outline: none; }
 .ticks li::before { content: ''; flex: none; width: 10px; height: 6px; border-left: 1.5px solid var(--c-ignite); border-bottom: 1.5px solid var(--c-ignite); transform: rotate(-45deg) translateY(-2px); }
 .ticks--grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px 24px; }
 @media (min-width: 64em) {
-  .ground__grid { grid-template-columns: 1fr 1.1fr; }
+  .ground__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
   .fact { grid-template-columns: 180px 1fr; gap: 24px; }
 }
 
@@ -684,10 +686,16 @@ html:has(.viewer[open]) { overflow: hidden; }
 .film__kicker { font: 600 0.78rem/1 var(--f-display); font-stretch: 80%; letter-spacing: 0.2em; text-transform: uppercase; color: var(--c-telemetry); }
 .film__title { font: 700 clamp(1.35rem, 1vw + 1rem, 1.9rem)/1.1 var(--f-display); font-stretch: 105%; letter-spacing: -0.01em; }
 .film__caption { color: var(--c-muted); }
-@media (min-width: 64em) {
+@media (min-width: 48em) {
+  .films--crew { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .films--crew .film--landscape { grid-column: 1 / -1; }
+}
+@media (min-width: 80em) {
   .films--crew { display: flex; align-items: flex-start; gap: clamp(24px, 3vw, 40px); }
   .films--crew .film { flex: var(--ar) 1 0; }
   .films--crew .film--vertical .film__frame { width: 100%; }
+}
+@media (min-width: 64em) {
   .films--ascent .film { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 48px); align-items: center; }
   .films--ascent .film__title { font-size: clamp(1.8rem, 1.6vw + 1rem, 2.6rem); }
 }

@@ -1,9 +1,9 @@
 # Astro Space Camp 2027 website
 
-The official site for Astro Space Camp 2027 (Genex Space × SSERD). The copy leads with space tech (rockets, satellites, aircraft) and Bengaluru's space industry. Behind it, the hero background is the real night sky above the venue (Genex Space, Bengaluru) at 21:00 IST on the selected batch's first night. Star positions come from the HYG catalogue, and Moon and planet positions are computed for the actual dates in the config.
+The official site for Astro Space Camp 2027 (Genex Space × SSERD). The copy leads with space tech (rockets, satellites, aircraft) and Bengaluru's space industry. Behind it, the hero background is a live 3D view of Earth at night from orbit: India's city lights, dawn breaking on the limb, and a launch arc rising from the venue (Genex Space, Bengaluru) into orbit. Each batch flies its own launch, and scrolling climbs away from Earth. It is stylised, not a map.
 
 - Static site: Vite + TypeScript, three.js (`three/webgpu` + TSL, automatic WebGL 2 fallback), GSAP, Lenis
-- Works without JavaScript, with reduced motion, and without WebGL (it shows a still image of the same sky)
+- Works without JavaScript, with reduced motion, and without WebGL (it shows a still image of the same view)
 - Everything editable lives in **one file**: `src/content/camp.config.ts`
 - Three pages: the camp site (`/`), the Day Camp page for Grades 3–6 (`/day-camp/`) and a not-found page (`404.html`)
 
@@ -37,13 +37,13 @@ Open **`src/content/camp.config.ts`**. Every value is commented. Common edits:
 
 | To change… | Edit in `camp.config.ts` | Notes |
 |---|---|---|
-| Batch dates | `batches[].start`, `batches[].end` (`'YYYY-MM-DD'`) | The hero sky, itinerary dates, moonrise times, batch cards and search-engine data all update. **Re-render posters** (below). |
+| Batch dates | `batches[].start`, `batches[].end` (`'YYYY-MM-DD'`) | The hero readout, itinerary dates, batch cards and search-engine data all update. |
 | "Tentative" badge | `batches[].tentative: false` | Removes the badge everywhere and from the schema.org data |
 | Fees | Per track: `tracks[].earlyBird.amount`, `tracks[].regular.amount` (numbers, e.g. `48000`) | When both tracks cost the same, each batch card shows one table. While every amount is `null`, the site shows "TBD / Fees announcing soon" and publishes no price to search engines. Shown as ₹48,000. |
 | Early-bird deadline | Per batch: `batches[].earlyBirdUntil` (`'YYYY-MM-DD'`) | After the date, visitors' browsers strike the early-bird price through; rebuild to drop it from the HTML |
 | "Limited seats" badge | `batches[].limitedSeats` | |
 | Schedule link | `batches[].scheduleUrl` | While `null`, the card links to the itinerary on this page. Only link a document anyone can open |
-| Venue, accommodation, pickup | `venue` (`accommodation`, `pickup`: `null` shows "To be confirmed") | Changing `latitude`/`longitude` moves the sky: **re-render posters** (below) |
+| Venue and accommodation | `venue` (`accommodation`: `null` shows "To be confirmed") | Changing `latitude`/`longitude` moves the hero's launch site: **re-render posters** (below) |
 | Register link | `links.register` (or per batch: `batches[].registerUrl`) | While `null`, Register opens WhatsApp with a pre-filled message |
 | Pay link | `links.pay` | Adds a "Pay now" button to each batch card |
 | WhatsApp / phone | `contact.whatsapp` (digits only, with 91), `contact.whatsappDisplay`, `contact.phone` (for tap-to-call) | |
@@ -58,13 +58,15 @@ Open **`src/content/camp.config.ts`**. Every value is commented. Common edits:
 | Photos | `photos.learn/build/launch`, `photos.wall[]` | Put the file in `photos-original/`, run `npm run photos`, then list its name without the extension and write descriptive `alt` text. The first three wall entries are gallery highlights. Stage photos also have a `caption`. |
 | Films | `videos[]` (`youtubeId`, `title`, `caption`, `by`, `poster`, `aspect`, `section`, `uploadDate`, `duration`) | Click-to-play: nothing loads from YouTube until someone presses play. `aspect: 'vertical'` for Shorts. `section: 'crew'` films sit side by side above the gallery, `'ascent'` under the track record. Save the video's thumbnail in `photos-original/` as the `poster` and run `npm run photos` |
 | Day Camp page | `dayCamp` | `status` is the "Details to be announced soon" line; `photo` is shown under it |
-| Live 3D sky on phones | `sky.liveOnMobile` | `false` serves the still image of the same sky to phones (see NOTES.md §5) |
+| Hero launches | `batches[].launchHeading`, `batches[].orbitKm` | The heading each batch's launch arc leaves the venue on, and its orbit's height. **Re-render posters** (below). |
+| Hero view height | `sky.viewAltitudeKm` | How high above Earth the hero's view starts. **Re-render posters** (below). |
+| Live 3D view on phones | `sky.liveOnMobile` | `false` serves the still image of the same view to phones (see NOTES.md §5) |
 
 After editing, run `npm run build` (or just save if `npm run dev` is running; the dev server restarts itself).
 
-### When you change dates: re-render the sky posters
+### When you change the hero: re-render the posters
 
-The still images of the sky (used for no-WebGL, reduced motion, JS off, slow phones) and the social-share image are rendered from the live sky. After changing dates or `skyViewAzimuth`:
+The still images of the hero (used for no-WebGL, reduced motion, JS off, slow phones) and the social-share image are rendered from the live view. After changing the venue's coordinates, `launchHeading`, `orbitKm`, `viewAltitudeKm` or the headline:
 
 ```bash
 npm run release
@@ -103,9 +105,9 @@ Before going live, update `site.url` in the config if the domain isn't `https://
 
 ## Test switches (append to the URL)
 
-- `?nosky`: skip the live sky (poster only), the no-WebGL experience
+- `?nosky`: skip the live 3D view (poster only), the no-WebGL experience
 - `?webgl`: force three.js's WebGL 2 backend even where WebGPU exists
-- `?poster=batch-2`: sky only, used by the poster renderer; add `&og` for the share card
+- `?poster=batch-2`: the 3D view only, used by the poster renderer; add `&og` for the share card
 
 ## How it's built
 
@@ -114,9 +116,9 @@ src/
   content/camp.config.ts   ← all editable content
   content/render.ts        ← turns the config into static HTML at build time (JS-off readable), all three pages
   content/photos.gen.ts    ← photo sizes, generated by npm run photos
-  content/ephemeris.ts     ← Moon/planets/moonrise per batch, computed at build time
-  sky/astro.ts             ← sidereal time, precession, horizon transform (verified)
-  sky/scene.ts             ← the WebGL sky (TSL shaders), lazy-loaded after first paint
+  sky/scene.ts             ← the hero's Earth-from-orbit view (TSL shaders), lazy-loaded after first paint
+  sky/telemetry.ts         ← the hero readout's altitude and orbital speed
+  sky/astro.ts             ← star-catalogue coordinates (and the verified sky maths kept from the 2026 hero)
   sky/boot.ts              ← device tiering + fallback to the poster
   motion/*                 ← Lenis + ScrollTrigger choreography, countdown, hero
   ui/basics.ts             ← menu, FAQ, gallery, films, dock, newsletter, clock (works in every mode)
@@ -124,14 +126,15 @@ src/
 day-camp/index.html        ← shell for /day-camp/ (filled by render.ts)
 404.html                   ← shell for the not-found page (filled by render.ts)
 photos-original/           ← full-size camp photos (archive, not served)
-scripts/                   ← sky data, photos, font subsetting, posters, screenshots, maths check
+scripts/                   ← star data, photos, font subsetting, posters, screenshots, maths check
 docs/screenshots/          ← delivery screenshots (desktop, mobile, fallbacks)
 ```
 
-- **The sky is one rotation.** Stars are stored once in J2000 coordinates. Each frame applies a single matrix: precession → local sidereal time → horizon. Sidereal drift runs at 60× (one sky-minute per second), and the HUD clock shows the time you are looking at.
-- **Build-time astronomy.** `vite.config.ts` reads the config, computes ephemerides with astronomy-engine and renders all page HTML. Browsers never download astronomy-engine.
+- **Earth from orbit, no textures.** Earth, its atmosphere, the grid, the city lights, the launch arcs and the orbits are all procedural (TSL shaders and point sprites); the only data file is the star catalogue. City lights sit at real city coordinates, and towns are scattered inside a rough outline of South Asia's coast so the subcontinent's shape shows. Nothing else is downloaded.
+- **Scroll is an ascent.** The view climbs from `sky.viewAltitudeKm` to 12,000 km through the stats and the four subjects, and the readout shows the altitude and the orbital speed there.
+- **Build-time HTML.** `vite.config.ts` reads the config and renders all page HTML.
 
 ## Credits
-Stars: HYG database (CC BY-SA, astronexus). Constellation lines and Milky Way: d3-celestial (BSD-3, Olaf Frohn). Ephemeris: Astronomy Engine (MIT). Fonts: Anek Latin (Ek Type) and Inter, SIL OFL.
+Stars: HYG database (CC BY-SA, astronexus). Fonts: Anek Latin (Ek Type) and Inter, SIL OFL.
 
 The full notices, including the MIT licences for three.js and Lenis, are in [`public/credits.txt`](public/credits.txt), which the site serves at `/credits.txt`. No page links to it. Keep it current: see section 7 of [NOTES.md](NOTES.md).

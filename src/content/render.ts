@@ -5,6 +5,7 @@
  */
 import type { Camp, Photo } from './camp.config.ts'
 import { photoSizes, PHOTO_WIDTHS } from './photos.gen.ts'
+import { telemetryText } from '../sky/telemetry.ts'
 
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')
@@ -40,10 +41,6 @@ export function whatsappHref(camp: Camp, message: string): string {
 const registerVerb = (camp: Camp) => (camp.links.register || camp.batches.every((b) => b.registerUrl) ? 'Register' : 'Register interest')
 const venueLine = (camp: Camp) => `${camp.venue.name}, ${camp.venue.town}`
 const tbc = (value: string | null) => (value ? esc(value) : '<span class="tbc-inline">To be confirmed</span>')
-const mapsHref = (camp: Camp) => {
-  const v = camp.venue
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${v.name}, ${v.street}, ${v.area}, ${v.town} ${v.postalCode}`)}`
-}
 export function registerHref(camp: Camp, batchId?: string): { href: string; external: boolean } {
   const batch = camp.batches.find((b) => b.id === batchId)
   const url = batch?.registerUrl ?? camp.links.register
@@ -176,7 +173,7 @@ function hero(camp: Camp): string {
   const readouts = camp.batches
     .map((b) => {
       const p = parts(b.start)
-      return `<span data-batch="${b.id}">${p.d} ${MONTHS[p.m - 1].toUpperCase()} ${p.y} · ${camp.sky.nightOneTime} ${camp.sky.timezoneLabel}</span>`
+      return `<span data-batch="${b.id}">Liftoff ${p.d} ${MONTHS[p.m - 1].toUpperCase()} ${p.y}</span>`
     })
     .join('')
   return `<section class="hero" id="top" aria-labelledby="hero-title">
@@ -216,7 +213,8 @@ function hero(camp: Camp): string {
     </div>
   </div>
   <p class="hero__readout" data-hero-readout aria-hidden="true">
-    <span class="hero__readout-live" data-sky-clock>${readouts}</span>
+    <span class="hero__readout-date">${readouts}</span>
+    <span class="hero__telemetry" data-sky-telemetry>${telemetryText(camp.sky.viewAltitudeKm)}</span>
     <span class="hero__coords">${Math.abs(camp.venue.latitude).toFixed(2)}° N ${camp.venue.longitude.toFixed(2)}° E · ${esc(camp.venue.town)}</span>
   </p>
 </section>`
@@ -362,6 +360,17 @@ function missionLog(camp: Camp): string {
 
 function groundStation(camp: Camp): string {
   const v = camp.venue
+  const { latitude, longitude, googlePlaceId } = v.map
+  const map = new URLSearchParams({
+    bbox: [longitude - 0.01, latitude - 0.0075, longitude + 0.01, latitude + 0.0075].map((edge) => edge.toFixed(6)).join(','),
+    layer: 'mapnik',
+    marker: `${latitude},${longitude}`,
+  })
+  const directions = new URLSearchParams({
+    api: '1',
+    destination: `${latitude},${longitude}`,
+    destination_place_id: googlePlaceId,
+  })
   return `<section class="ground" id="ground-station" aria-labelledby="ground-title">
   <div class="ground__head">
     <p class="kicker" data-reveal>Ground station</p>
@@ -370,23 +379,15 @@ function groundStation(camp: Camp): string {
   </div>
   <div class="ground__grid">
     <div class="ground__map" data-reveal>
-      <svg viewBox="0 0 520 360" role="img" aria-labelledby="map-title map-desc">
-        <title id="map-title">Where the camp is</title>
-        <desc id="map-desc">Schematic, not to scale: ${esc(v.airport.name)} (${esc(v.airport.code)}) is north of the city. ${esc(v.name)} is in ${esc(v.area)}, in south-east ${esc(v.town)}.</desc>
-        <defs><pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" class="map__grid"/></pattern></defs>
-        <rect width="520" height="360" fill="url(#grid)"/>
-        <ellipse class="map__city" cx="250" cy="215" rx="150" ry="96"/>
-        <text class="map__note" x="210" y="214" text-anchor="middle">${esc(v.town)}</text>
-        <path class="map__route" d="M190 66 C 200 130, 236 170, 290 214 S 380 262, 392 270"/>
-        <g class="map__node"><circle cx="190" cy="66" r="7"/><text x="214" y="58">${esc(v.airport.code)} airport</text><text class="map__sub" x="214" y="76">Kempegowda International</text></g>
-        <g class="map__node map__node--camp"><circle cx="392" cy="270" r="11"/><circle class="map__pulse" cx="392" cy="270" r="11"/><text x="392" y="306" text-anchor="middle">${esc(v.name)}</text><text class="map__sub" x="392" y="324" text-anchor="middle">${esc(v.area)}</text></g>
-        <g class="map__compass" transform="translate(470 54)"><path d="M0 -18 L5 0 L0 18 L-5 0Z"/><text y="-24" text-anchor="middle">N</text></g>
-      </svg>
-      <p class="ground__mapnote">Schematic map, not to scale. <a class="link" href="${esc(mapsHref(camp))}"${ext(true)}>Open in Google Maps</a></p>
+      <div class="ground__map-bar">
+        <p><strong>${esc(v.name)}</strong><span>${esc(v.area)}, ${esc(v.town)}</span></p>
+        <a class="btn btn--ghost btn--sm" href="https://www.google.com/maps/dir/?${esc(directions.toString())}"${ext(true)}>Get directions ${icon.arrow}</a>
+      </div>
+      <iframe class="ground__map-frame" title="Street map of ${esc(v.name)} in ${esc(v.area)}, ${esc(v.town)}" src="https://www.openstreetmap.org/export/embed.html?${esc(map.toString())}" loading="lazy"></iframe>
     </div>
     <dl class="facts">
       <div class="fact" data-reveal><dt>Venue</dt><dd>${esc(v.name)}, ${esc(v.street)}, ${esc(v.area)}, ${esc(v.town)}, ${esc(v.state)} ${esc(v.postalCode)}.</dd></div>
-      <div class="fact" data-reveal><dt>Getting there</dt><dd>Nearest airport: ${esc(v.airport.name)} (${esc(v.airport.code)}). Pickup and drop: ${tbc(v.pickup)}.</dd></div>
+      <div class="fact" data-reveal><dt>Getting there</dt><dd>Nearest airport: ${esc(v.airport.name)} (${esc(v.airport.code)}).</dd></div>
       <div class="fact" data-reveal><dt>Stay &amp; food</dt><dd>Residential camp, all ${camp.format.nights} nights. Accommodation: ${tbc(v.accommodation)}. All meals are vegetarian and included.</dd></div>
       <div class="fact" data-reveal><dt>Safety</dt><dd>Safety is taught first in every activity (the Learn stage). Supervision ratio, medical support and phone policy: <a class="link" href="#faq">see FAQ</a>.</dd></div>
       <div class="fact" data-reveal><dt>What’s included</dt><dd><ul class="ticks">${camp.inclusions.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></dd></div>
@@ -438,8 +439,8 @@ function film(v: Video, sizes: string): string {
 }
 
 /**
- * The films for one section. In the Crew row (from 64em) each film's width is proportional to its
- * aspect ratio, so a Short and a landscape video stand the same height side by side.
+ * On wide screens, each Crew film's width is proportional to its aspect ratio so the players
+ * stand the same height side by side.
  */
 function films(camp: Camp, section: Video['section']): string {
   const list = camp.videos.filter((v) => v.section === section)
@@ -448,7 +449,7 @@ function films(camp: Camp, section: Video['section']): string {
   const sizes = (v: Video) =>
     section === 'ascent'
       ? '(min-width: 1024px) 760px, 100vw'
-      : `(min-width: 1320px) ${Math.round((1280 * aspectRatio(v)) / total)}px, (min-width: 1024px) ${Math.round((100 * aspectRatio(v)) / total)}vw, ${v.aspect === 'vertical' ? '300px' : '100vw'}`
+      : `(min-width: 1440px) ${Math.round((1280 * aspectRatio(v)) / total)}px, (min-width: 1280px) ${Math.round((100 * aspectRatio(v)) / total)}vw, ${v.aspect === 'vertical' ? '300px' : '100vw'}`
   return `<div class="films films--${section}">${list.map((v) => film(v, sizes(v))).join('')}</div>`
 }
 
@@ -806,7 +807,7 @@ export function renderDayCampHead(camp: Camp): string {
   const dc = camp.dayCamp
   const title = `${dc.label} for Grades ${dc.grades.from}–${dc.grades.to} | ${camp.shortName}`
   const description = `A ${dc.label.toLowerCase()} for Grades ${dc.grades.from}–${dc.grades.to} is coming from ${camp.shortName}. Message us on WhatsApp to hear first when dates, venue and fees are out. Grades ${camp.grades.from}–${camp.grades.to}: residential camp.`
-  // The share card (og.jpg) carries the residential camp's headline, so this page shares the plain sky poster instead.
+  // The share card (og.jpg) carries the residential camp's headline, so this page shares the plain hero poster instead.
   const og = `${s.url}/posters/sky-${camp.batches[0].id}-1600.jpg`
   const graph = {
     '@context': 'https://schema.org',
@@ -841,7 +842,7 @@ export function renderDayCampHead(camp: Camp): string {
     <meta property="og:image" content="${esc(og)}">
     <meta property="og:image:width" content="1600">
     <meta property="og:image:height" content="1000">
-    <meta property="og:image:alt" content="The night sky, rendered star by star">
+    <meta property="og:image:alt" content="India at night seen from orbit, with a launch arc rising from ${esc(camp.venue.town)}">
     <meta property="og:locale" content="${esc(s.locale)}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#05070d">

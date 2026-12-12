@@ -1,0 +1,116 @@
+[
+  {
+    "label": "day",
+    "requested": "https://asc-2027.info-sserd.workers.dev/day-camp/",
+    "response": "200|https://asc-2027.info-sserd.workers.dev/day-camp/|0|text/html|6175",
+    "headers": [
+      "HTTP/1.1 200 OK",
+      "Content-Type: text/html",
+      "Cache-Control: public, max-age=0, must-revalidate"
+    ]
+  },
+  {
+    "label": "day-noslash",
+    "requested": "https://asc-2027.info-sserd.workers.dev/day-camp",
+    "response": "200|https://asc-2027.info-sserd.workers.dev/day-camp/|1|text/html|6175",
+    "headers": [
+      "HTTP/1.1 307 Temporary Redirect",
+      "Location: /day-camp/",
+      "HTTP/1.1 200 OK",
+      "Content-Type: text/html",
+      "Cache-Control: public, max-age=0, must-revalidate"
+    ]
+  },
+  {
+    "label": "worker-sitemap",
+    "requested": "https://asc-2027.info-sserd.workers.dev/sitemap.xml",
+    "response": "200|https://asc-2027.info-sserd.workers.dev/sitemap.xml|0|application/xml|293",
+    "headers": [
+      "HTTP/1.1 200 OK",
+      "Content-Type: application/xml",
+      "Cache-Control: public, max-age=0, must-revalidate"
+    ]
+  },
+  {
+    "label": "missing",
+    "requested": "https://asc-2027.info-sserd.workers.dev/asc-audit-no-such-page-20261207",
+    "response": "200|https://asc-2027.info-sserd.workers.dev/asc-audit-no-such-page-20261207|0|text/html|95062",
+    "headers": [
+      "HTTP/1.1 200 OK",
+      "Content-Type: text/html",
+      "Cache-Control: public, max-age=0, must-revalidate"
+    ]
+  },
+  {
+    "label": "home",
+    "requested": "https://asc-2027.info-sserd.workers.dev",
+    "response": "200|https://asc-2027.info-sserd.workers.dev/|0|text/html|95062",
+    "headers": [
+      "HTTP/1.1 200 OK",
+      "Content-Type: text/html",
+      "Cache-Control: public, max-age=0, must-revalidate"
+    ]
+  },
+  {
+    "label": "brand-home",
+    "requested": "https://www.astrospacecamp.com/",
+    "response": "200|https://www.astrospacecamp.com/|0|text/html; charset=utf-8|3133",
+    "headers": [
+      "HTTP/1.1 200 OK",
+      "Content-Type: text/html; charset=utf-8",
+      "Cache-Control: no-cache, must-revalidate, max-age=0",
+      "Strict-Transport-Security: max-age=31536000; includeSubDomains"
+    ]
+  },
+  {
+    "label": "brand-day",
+    "requested": "https://www.astrospacecamp.com/day-camp/",
+    "response": "200|https://www.astrospacecamp.com/day-camp/|0|text/html; charset=utf-8|3133",
+    "headers": [
+      "HTTP/1.1 200 OK",
+      "Content-Type: text/html; charset=utf-8",
+      "Cache-Control: no-cache, must-revalidate, max-age=0",
+      "Strict-Transport-Security: max-age=31536000; includeSubDomains"
+    ]
+  },
+  {
+    "label": "brand-sitemap",
+    "requested": "https://www.astrospacecamp.com/sitemap.xml",
+    "response": "404|https://www.astrospacecamp.com/sitemap.xml|0|text/plain; charset=UTF-8|9",
+    "headers": [
+      "HTTP/1.1 404 Not Found",
+      "Content-Type: text/plain; charset=UTF-8",
+      "Strict-Transport-Security: max-age=31536000; includeSubDomains"
+    ]
+  },
+  {
+    "label": "llms",
+    "requested": "https://asc-2027.info-sserd.workers.dev/llms.txt",
+    "response": "200|https://asc-2027.info-sserd.workers.dev/llms.txt|0|text/html|95062",
+    "headers": [
+      "HTTP/1.1 200 OK",
+      "Content-Type: text/html",
+      "Cache-Control: public, max-age=0, must-revalidate"
+    ]
+  },
+  {
+    "label": "historic-residential",
+    "requested": "https://asc-2027.info-sserd.workers.dev/residential",
+    "response": "200|https://asc-2027.info-sserd.workers.dev/residential|0|text/html|95062",
+    "headers": [
+      "HTTP/1.1 200 OK",
+      "Content-Type: text/html",
+      "Cache-Control: public, max-age=0, must-revalidate"
+    ]
+  },
+  {
+    "label": "historic-jss",
+    "requested": "https://asc-2027.info-sserd.workers.dev/jss",
+    "response": "200|https://asc-2027.info-sserd.workers.dev/jss|0|text/html|95062",
+    "headers": [
+      "HTTP/1.1 200 OK",
+      "Content-Type: text/html",
+      "Cache-Control: public, max-age=0, must-revalidate"
+    ]
+  }
+]

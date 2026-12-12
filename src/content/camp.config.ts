@@ -19,9 +19,10 @@ export type Batch = {
   end: string
   /** While true, every mention of these dates carries a "Tentative" badge. */
   tentative: boolean
-  /** Part of the sky the hero features for this batch, degrees from north (90 = east, 180 = south).
-   *  Batch 1 → 172 (Southern Cross & Centaurus); Batch 2 → 130 (the rising Moon and Scorpius). */
-  skyViewAzimuth: number
+  /** The hero's launch for this batch: the compass heading the arc leaves the venue on (degrees from
+   *  north, 90 = east) and the height of the orbit it reaches, km. Stylised, not a real trajectory. */
+  launchHeading: number
+  orbitKm: number
   /** Optional per-batch registration link. Falls back to links.register, then WhatsApp. */
   registerUrl: string | null
   /** Last day of the early-bird fee for this batch, 'YYYY-MM-DD' (each batch has its own deadline).
@@ -117,11 +118,11 @@ export const camp = {
 
   batches: [
     {
-      id: 'batch-1', label: 'Batch 1', start: '2027-04-23', end: '2027-05-01', tentative: false, skyViewAzimuth: 172,
+      id: 'batch-1', label: 'Batch 1', start: '2027-04-23', end: '2027-05-01', tentative: false, launchHeading: 30, orbitKm: 500,
       registerUrl: null, earlyBirdUntil: '2027-02-28', limitedSeats: true, scheduleUrl: null,
     },
     {
-      id: 'batch-2', label: 'Batch 2', start: '2027-06-25', end: '2027-07-03', tentative: false, skyViewAzimuth: 130,
+      id: 'batch-2', label: 'Batch 2', start: '2027-06-25', end: '2027-07-03', tentative: false, launchHeading: 12, orbitKm: 700,
       registerUrl: null, earlyBirdUntil: '2027-04-30', limitedSeats: true, scheduleUrl: null,
     },
   ] satisfies Batch[],
@@ -173,20 +174,21 @@ export const camp = {
     /** Approximate position of HSR Layout Sector 6. The hero sky is computed for this point. */
     latitude: 12.91,
     longitude: 77.64,
+    /** Street-map pin published by Genex Space: https://luma.com/cq4jzs1y */
+    map: { latitude: 12.9167381, longitude: 77.6258725, googlePlaceId: 'ChIJ64QV1zESrjsRWMmCn4JV_ms' },
     /** Where students stay. null shows "To be confirmed" on the batch cards and the venue section. */
     accommodation: null as string | null,
-    /** Pickup and drop arrangements. null shows "To be confirmed". */
-    pickup: null as string | null,
     airport: { name: 'Kempegowda International Airport, Bengaluru', code: 'BLR' },
   },
 
-  /** The "night one" sky is rendered at this local time on each batch's first night. */
+  /** Local time, and the hero's live view of Earth from orbit. */
   sky: {
-    nightOneTime: '21:00',
     utcOffset: '+05:30',
     timezoneLabel: 'IST',
-    /** true: phones get the live 3D sky (the brief's default). false: phones get the still image of
-     *  the same computed sky, which loads instantly and scored 97–100 on Lighthouse mobile (see NOTES.md). */
+    /** How high above Earth the hero's view starts, km. Scrolling climbs from here. */
+    viewAltitudeKm: 2800,
+    /** true: phones get the live 3D view (the brief's default). false: phones get the still image of
+     *  the same view, which loads instantly and scored 97–100 on Lighthouse mobile (see NOTES.md). */
     liveOnMobile: true,
   },
 
@@ -354,8 +356,8 @@ export const camp = {
     },
     {
       q: 'Where is the camp, and how do we get there?',
-      a: 'The camp is held at Genex Space in HSR Layout, Bengaluru. The nearest airport is Kempegowda International Airport (BLR). Pickup and drop arrangements will be confirmed with the accommodation.',
-      confirmed: false,
+      a: 'The camp is held at Genex Space in HSR Layout, Bengaluru. The nearest airport is Kempegowda International Airport (BLR).',
+      confirmed: true,
     },
     {
       q: 'Are the dates final?',
@@ -478,6 +480,17 @@ export const camp = {
       section: 'crew',
       uploadDate: '2025-11-09',
       duration: 'PT4M3S',
+    },
+    {
+      youtubeId: '35zqg8NEepA',
+      title: 'Some lessons are taught. Others are experienced.',
+      caption: 'A look at nine days of hands-on learning at Astro Space Camp.',
+      by: 'Genex Space',
+      poster: 'video-poster-35zqg8NEepA',
+      aspect: 'vertical',
+      section: 'crew',
+      uploadDate: '2026-12-08',
+      duration: 'PT50S',
     },
     {
       youtubeId: 'lfzzcOfyOrc',

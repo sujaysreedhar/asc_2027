@@ -1,0 +1,61 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Event",
+      "@id": "https://www.astrospacecamp.com/#event-batch-1",
+      "name": "Astro Space Camp 2027: Batch 1",
+      "description": "Residential 9-day space camp for students in Grades 7-12: aircraft, rockets, satellites and astronomy, at Genex Space, HSR Layout, Bengaluru.",
+      "url": "https://www.astrospacecamp.com/",
+      "startDate": "2027-04-23",
+      "endDate": "2027-05-01",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "location": {
+        "@type": "Place",
+        "name": "Genex Space",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "7C, 1st C Main, 14th A Cross Road, Sector 6, HSR Layout",
+          "addressLocality": "Bengaluru",
+          "addressRegion": "Karnataka",
+          "postalCode": "560102",
+          "addressCountry": "IN"
+        }
+      },
+      "image": ["https://www.astrospacecamp.com/og.jpg"],
+      "organizer": [
+        { "@type": "Organization", "@id": "https://www.astrospacecamp.com/#org-genex-space", "name": "Genex Space", "url": "https://genex.space" },
+        { "@type": "Organization", "@id": "https://www.astrospacecamp.com/#org-sserd", "name": "SSERD", "url": "https://sserd.org" }
+      ]
+    },
+    {
+      "@type": "Event",
+      "@id": "https://www.astrospacecamp.com/#event-batch-2",
+      "name": "Astro Space Camp 2027: Batch 2",
+      "description": "Residential 9-day space camp for students in Grades 7-12: aircraft, rockets, satellites and astronomy, at Genex Space, HSR Layout, Bengaluru.",
+      "url": "https://www.astrospacecamp.com/",
+      "startDate": "2027-06-25",
+      "endDate": "2027-07-03",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "location": {
+        "@type": "Place",
+        "name": "Genex Space",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "7C, 1st C Main, 14th A Cross Road, Sector 6, HSR Layout",
+          "addressLocality": "Bengaluru",
+          "addressRegion": "Karnataka",
+          "postalCode": "560102",
+          "addressCountry": "IN"
+        }
+      },
+      "image": ["https://www.astrospacecamp.com/og.jpg"],
+      "organizer": [
+        { "@type": "Organization", "@id": "https://www.astrospacecamp.com/#org-genex-space", "name": "Genex Space", "url": "https://genex.space" },
+        { "@type": "Organization", "@id": "https://www.astrospacecamp.com/#org-sserd", "name": "SSERD", "url": "https://sserd.org" }
+      ]
+    }
+  ]
+}

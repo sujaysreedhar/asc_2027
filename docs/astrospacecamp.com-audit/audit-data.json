@@ -1,0 +1,367 @@
+{
+  "meta": {
+    "domain": "www.astrospacecamp.com",
+    "url": "https://www.astrospacecamp.com/",
+    "audit_date": "2026-12-07",
+    "business_type": "Residential educational programme and forthcoming day camp",
+    "pages_crawled": 1,
+    "sitemap_urls": 0,
+    "data_sources": [
+      "HTTP GET and redirect-chain inspection",
+      "Installed Claude SEO crawl_site.py, parse_html.py and page_checks.py",
+      "Fresh Vite production build",
+      "Playwright Chromium, mobile and desktop",
+      "Public Zoho forms, read only",
+      "Public web search"
+    ],
+    "unavailable": [
+      "Search Console",
+      "GA4",
+      "CrUX",
+      "paid keyword and backlink tools",
+      "live assistant visibility"
+    ]
+  },
+  "summary": {
+    "health_score": "N/A",
+    "business_type": "Education and local events",
+    "top_findings": [
+      "The public 2027 waitlist opens a 2026 registration form.",
+      "The live homepage title and description promote 2026 in Kuppam.",
+      "Day Camp and an unknown page render an error with HTTP 200. The public sitemap returns 404.",
+      "Two 2027 batches share one event page."
+    ]
+  },
+  "categories": [
+    {
+      "name": "Registration and content",
+      "findings": [
+        {
+          "severity": "High",
+          "title": "The live waitlist opens the old Zoho form",
+          "recommendation": "Switch live actions to the verified 2027 form and matching intent label.",
+          "verify_check": "Open the public form and read both batch choices."
+        }
+      ]
+    },
+    {
+      "name": "Technical SEO",
+      "findings": [
+        {
+          "severity": "High",
+          "title": "Canonical disagreement and soft 404s on production",
+          "recommendation": "Deploy self-canonical static pages and set real error response codes."
+        },
+        {
+          "severity": "High",
+          "title": "Sitemap discovery fails on the live site",
+          "recommendation": "Publish the build’s XML sitemap and robots file."
+        }
+      ]
+    },
+    {
+      "name": "Structured data",
+      "findings": [
+        {
+          "severity": "High",
+          "title": "Two batch events have no separate event detail URLs",
+          "recommendation": "Publish one page per event, verify times and offer availability."
+        }
+      ]
+    },
+    {
+      "name": "Content and search intent",
+      "findings": [
+        {
+          "severity": "Medium",
+          "title": "Parents lack confirmed lodging, supervision and refund details",
+          "recommendation": "Publish verified arrangements beside fees and registration."
+        },
+        {
+          "severity": "Medium",
+          "title": "The primary heading lacks the programme name",
+          "recommendation": "Give the 2027 heading and snippet a short factual lead."
+        }
+      ]
+    }
+  ],
+  "observations": {
+    "production": {
+      "static_home_http": 200,
+      "static_home_bytes": 3133,
+      "raw_h1": 0,
+      "raw_html_body_links": 0,
+      "schemas": 0,
+      "rendered_mobile_h1": "2027",
+      "rendered_registration_form_heading": "Astro Space Camp - 2026",
+      "robots_http": 200,
+      "sitemap_http": 404,
+      "home_canonical": "https://astrospacecamp.com",
+      "apex_redirect_status": 301,
+      "http_www_redirect_status": 301,
+      "redirect_destination": "https://www.astrospacecamp.com/",
+      "day_camp_http": 200,
+      "day_camp_rendered_h1": "404",
+      "invented_path_http": 200,
+      "invented_path_rendered_h1": "404",
+      "sampled_historical_paths_no_redirect": [
+        "/residential",
+        "/jss"
+      ],
+      "live_fragments_missing_in_build": [
+        "schedule",
+        "activities",
+        "location",
+        "register",
+        "about"
+      ],
+      "crawl_errors": 0
+    },
+    "release_candidate": {
+      "build_succeeded": true,
+      "home_h1_count": 1,
+      "home_h2_count": 9,
+      "home_raw_images": 76,
+      "home_images_with_alt_attribute": 76,
+      "home_images_with_width_and_height": 76,
+      "home_distinct_root_relative_asset_refs": 159,
+      "missing_home_asset_refs": 0,
+      "broken_same_document_home_fragments": 0,
+      "duplicate_home_ids": 0,
+      "day_raw_images": 4,
+      "missing_day_asset_refs": 0,
+      "day_camp_rendered_words_mobile": 96,
+      "day_camp_canonical": "https://www.astrospacecamp.com/day-camp/",
+      "sitemap_urls": 2,
+      "not_found_robots": "noindex",
+      "no_horizontal_overflow_tested_viewports_css_px": [
+        390,
+        1440
+      ],
+      "home_schema_types": {
+        "Organization": 2,
+        "Event": 2,
+        "FAQPage": 1,
+        "VideoObject": 3
+      },
+      "regular_fee_inr": 50000,
+      "early_bird_fee_inr": 48000,
+      "form_heading": "Astro Space Camp 2027",
+      "form_batch_choices": [
+        "23 April–1 May",
+        "25 June–3 July"
+      ]
+    },
+    "performance": {
+      "method": "Playwright Chromium, three repeat phone-width loads in fresh browser contexts, default network and CPU, 390×844 CSS pixels, DPR 1. Values below use the same repeat-run setup. A separate initial DPR 2 live mobile sample measured 5280 ms. Preview is on loopback and the local server sends uncompressed files.",
+      "live_mobile_lcp_ms": [
+        2364,
+        600,
+        920
+      ],
+      "local_mobile_lcp_ms": [
+        220,
+        220,
+        188
+      ],
+      "local_deferred_scene_bytes_uncompressed": 839979,
+      "local_deferred_scene_gzip_kb_from_build": 229.97,
+      "public_pagespeed_http": 429
+    }
+  },
+  "keyword_opportunities": {
+    "data_source": "WebSearch and on-site content, unmeasured",
+    "note": "Editorial candidate phrases. Search volume, difficulty and rankings unmeasured.",
+    "items": [
+      {
+        "keyword": "Astro Space Camp 2027",
+        "intent": "Navigational",
+        "target": "Residential overview",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null
+      },
+      {
+        "keyword": "Astro Space Camp 2027 dates and fees",
+        "intent": "Commercial",
+        "target": "Residential overview",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null
+      },
+      {
+        "keyword": "Astro Space Camp 2027 registration",
+        "intent": "Transactional",
+        "target": "Residential overview",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null
+      },
+      {
+        "keyword": "residential space camp Bengaluru Grades 7–12",
+        "intent": "Commercial",
+        "target": "Residential overview",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null
+      },
+      {
+        "keyword": "space summer camp in HSR Layout",
+        "intent": "Commercial",
+        "target": "Venue section",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null
+      },
+      {
+        "keyword": "April 2027 space camp Bengaluru",
+        "intent": "Commercial",
+        "target": "April batch page",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null
+      },
+      {
+        "keyword": "June 2027 space camp Bengaluru",
+        "intent": "Commercial",
+        "target": "June batch page",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null
+      },
+      {
+        "keyword": "space camp early bird fees Bengaluru",
+        "intent": "Commercial",
+        "target": "Batch fee tables",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null
+      },
+      {
+        "keyword": "astronomy and rocketry summer camp for school students",
+        "intent": "Commercial",
+        "target": "Curriculum",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null
+      },
+      {
+        "keyword": "space camp basic and advanced tracks",
+        "intent": "Informational",
+        "target": "Track comparison",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null
+      },
+      {
+        "keyword": "space camp Bengaluru accommodation",
+        "intent": "Informational",
+        "target": "Residential arrangements",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null
+      },
+      {
+        "keyword": "space camp Bengaluru pickup",
+        "intent": "Informational",
+        "target": "Venue and arrival",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null
+      },
+      {
+        "keyword": "space camp refund policy",
+        "intent": "Commercial",
+        "target": "Fees and terms",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null
+      },
+      {
+        "keyword": "space day camp Bengaluru Grades 3–6",
+        "intent": "Commercial",
+        "target": "Day Camp once venue is confirmed",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null
+      },
+      {
+        "keyword": "Astro Space Camp organisers",
+        "intent": "Informational",
+        "target": "Organisers section",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null
+      }
+    ]
+  },
+  "paa_and_questions": {
+    "data_source": "Question-mining fallback from the programme FAQ and registration journey",
+    "items": [
+      {
+        "question": "Where will residential campers sleep?",
+        "source_type": "inferred_question"
+      },
+      {
+        "question": "What does each batch cost and when does the early-bird rate end?",
+        "source_type": "inferred_question"
+      },
+      {
+        "question": "Are pickup arrangements and refund terms available before registering?",
+        "source_type": "inferred_question"
+      }
+    ]
+  },
+  "assistant_visibility": {
+    "method": "Search & Entity Grounding Check (WebSearch Proxy)",
+    "disclaimer": "Public web search proxy only. Live assistant citations and AI visibility were not measured.",
+    "tested_date": "2026-12-07",
+    "queries": [
+      "Astro Space Camp 2027 Genex Bengaluru registration",
+      "Astro Space Camp 2027 dates venue Bengaluru",
+      "Bengaluru residential space summer camp students"
+    ]
+  },
+  "fix_kit": {
+    "files": [
+      {
+        "filename": "metadata.csv",
+        "ready_to_paste": true
+      }
+    ],
+    "unconfirmed_facts": [
+      "Event start and end times",
+      "Overnight accommodation",
+      "Supervision ratio",
+      "Pickup and drop",
+      "Refund terms",
+      "Day Camp dates and venue"
+    ]
+  },
+  "limitations": [
+    "PSI returned HTTP 429, so no field Core Web Vitals were available. Local measurements are diagnostic observations.",
+    "No Search Console, GA4, registration submission, real-user conversion, paid backlink or keyword metrics.",
+    "A static crawler discovered only the public homepage. The direct HTTP checks and browser checks sampled additional URLs separately.",
+    "The two environments represent different editions. The local build does not establish how the production host will handle a new deployment."
+  ],
+  "installation": {
+    "repository": "https://github.com/AgricIDaniel/claude-seo",
+    "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+    "version": "2.7.1",
+    "archive_sha256": "76ec5b820bf27161a7f924de96ec8459404423aab4021d3ee49bbc0c793af031",
+    "installed_codex_skill_directories": 29,
+    "package_wheels_hash_verified_and_scanned": 66,
+    "scanned_artifacts": [
+      "Pinned source archive and extracted tree",
+      "Locked Python wheels before dependency installation",
+      "Provisioned Chromium binaries"
+    ],
+    "defender_result": "No threats found",
+    "runtime_doctor": {
+      "ready": true,
+      "browser_ready": true,
+      "python": "3.13"
+    },
+    "integration": "Verified upstream skill files before adding Windows Codex path guidance. No Claude hooks or optional paid account integrations were activated."
+  }
+}

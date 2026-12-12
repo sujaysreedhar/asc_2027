@@ -1,0 +1,33 @@
+# Additions for public/_headers  (append below the existing rules; keep the existing rules as they are)
+#
+# Why: /photos/*, /brand/*, /favicon.svg and /og.jpg are served with "max-age=0, must-revalidate", so the
+# ~40 gallery photos (75-170 KB each) are revalidated on every visit. Their file names are NOT content-hashed,
+# so they get a 7-day cache (like /sky), not "immutable". If you ever replace a photo under the same name,
+# rename it (or accept up to 7 days of the old image in returning visitors' caches).
+#
+# The /* block adds baseline security headers to every response. No Content-Security-Policy is included:
+# the page embeds YouTube and loads a Zoho form link, so a CSP must be tested on staging before it ships.
+# HSTS is NOT set here: turn it on in the Cloudflare dashboard for the production zone (SSL/TLS > Edge
+# Certificates > HSTS) once https://www.astrospacecamp.com is confirmed to work everywhere.
+
+/photos/*
+  Cache-Control: public, max-age=604800
+/brand/*
+  Cache-Control: public, max-age=604800
+/favicon.svg
+  Cache-Control: public, max-age=604800
+/og.jpg
+  Cache-Control: public, max-age=86400
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+# Verify after deploy (staging first):
+#   curl -sI https://asc-2027.info-sserd.workers.dev/photos/rocket-launch-1600.webp | grep -i cache-control
+#     -> Cache-Control: public, max-age=604800
+#   curl -sI https://asc-2027.info-sserd.workers.dev/ | grep -iE "x-content-type-options|referrer-policy|x-frame-options|permissions-policy"
+#     -> all four present
+# Then load the page and check the YouTube films still play and the Register link still opens.

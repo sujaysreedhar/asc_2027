@@ -1,0 +1,15 @@
+{"category":"content_quality","score":68,"eeat":{"experience":70,"expertise":62,"authoritativeness":58,"trustworthiness":55},
+"content_quality_py":{"overall":83,"filler":0,"ai_pattern":0,"density":0.477,"repetition":12},
+"metadata_template":{"site_risk":"low","templated_ratio":0,"shared_cta_phrases":{}},
+"ai_citation_readiness":58,
+"findings":[
+{"sev":"High","id":"safety-faq-unconfirmed","detail":"8 of 11 FAQ answers unconfirmed (supervision, ratio, medical, phones, refunds, accommodation, pickup)","file":"src/content/camp.config.ts"},
+{"sev":"High","id":"no-testimonials-no-named-people","detail":"testimonials empty; no named director/instructors; no email","file":"src/content/camp.config.ts"},
+{"sev":"High","id":"unverified-claims","detail":"'longest-running' and ISRO partner/tutor claims lack on-page proof","file":"src/content/camp.config.ts"},
+{"sev":"High","id":"daycamp-thin","detail":"101 words placeholder","file":"src/content/render.ts"},
+{"sev":"Medium","id":"metadata-length","detail":"home title 89, desc 280; day camp title 70","file":"src/content/camp.config.ts"},
+{"sev":"Medium","id":"headings","detail":"h1 non-keyword; day camp lacks h2","file":"src/content/render.ts"},
+{"sev":"Medium","id":"parent-depth","detail":"logistics, staff, track selection guidance missing"},
+{"sev":"Low","id":"readability","detail":"clear prose; cryptic section labels"}],
+"fact_contradictions":[{"fact":"fees","detail":"Brief says amounts null; config and live HTML publish INR 48,000/50,000. Confirm sign-off.","severity":"Medium"}],
+"fixes_csv":"fixes/04-titles-and-descriptions.csv"}

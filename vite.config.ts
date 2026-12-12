@@ -1,26 +1,18 @@
 import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
 import { camp } from './src/content/camp.config.ts'
-import { computeEphemeris } from './src/content/ephemeris.ts'
 import { renderHead, renderBody, renderDayCampHead, renderDayCampBody, renderNotFoundHead, renderNotFoundBody, renderLlmsTxt } from './src/content/render.ts'
 
 /**
  * Static generation from src/content/camp.config.ts:
  *  - fills index.html with the full page (readable with JS off), day-camp/index.html with the Day Camp page
  *    and 404.html with the not-found page,
- *  - writes llms.txt (a plain-text summary for AI assistants),
- *  - exposes `virtual:sky-ephemeris` (Moon/planet positions + nightly darkness)
- *    computed at build time, so browsers never download astronomy-engine.
+ *  - writes llms.txt (a plain-text summary for AI assistants).
  * Editing the config restarts the dev server automatically (Vite watches config deps).
  */
 function campContent(): Plugin {
-  const ephemeris = computeEphemeris(camp)
-  const VIRTUAL = 'virtual:sky-ephemeris'
-  const RESOLVED = '\0' + VIRTUAL
   return {
     name: 'asc-content',
-    resolveId: (id) => (id === VIRTUAL ? RESOLVED : null),
-    load: (id) => (id === RESOLVED ? `export const ephemeris = ${JSON.stringify(ephemeris)}` : null),
     // llms.txt is written from the config at build time, so its dates and contact never drift from the pages.
     generateBundle() {
       this.emitFile({ type: 'asset', fileName: 'llms.txt', source: renderLlmsTxt(camp) })

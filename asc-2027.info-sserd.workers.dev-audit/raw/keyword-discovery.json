@@ -1,0 +1,895 @@
+{
+  "data_source": "unmeasured_discovery",
+  "note": "Free discovery (on-site n-grams + optional autocomplete). Search volume and difficulty are unmeasured; connect GSC, DataForSEO, or Ahrefs for measured metrics.",
+  "autocomplete_status": "disabled",
+  "keywords": [
+    {
+      "keyword": "space camp",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 5,
+      "doc_frequency": 2,
+      "relevance_score": 15.75,
+      "cluster": "space",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/",
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    },
+    {
+      "keyword": "astro space camp",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 2,
+      "relevance_score": 15.52,
+      "cluster": "space",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/",
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    },
+    {
+      "keyword": "astro space",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 2,
+      "relevance_score": 13.5,
+      "cluster": "space",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/",
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    },
+    {
+      "keyword": "day camp",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 1,
+      "relevance_score": 11.25,
+      "cluster": "camp",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    },
+    {
+      "keyword": "grades 12",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 2,
+      "relevance_score": 9.0,
+      "cluster": "grades",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/",
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    },
+    {
+      "keyword": "camp for grades",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 7.91,
+      "cluster": "grades",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    },
+    {
+      "keyword": "space camp 2027",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 7.76,
+      "cluster": "space",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/",
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    },
+    {
+      "keyword": "camp 2027",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 6.75,
+      "cluster": "camp",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/",
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    },
+    {
+      "keyword": "announced soon",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 5.62,
+      "cluster": "soon",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    },
+    {
+      "keyword": "camp day camp",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "camp",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    },
+    {
+      "keyword": "space camp day",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "space",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    },
+    {
+      "keyword": "aircraft astronomy",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.75,
+      "cluster": "astronomy",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/"
+      ]
+    },
+    {
+      "keyword": "camp day",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.75,
+      "cluster": "camp",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    },
+    {
+      "keyword": "child will see",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.59,
+      "cluster": "see",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/"
+      ]
+    },
+    {
+      "keyword": "see on night",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.59,
+      "cluster": "see",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/"
+      ]
+    },
+    {
+      "keyword": "sky your child",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.59,
+      "cluster": "sky",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/"
+      ]
+    },
+    {
+      "keyword": "night one",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.12,
+      "cluster": "one",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/"
+      ]
+    },
+    {
+      "keyword": "aircraft and astronomy",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "astronomy",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/"
+      ]
+    },
+    {
+      "keyword": "astronomy at genex",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "genex",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/"
+      ]
+    },
+    {
+      "keyword": "build and launch",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "launch",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/"
+      ]
+    },
+    {
+      "keyword": "camp for school",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "camp",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/"
+      ]
+    },
+    {
+      "keyword": "camp is coming",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "camp",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    },
+    {
+      "keyword": "coming to grades",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "grades",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    },
+    {
+      "keyword": "days of rockets",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "rockets",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/"
+      ]
+    },
+    {
+      "keyword": "design satellite payloads",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "satellite",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/"
+      ]
+    },
+    {
+      "keyword": "india longest running",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "running",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/"
+      ]
+    },
+    {
+      "keyword": "learn how aircraft",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "learn",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/"
+      ]
+    },
+    {
+      "keyword": "longest running residential",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "residential",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/"
+      ]
+    },
+    {
+      "keyword": "residential astro space",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "space",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    },
+    {
+      "keyword": "residential space camp",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "space",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/"
+      ]
+    },
+    {
+      "keyword": "running residential space",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "space",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/"
+      ]
+    },
+    {
+      "keyword": "satellites and study",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "study",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/"
+      ]
+    },
+    {
+      "keyword": "see the residential",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "see",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    },
+    {
+      "keyword": "study the night",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "study",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/"
+      ]
+    },
+    {
+      "keyword": "aircraft fly",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 1.88,
+      "cluster": "fly",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/"
+      ]
+    },
+    {
+      "keyword": "design satellite",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 1.88,
+      "cluster": "satellite",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/"
+      ]
+    },
+    {
+      "keyword": "genex space",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 1.88,
+      "cluster": "space",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/"
+      ]
+    },
+    {
+      "keyword": "india longest",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 1.88,
+      "cluster": "longest",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/"
+      ]
+    },
+    {
+      "keyword": "launch rockets",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 1.88,
+      "cluster": "rockets",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/"
+      ]
+    },
+    {
+      "keyword": "longest running",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 1.88,
+      "cluster": "running",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/"
+      ]
+    },
+    {
+      "keyword": "night sky",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 1.88,
+      "cluster": "sky",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/"
+      ]
+    },
+    {
+      "keyword": "residential astro",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 1.88,
+      "cluster": "residential",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    },
+    {
+      "keyword": "residential space",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 1.88,
+      "cluster": "space",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/"
+      ]
+    },
+    {
+      "keyword": "running residential",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 1.88,
+      "cluster": "residential",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/"
+      ]
+    },
+    {
+      "keyword": "satellite payloads",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 1.88,
+      "cluster": "satellite",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/"
+      ]
+    },
+    {
+      "keyword": "school students",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 1.88,
+      "cluster": "students",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/"
+      ]
+    },
+    {
+      "keyword": "track satellites",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 1.88,
+      "cluster": "track",
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "How does astro space camp work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://asc-2027.info-sserd.workers.dev/",
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    },
+    {
+      "question": "How does astro space work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://asc-2027.info-sserd.workers.dev/",
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    },
+    {
+      "question": "How does camp 2027 work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://asc-2027.info-sserd.workers.dev/",
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    },
+    {
+      "question": "How does grades 12 work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://asc-2027.info-sserd.workers.dev/",
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    },
+    {
+      "question": "How does space camp 2027 work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://asc-2027.info-sserd.workers.dev/",
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    },
+    {
+      "question": "How does space camp work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://asc-2027.info-sserd.workers.dev/",
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    },
+    {
+      "question": "What is astro space camp?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://asc-2027.info-sserd.workers.dev/",
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    },
+    {
+      "question": "What is astro space?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://asc-2027.info-sserd.workers.dev/",
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    },
+    {
+      "question": "What is camp 2027?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://asc-2027.info-sserd.workers.dev/",
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    },
+    {
+      "question": "What is grades 12?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://asc-2027.info-sserd.workers.dev/",
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    },
+    {
+      "question": "What is space camp 2027?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://asc-2027.info-sserd.workers.dev/",
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    },
+    {
+      "question": "What is space camp?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://asc-2027.info-sserd.workers.dev/",
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    },
+    {
+      "question": "How does camp for grades work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    },
+    {
+      "question": "How does day camp work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    },
+    {
+      "question": "What is camp for grades?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    },
+    {
+      "question": "What is day camp?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ]
+    }
+  ],
+  "cannibalization_candidates": [
+    {
+      "phrase": "astro space",
+      "page_count": 2,
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/",
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "astro space camp",
+      "page_count": 2,
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/",
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "space camp",
+      "page_count": 2,
+      "urls": [
+        "https://asc-2027.info-sserd.workers.dev/",
+        "https://asc-2027.info-sserd.workers.dev/day-camp"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    }
+  ]
+}

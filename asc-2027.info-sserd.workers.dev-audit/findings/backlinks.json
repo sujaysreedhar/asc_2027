@@ -1,0 +1,10 @@
+{"tier":0,"score":null,"score_status":"INSUFFICIENT DATA","sources":{"commoncrawl":{"release":"cc-main-2026-sep-oct-nov","confidence":0.5}},
+"domains":{"asc-2027.info-sserd.workers.dev":{"in_crawl":false},
+"astrospacecamp.com":{"in_crawl":true,"pagerank":3.773301325760287e-09,"pagerank_rank":40781330,"harmonic_centrality":14154615.0,"harmonic_centrality_rank":3995251,"n_hosts":2},
+"sserd.org":{"in_crawl":true,"pagerank":3.017793120580308e-08,"pagerank_rank":1165175,"harmonic_centrality":13927486.0,"harmonic_centrality_rank":6045226,"n_hosts":12},
+"genex.space":{"in_crawl":null,"note":"lookup timed out"}},
+"findings":[
+{"severity":"High","title":"All link equity is on astrospacecamp.com; preserve URLs and 301 old 2026 URLs at launch","fix":"Cloudflare host/redirect config, public/_headers"},
+{"severity":"Medium","title":"Confirm sserd.org and genex.space link to www.astrospacecamp.com","fix":"organiser sites"},
+{"severity":"Low","title":"Homepage outbound links clean (organisers, YouTube, WhatsApp, Maps, Zoho)"}],
+"unmeasured":["referring domains","anchors","spam","velocity","DA/PA"]}

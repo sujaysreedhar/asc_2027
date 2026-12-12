@@ -1,0 +1,11 @@
+{"category":"Technical SEO","score":62,"pass_fail":{"crawlability":"warn","indexability":"fail","security":"fail","url_structure":"warn","mobile":"pass","cwv_source":"pass","structured_data":"pass","js_rendering":"pass","indexnow":"not_implemented"},
+"issues":[
+{"severity":"High","id":"staging-indexable-cross-host-canonical","fix":"Hosting/DNS (Cloudflare): Access or noindex header on workers.dev only; disable/301 workers.dev after launch"},
+{"severity":"High","id":"soft-404","evidence":"/this-does-not-exist 200 + homepage; /404 200","fix":"Hosting/DNS (Cloudflare): not_found_handling 404-page"},
+{"severity":"Medium","id":"redirects-307","evidence":"/day-camp, /index.html, /404.html","fix":"Hosting/DNS (Cloudflare) redirect rules / html_handling"},
+{"severity":"Medium","id":"title-89-chars-description-280-chars","fix":"src/content/render.ts (and camp.config.ts)"},
+{"severity":"Medium","id":"security-headers-missing","fix":"public/_headers (/* block); HSTS at Cloudflare"},
+{"severity":"Low","id":"http-no-https-redirect-workersdev","fix":"Hosting/DNS (Cloudflare)"},
+{"severity":"Low","id":"sitemap-no-lastmod","fix":"public/sitemap.xml"},
+{"severity":"Info","id":"www-sitemap-404-until-launch"}],
+"page_checks_summary":{"Critical":0,"High":1,"Medium":2,"checks_run":45}}
