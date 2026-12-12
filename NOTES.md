@@ -7,7 +7,7 @@ Read this before launch. Items are ordered by how much they matter to a parent r
 | # | Item | Status | Where to fix |
 |---|------|--------|--------------|
 | 0 | **Venue moved to Genex Space, Bengaluru** (7 Dec 2026) | The client's batch details say *Location: Genex Space, Accommodation: TBC*, and they confirmed the camp moves from the Agastya campus, Kuppam, to Genex Space in Bengaluru. Every Kuppam/Agastya mention is gone from the site, and the hero sky, posters and share image are now computed for Bengaluru. **Check before launch:** (a) the street address (7C, 1st C Main, 14th A Cross Road, Sector 6, HSR Layout, 560102) comes from genex.space, so confirm the camp is held there and not at another Genex site; (b) the coordinates 12.91° N, 77.64° E are an estimate for HSR Layout Sector 6; (c) **accommodation** shows "To be confirmed" until set; (d) the "Is the camp safe?" FAQ no longer mentions Agastya's 24/7 campus security and is marked "To be confirmed"; the inclusions list still says "24/7 security" (from the brief), so confirm it holds at the new venue. | `venue` in the config |
-| 0b | ~~**The hero promised a dark sky the city will not show**~~ | **Resolved 8 Dec 2026** by the client's feedback that the site leaned too much on astronomy. They want space tech and Bengaluru's space industry to lead, without naming organisations. The headline is now "Train like an astronaut. Build like an engineer." (`heroTitle`, also on og.jpg). The star sky stays as a backdrop, but no copy promises it any more. Also removed: the "Star positions computed" credit, the per-night moonrise lines in the itinerary, and the sky summary in the Event data. Astronomy is now the "Space science" subject, listed last in the highlights. The tone follows the 2026 site ("Ready for liftoff?"). | `heroTitle`, `heroSubline`, `disciplines` in the config |
+| 0b | ~~**The hero promised a dark sky the city will not show**~~ | **Resolved 8 Dec 2026** by the client's feedback that the site leaned too much on astronomy. They want space tech and Bengaluru's space industry to lead, without naming organisations. The headline is now "Train like an astronaut. Build like an engineer." (`heroTitle`, also on og.jpg). The star sky stayed as a backdrop until 12 Dec 2026, when the hero became Earth from orbit (see §4). Also removed: the "Star positions computed" credit, the per-night moonrise lines in the itinerary, and the sky summary in the Event data. Astronomy is now the "Space science" subject, listed last in the highlights. The tone follows the 2026 site ("Ready for liftoff?"). | `heroTitle`, `heroSubline`, `disciplines` in the config |
 | 1 | ~~**Fees**~~ | **Set 7 Dec 2026.** Early bird ₹48,000, regular ₹50,000, the same for both tracks, so each batch card shows one table ("Advanced or Basic track"). The early-bird deadline is per batch: 28 Feb 2027 (Batch 1) and 30 Apr 2027 (Batch 2), in `batches[].earlyBirdUntil`. The site is static, so after a deadline a visitor's browser strikes the early-bird price through and says "ended" (`earlyBird()` in `src/ui/basics.ts`); rebuild to remove it from the HTML and the schema.org offers (which carry `validThrough`). Both batches show a **Limited seats** badge and use `LimitedAvailability`. **Refund policy** is still unknown; its FAQ routes to WhatsApp. | `tracks[]`, `batches[]` |
 | 2 | ~~**Dates**~~ | **Confirmed 6 Nov 2026** by the client, from their batch sheet: Batch 1 **23 Apr – 1 May 2027**, Batch 2 **25 Jun – 3 Jul 2027** (both Fri → Sat, 9 days / 8 nights). `tentative` is now `false` on both, so no badge is rendered, the batches lede and the "Are the dates final?" FAQ both read as confirmed, and the JSON-LD carries plain dates. | `batches[].start/end`, `batches[].tentative` |
 | 3 | ~~**WhatsApp +91 81476 19141**~~ | **Replaced 7 Dec 2026** by the client's contact number **+91 91870 99707**, which the old astrospacecamp.com already used for WhatsApp. It is used for every WhatsApp link and as a tap-to-call number on the batch cards and the FAQ. | `contact` |
@@ -75,11 +75,9 @@ intended group sizes before these numbers are used for pricing.
 
 ## 4. Assumptions I made
 - **Altitude labels in Subjects** are general reference figures, not from the research notes: airliner cruise ≈ 11 km (~35,000–40,000 ft); the Kármán line at 100 km (the FAI's boundary of space); low Earth orbit ≈ 400 km (the ISS's altitude); orbital speed in LEO ≈ 7.7 km/s, shown as "7–8 km every second". Edit them in `disciplines` if the team prefers other figures.
-- **The hero sky is drawn for 21:00 IST** on each batch's first date (`sky.nightOneTime`): 23 Apr 2027 and 25 Jun 2027, for Bengaluru. Since 8 Dec 2026 no copy refers to it.
-- **The horizon silhouette is stylised.** It is procedural (it was drawn for Kuppam's hills and kept as a generic skyline); trees and rooftops at the city venue are not modelled.
-- **Featured sky direction:** Batch 1 looks at 172° (Southern Cross and Centaurus); Batch 2 at 130° (the rising full Moon and Scorpius). Change with `batches[].skyViewAzimuth`.
-- **Moon drawn at 2× true size** so it reads on a phone; positions are true.
-- **City glow** drawn as a faint warm band on every horizon, since the venue is inside Bengaluru (it used to be a dome toward Bengaluru, 287° from Kuppam).
+- **The hero is Earth from orbit, not the night sky** (since 12 Dec 2026, to match the space-tech copy). The view starts 2,800 km up over the Indian Ocean, looking north across India at night, with dawn on the eastern limb. It is stylised: no coastlines are drawn, the city lights are clusters at real city coordinates plus towns scattered inside a rough outline of the coast, and the Sun is placed for the look, not for a date.
+- **The launches are not real trajectories.** Nothing launches to orbit from Bengaluru. Each batch has an arc from the venue to a low orbit: Batch 1 heads 30° to 500 km, Batch 2 heads 12° to 700 km (`launchHeading`, `orbitKm`). They exist to say "space", not to show a mission.
+- **The readout's altitude is the viewpoint's**, and the speed beside it is the circular orbital speed at that height (v = √(GM/r)).
 - **Schema.org has no "tentative" event status.** The JSON-LD uses `EventScheduled`. While `batches[].tentative` was true it also appended "(tentative dates)" to the name and prefixed "Tentative dates, to be confirmed" to the description; both are gone now that the dates are confirmed. Setting the flag back to true restores them.
 - **`typicalAgeRange` 12–18** is inferred from Grades 7–12.
 - **JSON-LD start/end times** use 09:00 on the first day and 17:00 on the last day (IST) because schema.org needs a time. The real arrival and departure times are unknown (`renderHead` in `src/content/render.ts`).
@@ -90,17 +88,16 @@ intended group sizes before these numbers are used for pricing.
 | Check | Result | How |
 |---|---|---|
 | Sky maths | **≤ 24.5″** worst error vs astronomy-engine across 18 star/time cases | `npm run sky:verify` (fails the run if any error exceeds 3′) |
-| Moon/planet positions, moonrise, darkness | Computed by astronomy-engine at build time from the config dates | `src/content/ephemeris.ts` |
 | `npm run build` | Clean: typecheck + Vite, no warnings | |
 | `npm run dev` | Starts clean | |
 | Lighthouse desktop | **Perf 76–100, A11y 100, Best Practices 100, SEO 100**; LCP 0.2 s, CLS 0 | Lighthouse 13.6 against `vite preview` |
 | Lighthouse mobile, live sky | **Perf 72–78, A11y 100, BP 100, SEO 100**; LCP 0.8–1.1 s, CLS 0.003, TBT 1.0–2.1 s | Same |
 | Lighthouse mobile, no live sky (`?nosky`) or reduced motion | **Perf 97–100**, A11y/BP/SEO **100**, TBT 0–110 ms | Same |
-| JS before 3D | **≈ 80 KB gzip** (budget 300 KB). The 3D chunk is 230 KB gzip; sky data 113 KB; total 3D < 2 MB | Build output |
+| JS before 3D | **≈ 80 KB gzip** (budget 300 KB). The 3D chunk is 230 KB gzip; star data 72 KB; total 3D < 2 MB | Build output |
 | Widths 360 / 390 / 768 / 1440 | Dates, grades, venue, Register and WhatsApp are all above the fold at 360×740 | Playwright screenshots (`docs/screenshots/`) |
-| Reduced motion | Designed static version: poster sky, no preloader, no Lenis/pins/scrub, poster crossfade on batch switch | Playwright `reducedMotion: 'reduce'` |
+| Reduced motion | Designed static version: hero poster, no preloader, no Lenis/pins/scrub, poster crossfade on batch switch | Playwright `reducedMotion: 'reduce'` |
 | JS disabled | Full content readable; batch switching still works (radio inputs + CSS `:has()`); FAQ works (`<details>`) | Playwright `javaScriptEnabled: false` |
-| WebGL unavailable / failure | Poster of the same sky stays; a console error explains why | `?nosky`, and the code path on init failure |
+| WebGL unavailable / failure | Poster of the same view stays; a console error explains why | `?nosky`, and the code path on init failure |
 | Slow GPU | Frame governor drops to 1× pixel ratio, then hands back to the poster | Observed live in this container |
 | Keyboard | Logical tab order; visible focus; arrow keys switch batch; FAQ Escape returns focus; mobile menu traps focus and Escape closes | Scripted Playwright checks |
 
@@ -130,8 +127,7 @@ Part of the cost is **real** on low-end phones, though: evaluating the three.js 
 
 ## 7. Data credits and licences
 - Stars: HYG database v3.7, CC BY-SA ([astronexus](https://astronexus.com/hyg)). The derived `public/sky/stars.bin` is under the same licence.
-- Constellation lines and Milky Way contours: d3-celestial, BSD-3-Clause, Olaf Frohn.
-- Ephemeris: Astronomy Engine, MIT (build time only).
+- Astronomy Engine (MIT) is used only by `npm run sky:verify`, a development check; nothing from it is served.
 - Fonts: Anek Latin (Ek Type) and Inter, SIL OFL 1.1. Licences are in `public/fonts/`.
 
 The on-page credit line was removed from the footer on request (2026-11-06). Attribution now

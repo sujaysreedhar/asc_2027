@@ -100,7 +100,7 @@ async function full() {
   }
 }
 
-/** ?poster=<batch-id>: renders the sky alone for scripts/render-posters.mjs (fallback images + OG image). */
+/** ?poster=<batch-id>: renders the hero view alone for scripts/render-posters.mjs (fallback images + OG image). */
 async function posterMode(batchId: string) {
   root.classList.add('is-poster')
   const index = Math.max(0, camp.batches.findIndex((b) => b.id === batchId))
@@ -112,18 +112,21 @@ async function posterMode(batchId: string) {
     return w / h < 0.8 ? { left: 0, top: h * 0.33, right: w, bottom: h } : { left: 0, top: h * 0.3, right: w * 0.56, bottom: h }
   }
   const sky = await bootSky('high', null, posterExclusion)
-  if (!sky) throw new Error('poster mode: live sky failed to start')
-  const tr = sky.batchTransition(index)
-  tr.commit()
-  sky.state.yaw = camp.batches[index].skyViewAzimuth
+  if (!sky) throw new Error('poster mode: live view failed to start')
+  sky.setBatch(index)
+  sky.settle()
+  // The satellite has flown a little way past insertion, so the still shows it on its orbit.
   sky.state.paused = true
+  sky.state.missionTime = 2
   sky.uniforms.reveal.value = 1
   sky.uniforms.draw.value = 1.4
   sky.uniforms.ignite.value = 0.22
+  sky.uniforms.launch.value = 1
+  sky.uniforms.orbit.value = 1.4
   sky.renderer.domElement.parentElement?.classList.add('is-live')
   sky.start()
   if (params.has('og')) {
-    // Open Graph card: the rendered sky + wordmark + the line, in the site's own type.
+    // Open Graph card: the rendered view + wordmark + the line, in the site's own type.
     const card = document.createElement('div')
     card.className = 'og-card'
     const { width, height } = camp.brand.ascLogoSize

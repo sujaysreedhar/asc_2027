@@ -4,7 +4,7 @@
  * newsletter, IST clock, console note.
  */
 import { camp } from '../content/camp.config.ts'
-import { localSiderealDeg, julianDate } from '../sky/astro.ts'
+import { orbitalSpeed } from '../sky/telemetry.ts'
 import { viewer } from './viewer.ts'
 
 function menu(onOpenChange?: (open: boolean) => void) {
@@ -197,12 +197,11 @@ function floatingWhatsApp() {
 }
 
 function consoleNote() {
-  const lst = localSiderealDeg(julianDate(Date.now()), camp.venue.longitude) / 15
-  const h = Math.floor(lst), m = Math.floor((lst - h) * 60)
+  const km = camp.batches[0].orbitKm
   console.log(
-    `%c   /\\\n  |==|   ${camp.name}\n  |  |   Local sidereal time over ${camp.venue.town} right now: %s\n /|##|\\  Curious how the sky is computed? See src/sky/astro.ts.\n   ^^`,
+    `%c   /\\\n  |==|   ${camp.name}\n  |  |   Orbital speed at ${km} km, where the hero's satellite flies: %s\n /|##|\\  Curious how the hero is drawn? See src/sky/scene.ts.\n   ^^`,
     'color:#ff8a1f;font-family:monospace;line-height:1.3',
-    `${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m`,
+    `${orbitalSpeed(km).toFixed(2)} km/s`,
   )
 }
 

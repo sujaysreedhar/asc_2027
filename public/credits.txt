@@ -6,7 +6,7 @@ Credits and licences for the third-party work this site serves. Nothing here is 
 from a page; this file exists because these licences ask for attribution wherever the
 work is distributed, and the site distributes derived copies of it.
 
-Last reviewed 6 November 2026.
+Last reviewed 12 December 2026.
 
 
 ================================================================================
@@ -22,23 +22,8 @@ Stars
     The file this site serves, /sky/stars.bin, is a derived subset (naked-eye
     stars with magnitude and B-V colour index) and carries the same licence.
 
-Constellation lines and Milky Way
-    d3-celestial by Olaf Frohn.
-    https://github.com/ofrohn/d3-celestial
-
-    Licensed BSD-3-Clause; the full text is reproduced at the end of this file.
-    The files this site serves, /sky/lines.bin and /sky/milkyway.webp, are
-    derived from constellations.lines.json and the mw.json brightness contours.
-
-Moon and planet positions
-    Astronomy Engine by Don Cross, MIT licensed.
-    https://github.com/cosinekitty/astronomy
-
-    Used at build time only, to place the Moon and planets in the hero sky.
-    None of it is served to the browser.
-
-Every position on this site is computed for the camp venue in HSR Layout,
-Bengaluru: 12.91 deg N, 77.64 deg E.
+The hero shows Earth at night from orbit, drawn by the site itself: the city
+lights, launch arcs and orbits are stylised, not taken from any map or dataset.
 
 
 ================================================================================
@@ -78,8 +63,7 @@ to the fonts themselves:
 MIT LICENSE
 ================================================================================
 
-Applies to three.js and Lenis above, under their respective copyright notices,
-and to Astronomy Engine (Copyright (c) 2019-2023 Don Cross), used at build time.
+Applies to three.js and Lenis above, under their respective copyright notices.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this
 software and associated documentation files (the "Software"), to deal in the Software
@@ -97,20 +81,3 @@ FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TOR
 OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-
-================================================================================
-BSD 3-CLAUSE LICENSE (d3-celestial)
-================================================================================
-
-Copyright (c) 2015, Olaf Frohn
-All rights reserved.
-
-Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
-
-1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
-
-2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
-
-3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

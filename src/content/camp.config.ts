@@ -19,9 +19,10 @@ export type Batch = {
   end: string
   /** While true, every mention of these dates carries a "Tentative" badge. */
   tentative: boolean
-  /** Part of the sky the hero features for this batch, degrees from north (90 = east, 180 = south).
-   *  Batch 1 → 172 (Southern Cross & Centaurus); Batch 2 → 130 (the rising Moon and Scorpius). */
-  skyViewAzimuth: number
+  /** The hero's launch for this batch: the compass heading the arc leaves the venue on (degrees from
+   *  north, 90 = east) and the height of the orbit it reaches, km. Stylised, not a real trajectory. */
+  launchHeading: number
+  orbitKm: number
   /** Optional per-batch registration link. Falls back to links.register, then WhatsApp. */
   registerUrl: string | null
   /** Last day of the early-bird fee for this batch, 'YYYY-MM-DD' (each batch has its own deadline).
@@ -117,11 +118,11 @@ export const camp = {
 
   batches: [
     {
-      id: 'batch-1', label: 'Batch 1', start: '2027-04-23', end: '2027-05-01', tentative: false, skyViewAzimuth: 172,
+      id: 'batch-1', label: 'Batch 1', start: '2027-04-23', end: '2027-05-01', tentative: false, launchHeading: 30, orbitKm: 500,
       registerUrl: null, earlyBirdUntil: '2027-02-28', limitedSeats: true, scheduleUrl: null,
     },
     {
-      id: 'batch-2', label: 'Batch 2', start: '2027-06-25', end: '2027-07-03', tentative: false, skyViewAzimuth: 130,
+      id: 'batch-2', label: 'Batch 2', start: '2027-06-25', end: '2027-07-03', tentative: false, launchHeading: 12, orbitKm: 700,
       registerUrl: null, earlyBirdUntil: '2027-04-30', limitedSeats: true, scheduleUrl: null,
     },
   ] satisfies Batch[],
@@ -180,13 +181,14 @@ export const camp = {
     airport: { name: 'Kempegowda International Airport, Bengaluru', code: 'BLR' },
   },
 
-  /** The "night one" sky is rendered at this local time on each batch's first night. */
+  /** Local time, and the hero's live view of Earth from orbit. */
   sky: {
-    nightOneTime: '21:00',
     utcOffset: '+05:30',
     timezoneLabel: 'IST',
-    /** true: phones get the live 3D sky (the brief's default). false: phones get the still image of
-     *  the same computed sky, which loads instantly and scored 97–100 on Lighthouse mobile (see NOTES.md). */
+    /** How high above Earth the hero's view starts, km. Scrolling climbs from here. */
+    viewAltitudeKm: 2800,
+    /** true: phones get the live 3D view (the brief's default). false: phones get the still image of
+     *  the same view, which loads instantly and scored 97–100 on Lighthouse mobile (see NOTES.md). */
     liveOnMobile: true,
   },
 

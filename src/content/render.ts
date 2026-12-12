@@ -5,6 +5,7 @@
  */
 import type { Camp, Photo } from './camp.config.ts'
 import { photoSizes, PHOTO_WIDTHS } from './photos.gen.ts'
+import { telemetryText } from '../sky/telemetry.ts'
 
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')
@@ -172,7 +173,7 @@ function hero(camp: Camp): string {
   const readouts = camp.batches
     .map((b) => {
       const p = parts(b.start)
-      return `<span data-batch="${b.id}">${p.d} ${MONTHS[p.m - 1].toUpperCase()} ${p.y} · ${camp.sky.nightOneTime} ${camp.sky.timezoneLabel}</span>`
+      return `<span data-batch="${b.id}">Liftoff ${p.d} ${MONTHS[p.m - 1].toUpperCase()} ${p.y}</span>`
     })
     .join('')
   return `<section class="hero" id="top" aria-labelledby="hero-title">
@@ -212,7 +213,8 @@ function hero(camp: Camp): string {
     </div>
   </div>
   <p class="hero__readout" data-hero-readout aria-hidden="true">
-    <span class="hero__readout-live" data-sky-clock>${readouts}</span>
+    <span class="hero__readout-date">${readouts}</span>
+    <span class="hero__telemetry" data-sky-telemetry>${telemetryText(camp.sky.viewAltitudeKm)}</span>
     <span class="hero__coords">${Math.abs(camp.venue.latitude).toFixed(2)}° N ${camp.venue.longitude.toFixed(2)}° E · ${esc(camp.venue.town)}</span>
   </p>
 </section>`
@@ -805,7 +807,7 @@ export function renderDayCampHead(camp: Camp): string {
   const dc = camp.dayCamp
   const title = `${dc.label} for Grades ${dc.grades.from}–${dc.grades.to} | ${camp.shortName}`
   const description = `A ${dc.label.toLowerCase()} for Grades ${dc.grades.from}–${dc.grades.to} is coming from ${camp.shortName}. Message us on WhatsApp to hear first when dates, venue and fees are out. Grades ${camp.grades.from}–${camp.grades.to}: residential camp.`
-  // The share card (og.jpg) carries the residential camp's headline, so this page shares the plain sky poster instead.
+  // The share card (og.jpg) carries the residential camp's headline, so this page shares the plain hero poster instead.
   const og = `${s.url}/posters/sky-${camp.batches[0].id}-1600.jpg`
   const graph = {
     '@context': 'https://schema.org',
@@ -840,7 +842,7 @@ export function renderDayCampHead(camp: Camp): string {
     <meta property="og:image" content="${esc(og)}">
     <meta property="og:image:width" content="1600">
     <meta property="og:image:height" content="1000">
-    <meta property="og:image:alt" content="The night sky, rendered star by star">
+    <meta property="og:image:alt" content="India at night seen from orbit, with a launch arc rising from ${esc(camp.venue.town)}">
     <meta property="og:locale" content="${esc(s.locale)}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#05070d">

@@ -1,8 +1,7 @@
 /**
- * Decides whether this device gets the live sky, then lazy-loads it after first paint.
+ * Decides whether this device gets the live orbital view, then lazy-loads it after first paint.
  * Low tier / save-data / reduced motion / WebGL failure → the poster stays (never a black screen).
  */
-import { ephemeris } from 'virtual:sky-ephemeris'
 import { camp } from '../content/camp.config.ts'
 import type { Progress } from '../motion/progress.ts'
 import type { Sky, SkyTier } from './scene.ts'
@@ -49,10 +48,11 @@ export async function bootSky(tier: SkyTier, progress: Progress | null, labelExc
     const sky = await mod.createSky({
       container,
       labels,
-      ephemeris,
       latitude: camp.venue.latitude,
       longitude: camp.venue.longitude,
-      viewAzimuth: camp.batches.map((b) => b.skyViewAzimuth),
+      siteLabel: camp.venue.town,
+      missions: camp.batches.map((b) => ({ heading: b.launchHeading, orbitKm: b.orbitKm, label: `LEO · ${b.orbitKm} KM` })),
+      altitudeKm: camp.sky.viewAltitudeKm,
       tier,
       forceWebGL: params.has('webgl'),
       onProgress: (loaded, total) => progress?.set('sky-assets', total ? loaded / total : 0),
@@ -62,7 +62,7 @@ export async function bootSky(tier: SkyTier, progress: Progress | null, labelExc
     progress?.set('sky-gpu', 1)
     return sky
   } catch (err) {
-    // Fail loudly in the console, gracefully on screen: the poster of the same sky stays.
+    // Fail loudly in the console, gracefully on screen: the poster of the same view stays.
     console.error('[sky] live render unavailable, keeping the poster:', err)
     progress?.remove('sky-code')
     progress?.remove('sky-assets')
